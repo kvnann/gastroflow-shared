@@ -1,5 +1,5 @@
 import { errorCodes, localeSchema } from '@kvnann/gastroflow-contracts';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, expectTypeOf, test } from 'vitest';
 import { namespaces, resources, supportedLocales } from '../src/index.js';
 
 function flatten(value: unknown, prefix = ''): Record<string, string> {
@@ -17,6 +17,40 @@ const placeholders = (text: string): string[] =>
   [...text.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map((m) => m[1] ?? '').sort();
 
 describe('resources', () => {
+  test('keeps literal JSON shapes for typed access', () => {
+    expectTypeOf(resources.de.email.verify.subject).toEqualTypeOf<string>();
+    const save: string = resources.de.common.save;
+    expect(save).toBe('Speichern');
+    expectTypeOf(resources.en).toEqualTypeOf<typeof resources.de>();
+  });
+
+  test('every _one plural form has an _other form in every language', () => {
+    for (const locale of supportedLocales) {
+      expect(new Intl.PluralRules(locale).resolvedOptions().pluralCategories).toEqual(
+        expect.arrayContaining(['one', 'other']),
+      );
+      for (const ns of namespaces) {
+        const keys = Object.keys(flatten(resources[locale][ns]));
+        for (const key of keys.filter((k) => k.endsWith('_one'))) {
+          expect(keys, `${locale}.${ns}.${key}`).toContain(key.replace(/_one$/, '_other'));
+        }
+      }
+    }
+  });
+
+  test('count placeholders are only used in pluralised keys', () => {
+    for (const locale of supportedLocales) {
+      for (const ns of namespaces) {
+        for (const [key, text] of Object.entries(flatten(resources[locale][ns]))) {
+          if (placeholders(text).includes('count')) {
+            expect(key, `${locale}.${ns}.${key}`).toMatch(/_(one|other)$/);
+          }
+          expect(placeholders(text), `${locale}.${ns}.${key}`).not.toContain('hours');
+        }
+      }
+    }
+  });
+
   test('de and en have identical key sets per namespace', () => {
     for (const ns of namespaces) {
       expect(Object.keys(flatten(resources.de[ns])).sort()).toEqual(
@@ -76,7 +110,14 @@ describe('resources', () => {
     }
     for (const flow of ['verify', 'reset']) {
       const email = flatten(resources.de.email);
-      for (const part of ['subject', 'greeting', 'action', 'expiry', 'ignore']) {
+      for (const part of [
+        'subject',
+        'greeting',
+        'action',
+        'expiry_one',
+        'expiry_other',
+        'ignore',
+      ]) {
         expect(email).toHaveProperty(`${flow}.${part}`);
       }
     }

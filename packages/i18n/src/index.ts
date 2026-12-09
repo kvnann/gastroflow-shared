@@ -19,11 +19,14 @@ export const defaultLocale: Locale = 'de';
 export const namespaces = ['common', 'auth', 'nav', 'errors', 'email'] as const;
 export type Namespace = (typeof namespaces)[number];
 
-/** i18next-compatible resources (`{{var}}` interpolation), keyed by locale and namespace. */
-export const resources: Record<Locale, Record<Namespace, Record<string, unknown>>> = {
+/**
+ * i18next-compatible resources (`{{var}}` interpolation, `_one`/`_other` plural keys), keyed by
+ * locale and namespace. The literal JSON shapes are kept so keys can be accessed with types.
+ */
+export const resources = {
   de: { common: deCommon, auth: deAuth, nav: deNav, errors: deErrors, email: deEmail },
   en: { common: enCommon, auth: enAuth, nav: enNav, errors: enErrors, email: enEmail },
-};
+} satisfies Record<Locale, Record<Namespace, object>>;
 
 const isSupported = (value: string): value is Locale =>
   (supportedLocales as readonly string[]).includes(value);
