@@ -11,7 +11,7 @@ export const meSchema = z.object({
   twoFactorEnabled: z.boolean(),
   isPlatformAdmin: z.boolean(),
 });
-export type Me = z.infer<typeof meSchema>;
+export type Me = z.output<typeof meSchema>;
 
 /** Partial profile update; an empty object is rejected so a request always changes something. */
 export const updateMeRequestSchema = z
@@ -22,3 +22,5 @@ export const updateMeRequestSchema = z
   })
   .partial()
   .refine((value) => Object.keys(value).length > 0, 'At least one field is required');
+
+export type UpdateMeRequest = z.input<typeof updateMeRequestSchema>;

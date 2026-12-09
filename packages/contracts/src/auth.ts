@@ -9,13 +9,13 @@ export const registerRequestSchema = z.object({
   locale: localeSchema,
 });
 
+const totpCodeSchema = z.string().regex(/^\d{6}$/);
+
+/** Login does not apply the registration password policy so accounts created under an older policy can still sign in. */
 export const loginRequestSchema = z.object({
   email: emailSchema,
-  password: passwordSchema,
-  totpCode: z
-    .string()
-    .regex(/^\d{6}$/)
-    .optional(),
+  password: z.string().min(1).max(128),
+  totpCode: totpCodeSchema.optional(),
 });
 
 /** Refresh token is optional because web clients carry it in an HTTP-only cookie. */
@@ -41,9 +41,20 @@ export const twoFactorSetupResponseSchema = z.object({
   secret: z.string(),
 });
 
-export const twoFactorEnableRequestSchema = z.object({ code: z.string() });
+export const twoFactorEnableRequestSchema = z.object({ code: totpCodeSchema });
 
 export const twoFactorDisableRequestSchema = z.object({
-  code: z.string(),
-  password: z.string(),
+  code: totpCodeSchema,
+  password: z.string().min(1),
 });
+
+export type RegisterRequest = z.input<typeof registerRequestSchema>;
+export type LoginRequest = z.input<typeof loginRequestSchema>;
+export type TokenResponse = z.output<typeof tokenResponseSchema>;
+export type RefreshRequest = z.input<typeof refreshRequestSchema>;
+export type VerifyEmailRequest = z.input<typeof verifyEmailRequestSchema>;
+export type ForgotPasswordRequest = z.input<typeof forgotPasswordRequestSchema>;
+export type ResetPasswordRequest = z.input<typeof resetPasswordRequestSchema>;
+export type TwoFactorSetupResponse = z.output<typeof twoFactorSetupResponseSchema>;
+export type TwoFactorEnableRequest = z.input<typeof twoFactorEnableRequestSchema>;
+export type TwoFactorDisableRequest = z.input<typeof twoFactorDisableRequestSchema>;

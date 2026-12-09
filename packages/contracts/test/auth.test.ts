@@ -1,10 +1,19 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, expectTypeOf, test } from 'vitest';
 import {
   endpoints,
   loginRequestSchema,
   registerRequestSchema,
   tokenResponseSchema,
+  twoFactorDisableRequestSchema,
+  twoFactorEnableRequestSchema,
   updateMeRequestSchema,
+  type LoginRequest,
+  type Me,
+  type RefreshRequest,
+  type RegisterRequest,
+  type TokenResponse,
+  type TwoFactorSetupResponse,
+  type UpdateMeRequest,
 } from '../src/index.js';
 
 describe('auth schemas', () => {
@@ -32,6 +41,50 @@ describe('auth schemas', () => {
     expect(tokenResponseSchema.safeParse({ ...ok, accessTokenExpiresAt: 'tomorrow' }).success).toBe(
       false,
     );
+  });
+});
+
+describe('login and two-factor schemas', () => {
+  test('login accepts any existing password up to 128 characters', () => {
+    const base = { email: 'a@example.com' };
+    expect(loginRequestSchema.safeParse({ ...base, password: 'short' }).success).toBe(true);
+    expect(loginRequestSchema.safeParse({ ...base, password: '' }).success).toBe(false);
+    expect(loginRequestSchema.safeParse({ ...base, password: 'x'.repeat(129) }).success).toBe(
+      false,
+    );
+  });
+
+  test('2fa enable and disable require a 6 digit code', () => {
+    const disable = { password: 'secret' };
+    for (const code of ['12345', 'abcdef']) {
+      expect(twoFactorEnableRequestSchema.safeParse({ code }).success).toBe(false);
+      expect(twoFactorDisableRequestSchema.safeParse({ ...disable, code }).success).toBe(false);
+    }
+    expect(twoFactorEnableRequestSchema.safeParse({ code: '123456' }).success).toBe(true);
+    expect(twoFactorDisableRequestSchema.safeParse({ ...disable, code: '123456' }).success).toBe(
+      true,
+    );
+  });
+
+  test('2fa disable rejects an empty password when one is sent', () => {
+    expect(twoFactorDisableRequestSchema.safeParse({ code: '123456', password: '' }).success).toBe(
+      false,
+    );
+    expect(
+      twoFactorDisableRequestSchema.safeParse({ code: '123456', password: 'secret' }).success,
+    ).toBe(true);
+  });
+});
+
+describe('exported types', () => {
+  test('request types use input and response types use output', () => {
+    expectTypeOf<LoginRequest['email']>().toEqualTypeOf<string>();
+    expectTypeOf<RegisterRequest['locale']>().toEqualTypeOf<'de' | 'en'>();
+    expectTypeOf<RefreshRequest['refreshToken']>().toEqualTypeOf<string | undefined>();
+    expectTypeOf<UpdateMeRequest['firstName']>().toEqualTypeOf<string | undefined>();
+    expectTypeOf<TokenResponse['accessToken']>().toEqualTypeOf<string>();
+    expectTypeOf<TwoFactorSetupResponse['secret']>().toEqualTypeOf<string>();
+    expectTypeOf<Me['emailVerified']>().toEqualTypeOf<boolean>();
   });
 });
 
