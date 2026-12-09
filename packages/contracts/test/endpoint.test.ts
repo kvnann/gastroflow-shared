@@ -5,6 +5,7 @@ import {
   buildPath,
   defineEndpoint,
   endpoints,
+  type ApiClient,
   type EndpointInput,
   type EndpointOutput,
 } from '../src/index.js';
@@ -84,9 +85,23 @@ describe('endpoint types', () => {
     expect(e.method).toBe('GET');
     expectTypeOf<EndpointInput<typeof e>>().toEqualTypeOf<{
       params: { id: string };
-      query: { q: string };
+      query?: { q: string };
     }>();
     expectTypeOf<EndpointOutput<typeof e>>().toEqualTypeOf<{ n: number }>();
+  });
+
+  test('call() takes no input for endpoints without params, query or body', () => {
+    // Compile-only: the function is never invoked, so no request is sent.
+    const usage = async (client: ApiClient): Promise<void> => {
+      await client.call(endpoints.me.get);
+      await client.call(endpoints.me.get, {});
+      await client.call(endpoints.auth.login, {
+        body: { email: 'a@example.com', password: 'secret' },
+      });
+      // @ts-expect-error body is required for login
+      await client.call(endpoints.auth.login);
+    };
+    expectTypeOf(usage).toBeFunction();
   });
 
   test('literal method, path and auth are preserved', () => {

@@ -16,9 +16,16 @@ export interface EndpointDef {
 type Simplify<T> = { [K in keyof T]: T[K] };
 
 type InputPart<E, K extends 'params' | 'query' | 'body'> =
-  E extends Record<K, infer S extends z.ZodType> ? Record<K, z.input<S>> : unknown;
+  E extends Record<K, infer S extends z.ZodType>
+    ? K extends 'query'
+      ? { query?: z.input<S> }
+      : Record<K, z.input<S>>
+    : unknown;
 
-/** Request input of an endpoint; `params`, `query` and `body` exist only when the endpoint defines them. */
+/**
+ * Request input of an endpoint; `params`, `query` and `body` exist only when the endpoint defines them.
+ * `query` is always optional, `params` and `body` are required.
+ */
 export type EndpointInput<E extends EndpointDef> = Simplify<
   InputPart<E, 'params'> & InputPart<E, 'query'> & InputPart<E, 'body'>
 >;

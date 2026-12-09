@@ -20,9 +20,27 @@ export interface ApiClientOptions {
   locale?: () => Locale;
 }
 
+/** Typed HTTP client over the shared endpoint definitions. */
 export interface ApiClient {
-  call<E extends EndpointDef>(endpoint: E, input: EndpointInput<E>): Promise<EndpointOutput<E>>;
+  /**
+   * Executes an endpoint. The input argument may be omitted when the endpoint needs no
+   * params and body (query is always optional).
+   */
+  call<E extends EndpointDef>(
+    endpoint: E,
+    ...input: object extends EndpointInput<E>
+      ? [input?: EndpointInput<E>]
+      : [input: EndpointInput<E>]
+  ): Promise<EndpointOutput<E>>;
+  /**
+   * Refreshes the session through the same single-flight refresh used after a 401.
+   * Resolves true when new tokens were stored and false when the session is gone; network
+   * and server failures reject and keep the tokens.
+   */
+  refreshSession(): Promise<boolean>;
 }
+
+type ParsedBody = { ok: true; value: unknown } | { ok: false };
 
 interface RawInput {
   params?: unknown;
@@ -44,7 +62,7 @@ function serialise(value: unknown): string {
     : JSON.stringify(value);
 }
 
-async function readJson(response: Response): Promise<{ ok: true; value: unknown } | { ok: false }> {
+async function readJson(response: Response): Promise<ParsedBody> {
   const text = await response.text();
   if (text === '') return { ok: true, value: undefined };
   try {
@@ -120,7 +138,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       await expireSession();
       return false;
     }
-    const data = (await toResult(endpoints.auth.refresh, response)) as z.output<
+    const data = toResult(endpoints.auth.refresh, response, await readJson(response)) as z.output<
       typeof endpoints.auth.refresh.response
     >;
     await tokenStore.setTokens({
@@ -138,8 +156,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     return refreshing;
   }
 
-  async function toResult(endpoint: EndpointDef, response: Response): Promise<unknown> {
-    const json = await readJson(response);
+  function toResult(endpoint: EndpointDef, response: Response, json: ParsedBody): unknown {
     if (!response.ok) {
       const envelope = json.ok ? apiErrorSchema.safeParse(json.value) : null;
       if (envelope?.success) {
@@ -162,17 +179,28 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     return parsed.data;
   }
 
+  // Only a missing or unrecognised body, or UNAUTHENTICATED, means the access token expired;
+  // other 401 codes (wrong TOTP code, wrong password) are ordinary business errors.
+  function isExpiredToken(json: ParsedBody): boolean {
+    const envelope = json.ok ? apiErrorSchema.safeParse(json.value) : null;
+    return !envelope?.success || envelope.data.code === 'UNAUTHENTICATED';
+  }
+
   return {
+    refreshSession: refreshOnce,
     async call<E extends EndpointDef>(
       endpoint: E,
-      input: EndpointInput<E>,
+      ...[input]: object extends EndpointInput<E>
+        ? [input?: EndpointInput<E>]
+        : [input: EndpointInput<E>]
     ): Promise<EndpointOutput<E>> {
-      const raw = input as RawInput;
+      const raw = (input ?? {}) as RawInput;
       const sentToken = tokenStore.getAccessToken();
       // A new session starts when a request goes out with a token again after an expiry.
       if (sentToken !== null) expiryReported = false;
       let response = await send(endpoint, raw);
-      if (response.status === 401 && endpoint.auth === 'user') {
+      let json = await readJson(response);
+      if (response.status === 401 && endpoint.auth === 'user' && isExpiredToken(json)) {
         const currentToken = tokenStore.getAccessToken();
         if (currentToken !== sentToken) {
           // The token changed while this request was in flight, so its 401 belongs to the old session.
@@ -181,12 +209,13 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
           throw new ApiError(401, 'UNAUTHENTICATED');
         }
         response = await send(endpoint, raw);
-        if (response.status === 401) {
+        json = await readJson(response);
+        if (response.status === 401 && isExpiredToken(json)) {
           await expireSession();
           throw new ApiError(401, 'UNAUTHENTICATED');
         }
       }
-      return (await toResult(endpoint, response)) as EndpointOutput<E>;
+      return toResult(endpoint, response, json) as EndpointOutput<E>;
     },
   };
 }

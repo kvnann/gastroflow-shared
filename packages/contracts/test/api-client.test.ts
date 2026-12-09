@@ -123,18 +123,21 @@ describe('api client', () => {
         ? json(200, meBody)
         : unauthorized();
     });
-    await Promise.all([client.call(me, {}), client.call(me, {}), client.call(me, {})]);
+    const results = await Promise.all([
+      client.call(me, {}),
+      client.call(me, {}),
+      client.call(me, {}),
+    ]);
+    expect(results).toEqual([meBody, meBody, meBody]);
     expect(calls.filter((c) => c.path === '/v1/auth/refresh')).toHaveLength(1);
+    expect(calls).toHaveLength(7);
   });
 
   test('failed refresh clears tokens and reports session expiry once', async () => {
-    const { client, clear, onSessionExpired } = setup((call) =>
-      call.path === '/v1/auth/refresh' ? unauthorized() : unauthorized(),
-    );
+    const { client, clear, onSessionExpired } = setup(() => unauthorized());
     await expect(Promise.all([client.call(me, {}), client.call(me, {})])).rejects.toMatchObject({
       code: 'UNAUTHENTICATED',
     });
-    await Promise.allSettled([]);
     expect(clear).toHaveBeenCalledTimes(1);
     expect(onSessionExpired).toHaveBeenCalledTimes(1);
   });
@@ -153,7 +156,7 @@ describe('api client', () => {
 
   test('web client sends credentials and X-Client header', async () => {
     const { client, calls } = setup(() => json(200, meBody));
-    await client.call(me, {});
+    await client.call(me);
     expect(calls[0]?.init.credentials).toBe('include');
     expect(calls[0]?.headers['x-client']).toBe('web');
   });
@@ -186,6 +189,7 @@ describe('api client', () => {
     const { client, calls } = setup(refreshFlow());
     await client.call(me, {});
     expect(calls[1]?.body).toEqual({});
+    expect(calls[1]?.init.credentials).toBe('include');
   });
 
   test('mobile without a stored refresh token skips the network call and expires the session', async () => {
@@ -277,6 +281,91 @@ describe('api client', () => {
     });
     expect(calls[0]?.path).toBe('/v1/things/a%20b');
     expect(calls[0]?.query).toBe('?page=2&flag=true');
+  });
+});
+
+describe('401 responses that are not an expired session', () => {
+  const twoFactor = endpoints.auth.twoFactorEnable;
+
+  test('a business 401 on an authenticated endpoint is returned as is', async () => {
+    const { client, calls, store, clear, onSessionExpired } = setup(() =>
+      json(401, { code: 'TOTP_INVALID', message: 'wrong code', requestId: 'req-9' }),
+    );
+    await store.setTokens({ accessToken: 'old' });
+    await expect(client.call(twoFactor, { body: { code: '123456' } })).rejects.toMatchObject({
+      status: 401,
+      code: 'TOTP_INVALID',
+      message: 'wrong code',
+      requestId: 'req-9',
+    });
+    expect(calls.map((c) => c.path)).toEqual(['/v1/auth/2fa/enable']);
+    expect(clear).not.toHaveBeenCalled();
+    expect(onSessionExpired).not.toHaveBeenCalled();
+  });
+
+  test('a business 401 on the retry is returned as is without expiring the session', async () => {
+    const { client, calls, store, onSessionExpired } = setup((call, index) => {
+      if (call.path === '/v1/auth/refresh') return json(200, tokens);
+      return index === 0 ? unauthorized() : json(401, { code: 'TOTP_INVALID', message: 'wrong' });
+    });
+    await store.setTokens({ accessToken: 'old' });
+    await expect(client.call(twoFactor, { body: { code: '123456' } })).rejects.toMatchObject({
+      status: 401,
+      code: 'TOTP_INVALID',
+    });
+    expect(calls.filter((c) => c.path === '/v1/auth/refresh')).toHaveLength(1);
+    expect(onSessionExpired).not.toHaveBeenCalled();
+  });
+
+  test('a 401 with a non-JSON body still refreshes', async () => {
+    const { client, calls, store } = setup((call, index) => {
+      if (call.path === '/v1/auth/refresh') return json(200, tokens);
+      return index === 0 ? new Response('Unauthorized', { status: 401 }) : json(200, meBody);
+    });
+    await store.setTokens({ accessToken: 'old' });
+    await expect(client.call(me, {})).resolves.toEqual(meBody);
+    expect(calls.map((c) => c.path)).toEqual(['/v1/me', '/v1/auth/refresh', '/v1/me']);
+  });
+});
+
+describe('refreshSession', () => {
+  test('concurrent calls share one network refresh', async () => {
+    const { client, calls, store } = setup(() => json(200, tokens));
+    await store.setTokens({ accessToken: 'old' });
+    await expect(Promise.all([client.refreshSession(), client.refreshSession()])).resolves.toEqual([
+      true,
+      true,
+    ]);
+    expect(calls.map((c) => c.path)).toEqual(['/v1/auth/refresh']);
+    expect(store.getAccessToken()).toBe('new-access');
+  });
+
+  test('resolves false and expires the session when the refresh is rejected', async () => {
+    const { client, onSessionExpired } = setup(() => unauthorized());
+    await expect(client.refreshSession()).resolves.toBe(false);
+    expect(onSessionExpired).toHaveBeenCalledTimes(1);
+  });
+
+  test('rejects on a network failure and keeps the tokens', async () => {
+    const { client, store, onSessionExpired } = setup(() => {
+      throw new TypeError('offline');
+    });
+    await store.setTokens({ accessToken: 'old' });
+    await expect(client.refreshSession()).rejects.toMatchObject({ code: 'NETWORK_ERROR' });
+    expect(store.getAccessToken()).toBe('old');
+    expect(onSessionExpired).not.toHaveBeenCalled();
+  });
+});
+
+describe('session expiry re-arming', () => {
+  test('reports expiry again after the app stores new tokens', async () => {
+    const { client, store, onSessionExpired } = setup(() => unauthorized());
+    await store.setTokens({ accessToken: 'old' });
+    await expect(client.call(me, {})).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    expect(onSessionExpired).toHaveBeenCalledTimes(1);
+    await store.setTokens({ accessToken: 'logged-in-again' });
+    await expect(client.call(me, {})).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    expect(onSessionExpired).toHaveBeenCalledTimes(2);
   });
 });
 
