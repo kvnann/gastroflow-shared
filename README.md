@@ -6,8 +6,10 @@ repositories to the GitHub Packages registry.
 ## Packages
 
 - `@kvnann/gastroflow-config`: shared ESLint, Prettier and TypeScript configuration.
-- `@kvnann/gastroflow-contracts`: zod schemas and TypeScript types for the API contracts.
+- `@kvnann/gastroflow-contracts`: zod schemas and TypeScript types for the API contracts (`zod` ^4 is a peer dependency).
 - `@kvnann/gastroflow-i18n`: translation catalogues and locale helpers (`de` default, `en`).
+  Strings use the i18next built-in format: `{{name}}` interpolation and `_one` / `_other`
+  plural keys resolved with `count` (decided in ADR 0001 in the docs repository).
 - `@kvnann/gastroflow-ui-tokens`: design tokens shared by web and mobile clients.
 
 ## Local setup
@@ -48,12 +50,17 @@ Releases are versioned with Changesets and published to GitHub Packages from CI.
 The four packages are versioned together (`fixed` group), so every release
 bumps all of them to the same version.
 
-- Pushing to `main` runs the release workflow. It publishes every package
-  version that is not yet in the registry (the initial `0.1.0` needs no
-  changeset).
-- For later releases, run `pnpm changeset` in a pull request, pick the bump
-  type and describe the change. After merge, the workflow opens a "version
-  packages" pull request; merging it publishes the new version.
+- The release job lives in the CI workflow (`ci.yml`) and runs only on a push to
+  `main`, after the secret scan and the `check` job (lint, typecheck, tests,
+  pack check) have passed.
+- The first push to `main` publishes `0.1.0` of every package; it needs no
+  changeset.
+- Later releases need a changeset: run `pnpm changeset` in a pull request, pick
+  the bump type and describe the change. After merge, the workflow opens a
+  "version packages" pull request; merging it publishes the new version.
+- The repository setting "Allow GitHub Actions to create and approve pull
+  requests" (Settings, Actions, General) must be enabled, otherwise the version
+  pull request cannot be created.
 
 Published entry points (`dist` with ESM, CJS and type declarations) are set in
 each package's `publishConfig`; `pnpm check:pack` builds, packs every package
