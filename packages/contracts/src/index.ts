@@ -5,3 +5,6 @@ export * from './errors.js';
 export * from './me.js';
 export * from './pagination.js';
 export * from './primitives.js';
+export * from './client/api-client.js';
+export * from './client/api-error.js';
+export * from './client/token-store.js';
