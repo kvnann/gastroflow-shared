@@ -40,9 +40,21 @@ brew install gitleaks lefthook && lefthook install
 - `pnpm typecheck`: type-check every package.
 - `pnpm test`: run every package's tests.
 - `pnpm build`: build every publishable package.
+- `pnpm check:pack`: build, pack and verify the publishable tarballs.
 
 ## Release flow
 
-Releases are versioned with Changesets and published from CI. The release
-workflow is added together with the Changesets setup (Task 8); until then no
-package is published.
+Releases are versioned with Changesets and published to GitHub Packages from CI.
+The four packages are versioned together (`fixed` group), so every release
+bumps all of them to the same version.
+
+- Pushing to `main` runs the release workflow. It publishes every package
+  version that is not yet in the registry (the initial `0.1.0` needs no
+  changeset).
+- For later releases, run `pnpm changeset` in a pull request, pick the bump
+  type and describe the change. After merge, the workflow opens a "version
+  packages" pull request; merging it publishes the new version.
+
+Published entry points (`dist` with ESM, CJS and type declarations) are set in
+each package's `publishConfig`; `pnpm check:pack` builds, packs every package
+and verifies the tarball contents and that the built entries load.
