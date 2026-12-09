@@ -1,0 +1,5 @@
+{
+  "extends": "@kvnann/gastroflow-config/tsconfig/base.json",
+  "compilerOptions": { "noEmit": true, "allowJs": true },
+  "include": ["src", "test", "eslint.config.js"]
+}
