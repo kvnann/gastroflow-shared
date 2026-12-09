@@ -1,0 +1,24 @@
+import { z } from 'zod';
+import { emailSchema, localeSchema, uuidSchema } from './primitives.js';
+
+export const meSchema = z.object({
+  id: uuidSchema,
+  email: emailSchema,
+  firstName: z.string(),
+  lastName: z.string(),
+  locale: localeSchema,
+  emailVerified: z.boolean(),
+  twoFactorEnabled: z.boolean(),
+  isPlatformAdmin: z.boolean(),
+});
+export type Me = z.infer<typeof meSchema>;
+
+/** Partial profile update; an empty object is rejected so a request always changes something. */
+export const updateMeRequestSchema = z
+  .object({
+    firstName: z.string().min(1).max(80),
+    lastName: z.string().min(1).max(80),
+    locale: localeSchema,
+  })
+  .partial()
+  .refine((value) => Object.keys(value).length > 0, 'At least one field is required');
