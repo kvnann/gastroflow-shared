@@ -15,7 +15,13 @@ repositories to the GitHub Packages registry.
 Requirements: Node 24 and pnpm 11.
 
 Installing `@kvnann/*` packages needs a GitHub token with the `read:packages`
-scope, exposed as `NODE_AUTH_TOKEN`:
+scope, exposed as `NODE_AUTH_TOKEN`. The project `.npmrc` only sets the
+registry; credentials live in your user-level `~/.npmrc` as an environment
+reference, never as a plaintext token and never in this repository:
+
+```ini
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
 
 ```sh
 export NODE_AUTH_TOKEN=<token>
