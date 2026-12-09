@@ -1,0 +1,12 @@
+{
+  "save": "Save",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "retry": "Try again",
+  "loading": "Loading…",
+  "language": "Language",
+  "languages": {
+    "de": "German",
+    "en": "English"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "dashboard": "Dashboard",
+  "shifts": "Shift plan",
+  "availability": "Availability",
+  "absences": "Absences",
+  "workers": "Team members",
+  "timeTracking": "Time tracking",
+  "payroll": "Payroll",
+  "storeSettings": "Store settings",
+  "activities": "Activities",
+  "platform": "Platform",
+  "collapse": "Collapse navigation",
+  "expand": "Expand navigation",
+  "openMenu": "Open menu",
+  "account": "Account",
+  "logout": "Log out"
+}

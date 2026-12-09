@@ -1,0 +1,7 @@
+pre-commit:
+  commands:
+    secrets:
+      run: gitleaks git --staged --redact --no-banner
+    prettier:
+      glob: '*'
+      run: pnpm exec prettier --check --ignore-unknown {staged_files}

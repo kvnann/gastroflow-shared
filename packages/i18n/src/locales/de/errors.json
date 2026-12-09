@@ -1,0 +1,20 @@
+{
+  "VALIDATION_FAILED": "Bitte prüfen Sie Ihre Eingaben.",
+  "UNAUTHENTICATED": "Bitte melden Sie sich an.",
+  "INVALID_CREDENTIALS": "E-Mail-Adresse oder Passwort ist falsch.",
+  "TOTP_REQUIRED": "Bitte geben Sie Ihren Bestätigungscode ein.",
+  "TOTP_INVALID": "Der Bestätigungscode ist ungültig.",
+  "OWNER_2FA_REQUIRED": "Für Inhaberkonten ist die Zwei-Faktor-Authentifizierung erforderlich.",
+  "EMAIL_NOT_VERIFIED": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.",
+  "FORBIDDEN": "Dafür fehlt Ihnen die Berechtigung.",
+  "NOT_FOUND": "Der Eintrag wurde nicht gefunden.",
+  "CONFLICT": "Der Eintrag wurde zwischenzeitlich geändert. Bitte laden Sie neu.",
+  "EMAIL_TAKEN": "Diese E-Mail-Adresse wird bereits verwendet.",
+  "RATE_LIMITED": "Zu viele Anfragen. Bitte versuchen Sie es später erneut.",
+  "TOKEN_INVALID": "Der Link ist ungültig.",
+  "TOKEN_EXPIRED": "Der Link ist abgelaufen. Bitte fordern Sie einen neuen an.",
+  "BUSINESS_SUSPENDED": "Dieses Unternehmen ist derzeit gesperrt.",
+  "INTERNAL": "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.",
+  "NETWORK_ERROR": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.",
+  "INVALID_RESPONSE": "Die Antwort des Servers konnte nicht verarbeitet werden."
+}

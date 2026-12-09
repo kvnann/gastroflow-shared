@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig/node.json",
+  "compilerOptions": { "noEmit": true, "allowJs": true, "types": ["node"] },
+  "include": [
+    "eslint.js",
+    "eslint.d.ts",
+    "eslint.config.js",
+    "prettier.js",
+    "prettier.d.ts",
+    "rules",
+    "test/*.ts"
+  ]
+}

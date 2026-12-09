@@ -1,0 +1,20 @@
+{
+  "VALIDATION_FAILED": "Please check your input.",
+  "UNAUTHENTICATED": "Please log in.",
+  "INVALID_CREDENTIALS": "Email or password is incorrect.",
+  "TOTP_REQUIRED": "Please enter your verification code.",
+  "TOTP_INVALID": "The verification code is not valid.",
+  "OWNER_2FA_REQUIRED": "Owner accounts must use two-factor authentication.",
+  "EMAIL_NOT_VERIFIED": "Please verify your email address first.",
+  "FORBIDDEN": "You don't have permission to do this.",
+  "NOT_FOUND": "We couldn't find that item.",
+  "CONFLICT": "This item was changed in the meantime. Please reload.",
+  "EMAIL_TAKEN": "This email address is already in use.",
+  "RATE_LIMITED": "Too many requests. Please try again later.",
+  "TOKEN_INVALID": "This link is not valid.",
+  "TOKEN_EXPIRED": "This link has expired. Please request a new one.",
+  "BUSINESS_SUSPENDED": "This business is currently suspended.",
+  "INTERNAL": "Something went wrong. Please try again later.",
+  "NETWORK_ERROR": "Can't reach the server. Please check your internet connection.",
+  "INVALID_RESPONSE": "The server's response could not be processed."
+}

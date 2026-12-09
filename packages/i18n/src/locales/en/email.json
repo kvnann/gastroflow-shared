@@ -1,0 +1,20 @@
+{
+  "verify": {
+    "subject": "Verify your email address",
+    "greeting": "Hi {{firstName}},",
+    "intro": "Welcome to Gastroflow. Please verify your email address to activate your account.",
+    "action": "Verify email address",
+    "expiry_one": "This link is valid for {{count}} hour.",
+    "expiry_other": "This link is valid for {{count}} hours.",
+    "ignore": "If you didn't sign up, you can safely ignore this email."
+  },
+  "reset": {
+    "subject": "Reset your password",
+    "greeting": "Hi {{firstName}},",
+    "intro": "We received a request to reset the password for your account.",
+    "action": "Choose a new password",
+    "expiry_one": "This link is valid for {{count}} hour.",
+    "expiry_other": "This link is valid for {{count}} hours.",
+    "ignore": "If you didn't request this, you can safely ignore this email. Your password won't change."
+  }
+}

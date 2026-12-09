@@ -1,0 +1,112 @@
+import { describe, expect, expectTypeOf, test } from 'vitest';
+import {
+  endpoints,
+  loginRequestSchema,
+  registerRequestSchema,
+  tokenResponseSchema,
+  twoFactorDisableRequestSchema,
+  twoFactorEnableRequestSchema,
+  updateMeRequestSchema,
+  type LoginRequest,
+  type Me,
+  type RefreshRequest,
+  type RegisterRequest,
+  type TokenResponse,
+  type TwoFactorSetupResponse,
+  type UpdateMeRequest,
+} from '../src/index.js';
+
+describe('auth schemas', () => {
+  const login = { email: 'a@example.com', password: 'x'.repeat(10) };
+
+  test('login totp must be 6 digits', () => {
+    expect(loginRequestSchema.safeParse({ ...login, totpCode: '12345' }).success).toBe(false);
+    expect(loginRequestSchema.safeParse({ ...login, totpCode: '123456' }).success).toBe(true);
+    expect(loginRequestSchema.safeParse(login).success).toBe(true);
+  });
+
+  test('register enforces name length and locale', () => {
+    const base = { ...login, firstName: 'Ada', lastName: 'Lovelace', locale: 'de' };
+    expect(registerRequestSchema.safeParse(base).success).toBe(true);
+    expect(registerRequestSchema.safeParse({ ...base, firstName: '' }).success).toBe(false);
+    expect(registerRequestSchema.safeParse({ ...base, lastName: 'x'.repeat(81) }).success).toBe(
+      false,
+    );
+    expect(registerRequestSchema.safeParse({ ...base, locale: 'fr' }).success).toBe(false);
+  });
+
+  test('token response requires an ISO datetime', () => {
+    const ok = { accessToken: 't', accessTokenExpiresAt: '2030-01-01T00:00:00.000Z' };
+    expect(tokenResponseSchema.safeParse(ok).success).toBe(true);
+    expect(tokenResponseSchema.safeParse({ ...ok, accessTokenExpiresAt: 'tomorrow' }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe('login and two-factor schemas', () => {
+  test('login accepts any existing password up to 128 characters', () => {
+    const base = { email: 'a@example.com' };
+    expect(loginRequestSchema.safeParse({ ...base, password: 'short' }).success).toBe(true);
+    expect(loginRequestSchema.safeParse({ ...base, password: '' }).success).toBe(false);
+    expect(loginRequestSchema.safeParse({ ...base, password: 'x'.repeat(129) }).success).toBe(
+      false,
+    );
+  });
+
+  test('2fa enable and disable require a 6 digit code', () => {
+    const disable = { password: 'secret' };
+    for (const code of ['12345', 'abcdef']) {
+      expect(twoFactorEnableRequestSchema.safeParse({ code }).success).toBe(false);
+      expect(twoFactorDisableRequestSchema.safeParse({ ...disable, code }).success).toBe(false);
+    }
+    expect(twoFactorEnableRequestSchema.safeParse({ code: '123456' }).success).toBe(true);
+    expect(twoFactorDisableRequestSchema.safeParse({ ...disable, code: '123456' }).success).toBe(
+      true,
+    );
+  });
+
+  test('2fa disable rejects an empty password when one is sent', () => {
+    expect(twoFactorDisableRequestSchema.safeParse({ code: '123456', password: '' }).success).toBe(
+      false,
+    );
+    expect(
+      twoFactorDisableRequestSchema.safeParse({ code: '123456', password: 'secret' }).success,
+    ).toBe(true);
+  });
+});
+
+describe('exported types', () => {
+  test('request types use input and response types use output', () => {
+    expectTypeOf<LoginRequest['email']>().toEqualTypeOf<string>();
+    expectTypeOf<RegisterRequest['locale']>().toEqualTypeOf<'de' | 'en'>();
+    expectTypeOf<RefreshRequest['refreshToken']>().toEqualTypeOf<string | undefined>();
+    expectTypeOf<UpdateMeRequest['firstName']>().toEqualTypeOf<string | undefined>();
+    expectTypeOf<TokenResponse['accessToken']>().toEqualTypeOf<string>();
+    expectTypeOf<TwoFactorSetupResponse['secret']>().toEqualTypeOf<string>();
+    expectTypeOf<Me['emailVerified']>().toEqualTypeOf<boolean>();
+  });
+});
+
+describe('me schemas', () => {
+  test('updateMe rejects an empty object', () => {
+    expect(updateMeRequestSchema.safeParse({}).success).toBe(false);
+    expect(updateMeRequestSchema.safeParse({ firstName: 'Ada' }).success).toBe(true);
+  });
+});
+
+describe('endpoint table', () => {
+  test('routes and auth modes', () => {
+    expect(endpoints.auth.register).toMatchObject({
+      method: 'POST',
+      path: '/v1/auth/register',
+      auth: 'public',
+    });
+    expect(endpoints.auth.twoFactorDisable).toMatchObject({
+      path: '/v1/auth/2fa/disable',
+      auth: 'user',
+    });
+    expect(endpoints.auth.resendVerification.auth).toBe('user');
+    expect(endpoints.me.update).toMatchObject({ method: 'PATCH', path: '/v1/me', auth: 'user' });
+  });
+});
