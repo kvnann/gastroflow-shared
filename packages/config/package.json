@@ -13,8 +13,14 @@
     "registry": "https://npm.pkg.github.com"
   },
   "exports": {
-    "./eslint": "./eslint.js",
-    "./prettier": "./prettier.js",
+    "./eslint": {
+      "types": "./eslint.d.ts",
+      "default": "./eslint.js"
+    },
+    "./prettier": {
+      "types": "./prettier.d.ts",
+      "default": "./prettier.js"
+    },
     "./tsconfig/base.json": "./tsconfig/base.json",
     "./tsconfig/node.json": "./tsconfig/node.json",
     "./tsconfig/react.json": "./tsconfig/react.json",
@@ -23,7 +29,9 @@
   },
   "files": [
     "eslint.js",
+    "eslint.d.ts",
     "prettier.js",
+    "prettier.d.ts",
     "rules",
     "tsconfig"
   ],
