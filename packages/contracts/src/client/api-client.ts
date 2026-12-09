@@ -39,7 +39,9 @@ function validate<T extends z.ZodType>(schema: T, value: unknown): z.output<T> {
 }
 
 function serialise(value: unknown): string {
-  return typeof value === 'string' ? value : JSON.stringify(value);
+  return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean'
+    ? String(value)
+    : JSON.stringify(value);
 }
 
 async function readJson(response: Response): Promise<{ ok: true; value: unknown } | { ok: false }> {
@@ -107,28 +109,26 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
   async function runRefresh(): Promise<boolean> {
     expiryReported = false;
     const refreshToken = clientKind === 'mobile' ? await tokenStore.getRefreshToken() : null;
-    let succeeded = false;
-    if (clientKind === 'web' || refreshToken) {
-      try {
-        const body = refreshToken ? { refreshToken } : {};
-        const response = await send(endpoints.auth.refresh, { body });
-        const json = response.ok ? await readJson(response) : { ok: false as const };
-        const parsed = json.ok ? endpoints.auth.refresh.response.safeParse(json.value) : null;
-        if (parsed?.success) {
-          await tokenStore.setTokens({
-            accessToken: parsed.data.accessToken,
-            ...(parsed.data.refreshToken !== undefined
-              ? { refreshToken: parsed.data.refreshToken }
-              : {}),
-          });
-          succeeded = true;
-        }
-      } catch (error) {
-        if (!(error instanceof ApiError)) throw error;
-      }
+    if (clientKind === 'mobile' && !refreshToken) {
+      await expireSession();
+      return false;
     }
-    if (!succeeded) await expireSession();
-    return succeeded;
+    // Only an authentication rejection ends the session; network and server failures propagate with tokens kept.
+    const response = await send(endpoints.auth.refresh, {
+      body: refreshToken ? { refreshToken } : {},
+    });
+    if (response.status === 401 || response.status === 403) {
+      await expireSession();
+      return false;
+    }
+    const data = (await toResult(endpoints.auth.refresh, response)) as z.output<
+      typeof endpoints.auth.refresh.response
+    >;
+    await tokenStore.setTokens({
+      accessToken: data.accessToken,
+      ...(data.refreshToken !== undefined ? { refreshToken: data.refreshToken } : {}),
+    });
+    return true;
   }
 
   function refreshOnce(): Promise<boolean> {

@@ -265,14 +265,80 @@ describe('api client', () => {
       params: z.object({ id: z.string() }),
       query: z.object({
         page: z.number().optional(),
+        flag: z.boolean().optional(),
         q: z.string().optional(),
       }),
       response: z.object({}),
     } as const;
     const { client, calls } = setup(() => json(200, {}));
-    await client.call(endpoint, { params: { id: 'a b' }, query: { page: 2, q: undefined } });
+    await client.call(endpoint, {
+      params: { id: 'a b' },
+      query: { page: 2, flag: true, q: undefined },
+    });
     expect(calls[0]?.path).toBe('/v1/things/a%20b');
-    expect(calls[0]?.query).toBe('?page=2');
+    expect(calls[0]?.query).toBe('?page=2&flag=true');
+  });
+});
+
+describe('refresh failures that are not authentication rejections', () => {
+  async function failing(refresh: Handler) {
+    const ctx = setup((call, index) =>
+      call.path === '/v1/auth/refresh' ? refresh(call, index) : unauthorized(),
+    );
+    await ctx.store.setTokens({ accessToken: 'old' });
+    return ctx;
+  }
+
+  test('network failure keeps tokens and rejects every waiter with NETWORK_ERROR', async () => {
+    const { client, store, clear, onSessionExpired } = await failing(() => {
+      throw new TypeError('offline');
+    });
+    const results = await Promise.allSettled([client.call(me, {}), client.call(me, {})]);
+    for (const r of results) {
+      expect(r).toMatchObject({ status: 'rejected', reason: { status: 0, code: 'NETWORK_ERROR' } });
+    }
+    expect(clear).not.toHaveBeenCalled();
+    expect(onSessionExpired).not.toHaveBeenCalled();
+    expect(store.getAccessToken()).toBe('old');
+  });
+
+  test('503 during refresh keeps tokens and rejects waiters with that error', async () => {
+    const { client, store, clear, onSessionExpired } = await failing(() =>
+      json(503, { code: 'INTERNAL', message: 'down' }),
+    );
+    const results = await Promise.allSettled([client.call(me, {}), client.call(me, {})]);
+    for (const r of results) {
+      expect(r).toMatchObject({ status: 'rejected', reason: { status: 503, code: 'INTERNAL' } });
+    }
+    expect(clear).not.toHaveBeenCalled();
+    expect(onSessionExpired).not.toHaveBeenCalled();
+    expect(store.getAccessToken()).toBe('old');
+  });
+
+  test('403 during refresh expires the session', async () => {
+    const { client, clear, onSessionExpired } = await failing(() =>
+      json(403, { code: 'FORBIDDEN', message: 'no' }),
+    );
+    await expect(client.call(me, {})).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    expect(clear).toHaveBeenCalledTimes(1);
+    expect(onSessionExpired).toHaveBeenCalledTimes(1);
+  });
+
+  test('a later call after a network failure refreshes again', async () => {
+    let offline = true;
+    const { client, calls } = setup((call) => {
+      if (call.path === '/v1/auth/refresh') {
+        if (offline) throw new TypeError('offline');
+        return json(200, tokens);
+      }
+      return call.headers.authorization === 'Bearer new-access'
+        ? json(200, meBody)
+        : unauthorized();
+    });
+    await expect(client.call(me, {})).rejects.toMatchObject({ code: 'NETWORK_ERROR' });
+    offline = false;
+    await expect(client.call(me, {})).resolves.toEqual(meBody);
+    expect(calls.filter((c) => c.path === '/v1/auth/refresh')).toHaveLength(2);
   });
 });
 
