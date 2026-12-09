@@ -28,7 +28,8 @@
     "tsconfig"
   ],
   "scripts": {
-    "lint": "prettier --check .",
+    "build": "echo \"nothing to build\"",
+    "lint": "eslint . && prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
