@@ -342,6 +342,61 @@ describe('refresh failures that are not authentication rejections', () => {
   });
 });
 
+describe('late 401 from a request sent with a stale token', () => {
+  function next(queue: { promise: Promise<Response> }[]): Promise<Response> {
+    const item = queue.shift();
+    if (!item) throw new Error('unexpected extra request');
+    return item.promise;
+  }
+
+  function deferred() {
+    let resolve!: (response: Response) => void;
+    const promise = new Promise<Response>((r) => {
+      resolve = r;
+    });
+    return { promise, resolve };
+  }
+
+  test('after a failed refresh it neither refreshes nor expires the session again', async () => {
+    const late = deferred();
+    const first = deferred();
+    const pending = [first, late];
+    const { client, calls, store, clear, onSessionExpired } = setup((call) =>
+      call.path === '/v1/auth/refresh' ? unauthorized() : next(pending),
+    );
+    await store.setTokens({ accessToken: 'old' });
+    clear.mockClear();
+    const a = client.call(me, {});
+    const b = client.call(me, {});
+    first.resolve(unauthorized());
+    await expect(a).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    late.resolve(unauthorized());
+    await expect(b).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    expect(calls.filter((c) => c.path === '/v1/auth/refresh')).toHaveLength(1);
+    expect(clear).toHaveBeenCalledTimes(1);
+    expect(onSessionExpired).toHaveBeenCalledTimes(1);
+  });
+
+  test('after a successful refresh it retries once with the new token', async () => {
+    const late = deferred();
+    const first = deferred();
+    const pending = [first, late];
+    const { client, calls, store } = setup((call) => {
+      if (call.path === '/v1/auth/refresh') return json(200, tokens);
+      return call.headers.authorization === 'Bearer new-access' ? json(200, meBody) : next(pending);
+    });
+    await store.setTokens({ accessToken: 'old' });
+    const a = client.call(me, {});
+    const b = client.call(me, {});
+    first.resolve(unauthorized());
+    await expect(a).resolves.toEqual(meBody);
+    late.resolve(unauthorized());
+    await expect(b).resolves.toEqual(meBody);
+    expect(calls.filter((c) => c.path === '/v1/auth/refresh')).toHaveLength(1);
+    expect(calls.filter((c) => c.headers.authorization === 'Bearer new-access')).toHaveLength(2);
+  });
+});
+
 describe('memory token store', () => {
   test('keeps and clears both tokens', async () => {
     const store = createMemoryTokenStore();

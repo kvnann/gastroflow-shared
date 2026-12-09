@@ -107,7 +107,6 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
   }
 
   async function runRefresh(): Promise<boolean> {
-    expiryReported = false;
     const refreshToken = clientKind === 'mobile' ? await tokenStore.getRefreshToken() : null;
     if (clientKind === 'mobile' && !refreshToken) {
       await expireSession();
@@ -128,6 +127,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       accessToken: data.accessToken,
       ...(data.refreshToken !== undefined ? { refreshToken: data.refreshToken } : {}),
     });
+    expiryReported = false;
     return true;
   }
 
@@ -168,9 +168,18 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       input: EndpointInput<E>,
     ): Promise<EndpointOutput<E>> {
       const raw = input as RawInput;
+      const sentToken = tokenStore.getAccessToken();
+      // A new session starts when a request goes out with a token again after an expiry.
+      if (sentToken !== null) expiryReported = false;
       let response = await send(endpoint, raw);
       if (response.status === 401 && endpoint.auth === 'user') {
-        if (!(await refreshOnce())) throw new ApiError(401, 'UNAUTHENTICATED');
+        const currentToken = tokenStore.getAccessToken();
+        if (currentToken !== sentToken) {
+          // The token changed while this request was in flight, so its 401 belongs to the old session.
+          if (currentToken === null) throw new ApiError(401, 'UNAUTHENTICATED');
+        } else if (!(await refreshOnce())) {
+          throw new ApiError(401, 'UNAUTHENTICATED');
+        }
         response = await send(endpoint, raw);
         if (response.status === 401) {
           await expireSession();
