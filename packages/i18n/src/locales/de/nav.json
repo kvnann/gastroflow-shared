@@ -1,0 +1,17 @@
+{
+  "dashboard": "Dashboard",
+  "shifts": "Schichtplan",
+  "availability": "Verfügbarkeit",
+  "absences": "Abwesenheiten",
+  "workers": "Mitarbeitende",
+  "timeTracking": "Zeiterfassung",
+  "payroll": "Lohnabrechnung",
+  "storeSettings": "Filialeinstellungen",
+  "activities": "Aktivitäten",
+  "platform": "Plattform",
+  "collapse": "Navigation einklappen",
+  "expand": "Navigation ausklappen",
+  "openMenu": "Menü öffnen",
+  "account": "Konto",
+  "logout": "Abmelden"
+}

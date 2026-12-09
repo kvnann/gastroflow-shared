@@ -1,0 +1,12 @@
+{
+  "save": "Speichern",
+  "cancel": "Abbrechen",
+  "confirm": "Bestätigen",
+  "retry": "Erneut versuchen",
+  "loading": "Wird geladen …",
+  "language": "Sprache",
+  "languages": {
+    "de": "Deutsch",
+    "en": "Englisch"
+  }
+}

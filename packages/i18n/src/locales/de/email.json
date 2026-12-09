@@ -1,0 +1,18 @@
+{
+  "verify": {
+    "subject": "Bestätigen Sie Ihre E-Mail-Adresse",
+    "greeting": "Hallo {{firstName}},",
+    "intro": "willkommen bei Gastroflow. Bitte bestätigen Sie Ihre E-Mail-Adresse, um Ihr Konto zu aktivieren.",
+    "action": "E-Mail-Adresse bestätigen",
+    "expiry": "Der Link ist {{hours}} Stunden gültig.",
+    "ignore": "Wenn Sie sich nicht registriert haben, können Sie diese Nachricht ignorieren."
+  },
+  "reset": {
+    "subject": "Passwort zurücksetzen",
+    "greeting": "Hallo {{firstName}},",
+    "intro": "wir haben eine Anfrage erhalten, das Passwort für Ihr Konto zurückzusetzen.",
+    "action": "Neues Passwort festlegen",
+    "expiry": "Der Link ist {{hours}} Stunden gültig.",
+    "ignore": "Wenn Sie das nicht angefordert haben, können Sie diese Nachricht ignorieren. Ihr Passwort bleibt unverändert."
+  }
+}
