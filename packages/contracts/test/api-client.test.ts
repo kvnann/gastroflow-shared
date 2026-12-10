@@ -292,7 +292,9 @@ describe('401 responses that are not an expired session', () => {
       json(401, { code: 'TOTP_INVALID', message: 'wrong code', requestId: 'req-9' }),
     );
     await store.setTokens({ accessToken: 'old' });
-    await expect(client.call(twoFactor, { body: { code: '123456' } })).rejects.toMatchObject({
+    await expect(
+      client.call(twoFactor, { body: { code: '123456', password: 'secret' } }),
+    ).rejects.toMatchObject({
       status: 401,
       code: 'TOTP_INVALID',
       message: 'wrong code',
@@ -303,13 +305,33 @@ describe('401 responses that are not an expired session', () => {
     expect(onSessionExpired).not.toHaveBeenCalled();
   });
 
+  test('twoFactorEnable sends the password with the code', async () => {
+    const { client, calls, store } = setup(() =>
+      json(401, { code: 'INVALID_CREDENTIALS', message: 'wrong password' }),
+    );
+    await store.setTokens({ accessToken: 'old' });
+    await expect(
+      client.call(twoFactor, { body: { code: '123456', password: 'secret' } }),
+    ).rejects.toMatchObject({ code: 'INVALID_CREDENTIALS' });
+    expect(calls[0]?.body).toEqual({ code: '123456', password: 'secret' });
+  });
+
+  test('twoFactorEnable without a password fails before any network call', async () => {
+    const { client, calls } = setup(() => json(200, {}));
+    // @ts-expect-error the password is required by the contract
+    await expect(client.call(twoFactor, { body: { code: '123456' } })).rejects.toBeDefined();
+    expect(calls).toHaveLength(0);
+  });
+
   test('a business 401 on the retry is returned as is without expiring the session', async () => {
     const { client, calls, store, onSessionExpired } = setup((call, index) => {
       if (call.path === '/v1/auth/refresh') return json(200, tokens);
       return index === 0 ? unauthorized() : json(401, { code: 'TOTP_INVALID', message: 'wrong' });
     });
     await store.setTokens({ accessToken: 'old' });
-    await expect(client.call(twoFactor, { body: { code: '123456' } })).rejects.toMatchObject({
+    await expect(
+      client.call(twoFactor, { body: { code: '123456', password: 'secret' } }),
+    ).rejects.toMatchObject({
       status: 401,
       code: 'TOTP_INVALID',
     });

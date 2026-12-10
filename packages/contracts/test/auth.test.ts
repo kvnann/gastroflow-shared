@@ -57,13 +57,25 @@ describe('login and two-factor schemas', () => {
   test('2fa enable and disable require a 6 digit code', () => {
     const disable = { password: 'secret' };
     for (const code of ['12345', 'abcdef']) {
-      expect(twoFactorEnableRequestSchema.safeParse({ code }).success).toBe(false);
+      expect(twoFactorEnableRequestSchema.safeParse({ ...disable, code }).success).toBe(false);
       expect(twoFactorDisableRequestSchema.safeParse({ ...disable, code }).success).toBe(false);
     }
-    expect(twoFactorEnableRequestSchema.safeParse({ code: '123456' }).success).toBe(true);
+    expect(twoFactorEnableRequestSchema.safeParse({ ...disable, code: '123456' }).success).toBe(
+      true,
+    );
     expect(twoFactorDisableRequestSchema.safeParse({ ...disable, code: '123456' }).success).toBe(
       true,
     );
+  });
+
+  test('2fa enable requires a non-empty password', () => {
+    expect(twoFactorEnableRequestSchema.safeParse({ code: '123456' }).success).toBe(false);
+    expect(twoFactorEnableRequestSchema.safeParse({ code: '123456', password: '' }).success).toBe(
+      false,
+    );
+    expect(
+      twoFactorEnableRequestSchema.safeParse({ code: '123456', password: 'secret' }).success,
+    ).toBe(true);
   });
 
   test('2fa disable rejects an empty password when one is sent', () => {
