@@ -1,0 +1,16 @@
+{
+  "title": "Kontoeinstellungen",
+  "profile": {
+    "title": "Profil",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "email": "E-Mail-Adresse"
+  },
+  "security": {
+    "title": "Sicherheit"
+  },
+  "twoFactor": {
+    "title": "Zwei-Faktor-Authentifizierung"
+  },
+  "appVersion": "App-Version {{version}}"
+}
