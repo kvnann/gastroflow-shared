@@ -13,5 +13,8 @@
   "expand": "Navigation ausklappen",
   "openMenu": "Menü öffnen",
   "account": "Konto",
-  "logout": "Abmelden"
+  "logout": "Abmelden",
+  "main": "Hauptnavigation",
+  "userMenu": "Benutzermenü",
+  "closeMenu": "Menü schließen"
 }

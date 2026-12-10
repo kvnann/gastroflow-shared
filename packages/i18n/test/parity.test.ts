@@ -123,6 +123,15 @@ describe('resources', () => {
     }
   });
 
+  test('shell namespaces and strings exist', () => {
+    expect(namespaces).toEqual(expect.arrayContaining(['account', 'home']));
+    expect(resources.en.home.greeting).toBe('Hello, {{firstName}}');
+    expect(resources.de.account.title).toBe('Kontoeinstellungen');
+    expect(resources.de.common.notFound.home).toBe('Zur Startseite');
+    expect(resources.en.auth.totp.verifyEmailFirst).toContain('verify your email');
+    expect(resources.de.nav.closeMenu).toBe('Menü schließen');
+  });
+
   test('supported locales match the contracts locale schema', () => {
     expect([...supportedLocales]).toEqual(localeSchema.options);
   });

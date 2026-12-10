@@ -13,5 +13,8 @@
   "expand": "Expand navigation",
   "openMenu": "Open menu",
   "account": "Account",
-  "logout": "Log out"
+  "logout": "Log out",
+  "main": "Main navigation",
+  "userMenu": "User menu",
+  "closeMenu": "Close menu"
 }

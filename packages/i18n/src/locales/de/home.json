@@ -1,0 +1,4 @@
+{
+  "greeting": "Hallo, {{firstName}}",
+  "empty": "Hier sehen Sie bald Ihre Schichten und Arbeitszeiten."
+}

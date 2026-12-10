@@ -8,5 +8,19 @@
   "languages": {
     "de": "Deutsch",
     "en": "Englisch"
+  },
+  "appName": "Gastroflow",
+  "close": "Schließen",
+  "back": "Zurück",
+  "saved": "Ihre Änderungen wurden gespeichert.",
+  "sessionExpired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Die gesuchte Seite gibt es nicht.",
+    "home": "Zur Startseite"
+  },
+  "offline": {
+    "title": "Keine Verbindung",
+    "description": "Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
   }
 }
