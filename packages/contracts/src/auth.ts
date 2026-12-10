@@ -41,12 +41,14 @@ export const twoFactorSetupResponseSchema = z.object({
   secret: z.string(),
 });
 
-export const twoFactorEnableRequestSchema = z.object({ code: totpCodeSchema });
-
-export const twoFactorDisableRequestSchema = z.object({
+const twoFactorConfirmationSchema = z.object({
   code: totpCodeSchema,
   password: z.string().min(1),
 });
+
+export const twoFactorEnableRequestSchema = twoFactorConfirmationSchema;
+
+export const twoFactorDisableRequestSchema = twoFactorConfirmationSchema;
 
 export type RegisterRequest = z.input<typeof registerRequestSchema>;
 export type LoginRequest = z.input<typeof loginRequestSchema>;
