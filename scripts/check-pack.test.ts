@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -77,6 +78,18 @@ describe.each(Object.keys(built))('%s published entry points', (pkg) => {
     const cjs = createRequire(import.meta.url)(cjsPath) as Record<string, unknown>;
     expect(esm[exportName]).toBeDefined();
     expect(cjs[exportName]).toBeDefined();
+  });
+});
+
+describe('contracts zod dependency', () => {
+  test('zod is a peer dependency only and is not bundled', () => {
+    const manifest = packManifest(pkgDir('contracts'));
+    expect(manifest.peerDependencies).toHaveProperty('zod');
+    expect(manifest.dependencies ?? {}).not.toHaveProperty('zod');
+    expect(manifest.optionalDependencies ?? {}).not.toHaveProperty('zod');
+    const bundle = readFileSync(resolve(pkgDir('contracts'), 'dist/index.mjs'), 'utf8');
+    expect(bundle).toMatch(/from ["']zod["']/);
+    expect(bundle).not.toContain('ZodError');
   });
 });
 

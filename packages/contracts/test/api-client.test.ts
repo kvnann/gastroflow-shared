@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { z } from 'zod';
 import {
   ApiError,
+  defineEndpoint,
   createApiClient,
   createMemoryTokenStore,
   endpoints,
@@ -380,6 +381,17 @@ describe('refreshSession', () => {
 });
 
 describe('session expiry re-arming', () => {
+  test('refreshSession reports expiry again after the app stores new tokens', async () => {
+    const { client, store, onSessionExpired } = setup(() => unauthorized());
+    await store.setTokens({ accessToken: 'old' });
+    await expect(client.call(me, {})).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    expect(onSessionExpired).toHaveBeenCalledTimes(1);
+    await store.setTokens({ accessToken: 'logged-in-again' });
+    await expect(client.refreshSession()).resolves.toBe(false);
+    expect(onSessionExpired).toHaveBeenCalledTimes(2);
+    expect(store.getAccessToken()).toBeNull();
+  });
+
   test('reports expiry again after the app stores new tokens', async () => {
     const { client, store, onSessionExpired } = setup(() => unauthorized());
     await store.setTokens({ accessToken: 'old' });
@@ -388,6 +400,22 @@ describe('session expiry re-arming', () => {
     await store.setTokens({ accessToken: 'logged-in-again' });
     await expect(client.call(me, {})).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
     expect(onSessionExpired).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('optional query', () => {
+  const list = defineEndpoint({
+    method: 'GET',
+    path: '/v1/things',
+    auth: 'user',
+    query: z.object({ search: z.string().optional() }),
+    response: z.object({}),
+  });
+
+  test('an endpoint with only optional query fields accepts no input', async () => {
+    const { client, calls } = setup(() => json(200, {}));
+    await expect(client.call(list)).resolves.toEqual({});
+    expect(calls[0]?.query).toBe('');
   });
 });
 

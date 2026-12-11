@@ -35,7 +35,8 @@ export interface ApiClient {
   /**
    * Refreshes the session through the same single-flight refresh used after a 401.
    * Resolves true when new tokens were stored and false when the session is gone; network
-   * and server failures reject and keep the tokens.
+   * and server failures reject and keep the tokens. With no session it returns false and
+   * fires `onSessionExpired`.
    */
   refreshSession(): Promise<boolean>;
 }
@@ -81,7 +82,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
 
   async function send(endpoint: EndpointDef, input: RawInput): Promise<Response> {
     const params = endpoint.params ? validate(endpoint.params, input.params) : undefined;
-    const query = endpoint.query ? validate(endpoint.query, input.query) : undefined;
+    const query = endpoint.query ? validate(endpoint.query, input.query ?? {}) : undefined;
     const body = endpoint.body ? validate(endpoint.body, input.body) : undefined;
 
     const url = new URL(
@@ -125,6 +126,8 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
   }
 
   async function runRefresh(): Promise<boolean> {
+    // Mirrors call(): storing tokens again after an expiry starts a new session.
+    if (tokenStore.getAccessToken() !== null) expiryReported = false;
     const refreshToken = clientKind === 'mobile' ? await tokenStore.getRefreshToken() : null;
     if (clientKind === 'mobile' && !refreshToken) {
       await expireSession();
