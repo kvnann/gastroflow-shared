@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { createStoreRequestSchema, addressSchema } from './stores.js';
-import { uuidSchema } from './primitives.js';
+import { instantSchema, uuidSchema } from './primitives.js';
 
 /** Whether a business may use the platform. */
 export const businessStatusSchema = z.enum(['active', 'suspended']);
@@ -18,7 +18,7 @@ export const businessSchema = z.object({
   ...businessFields,
   country: z.literal('DE'),
   status: businessStatusSchema,
-  createdAt: z.iso.datetime(),
+  createdAt: instantSchema,
 });
 export type Business = z.output<typeof businessSchema>;
 

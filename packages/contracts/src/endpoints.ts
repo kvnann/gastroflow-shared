@@ -39,12 +39,13 @@ import {
   memberPermissionsSchema,
   myPermissionsSchema,
   putPermissionsRequestSchema,
-  staleGrantSchema,
+  staleGrantListSchema,
 } from './permissions.js';
 import { uuidSchema } from './primitives.js';
 import {
   contractSchema,
   createContractRequestSchema,
+  payOverrideResultSchema,
   payOverrideSchema,
   putPayOverrideRequestSchema,
 } from './employment.js';
@@ -374,7 +375,7 @@ export const endpoints = {
       path: '/v1/businesses/:businessId/stores/:storeId/permissions/review',
       auth: 'user',
       params: storeParams,
-      response: z.array(staleGrantSchema),
+      response: staleGrantListSchema,
     }),
   },
   contracts: {
@@ -400,7 +401,7 @@ export const endpoints = {
       path: '/v1/businesses/:businessId/members/:memberId/stores/:storeId/pay-override',
       auth: 'user',
       params: memberStoreParams,
-      response: payOverrideSchema.nullable(),
+      response: payOverrideResultSchema,
     }),
     put: defineEndpoint({
       method: 'PUT',

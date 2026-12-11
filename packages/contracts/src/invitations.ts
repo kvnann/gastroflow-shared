@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { storeRoleSchema } from './members.js';
 import { profileFieldsSchema } from './me.js';
-import { emailSchema, uuidSchema } from './primitives.js';
+import { emailSchema, instantSchema, uuidSchema } from './primitives.js';
 
 const invitationStoreSchema = z.object({ storeId: uuidSchema, role: storeRoleSchema });
 
@@ -15,7 +15,7 @@ export const invitationSchema = z.object({
   lastName: z.string(),
   stores: z.array(invitationStoreSchema),
   status: invitationStatusSchema,
-  expiresAt: z.iso.datetime({ offset: true }),
+  expiresAt: instantSchema,
   invitedBy: z.object({ memberId: uuidSchema, name: z.string() }),
 });
 export type Invitation = z.output<typeof invitationSchema>;
@@ -31,7 +31,7 @@ export const createInvitationRequestSchema = z.object({
       'Stores must be unique',
     ),
 });
-export type CreateInvitationRequest = z.output<typeof createInvitationRequestSchema>;
+export type CreateInvitationRequest = z.input<typeof createInvitationRequestSchema>;
 
 /** What an invitee may see before signing in; the email is masked. */
 export const invitationPreviewSchema = z.object({

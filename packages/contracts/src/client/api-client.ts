@@ -182,8 +182,9 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     return parsed.data;
   }
 
-  // Only a missing or unrecognised body, or UNAUTHENTICATED, means the access token expired;
-  // other 401 codes (wrong TOTP code, wrong password) are ordinary business errors.
+  // Only a missing or malformed body, or UNAUTHENTICATED, means the access token expired; other
+  // 401 codes (wrong TOTP code, wrong password, codes this client does not know yet and so reads
+  // as INTERNAL) are ordinary business errors.
   function isExpiredToken(json: ParsedBody): boolean {
     const envelope = json.ok ? apiErrorSchema.safeParse(json.value) : null;
     return !envelope?.success || envelope.data.code === 'UNAUTHENTICATED';

@@ -6,7 +6,14 @@ import {
   platformBusinessSchema,
   auditQuerySchema,
   auditEntrySchema,
+  vacationBelowMinimumDetailsSchema,
   type AuditEntry,
+  type Contract,
+  type ContractWarning,
+  type PayOverride,
+  type PayOverrideResult,
+  type PutPayOverrideRequest,
+  type SuspendBusinessRequest,
 } from '../src/index.js';
 
 const base = {
@@ -183,19 +190,70 @@ describe('contractSchema', () => {
     });
     expect(r.success).toBe(true);
   });
-  test('rejects unknown warnings', () => {
+  test('drops warnings this client does not know and keeps known ones', () => {
+    const parsed = contractSchema.parse({
+      ...hourly,
+      ...ids,
+      validTo: null,
+      warnings: ['MAX_DAILY_HOURS', 'MINIJOB_CAP_EXCEEDED'],
+    });
+    expect(parsed.warnings).toEqual(['MINIJOB_CAP_EXCEEDED']);
+    expectTypeOf<Contract['warnings']>().toEqualTypeOf<ContractWarning[]>();
     expect(
-      contractSchema.safeParse({ ...hourly, ...ids, validTo: null, warnings: ['X'] }).success,
+      contractSchema.safeParse({ ...hourly, ...ids, validTo: null, warnings: [1] }).success,
     ).toBe(false);
   });
 });
 
 describe('audit and platform', () => {
+  const ids = {
+    id: '0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b',
+    memberId: '0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c',
+  };
   test('audit query accepts a string limit', () => {
     expect(auditQuerySchema.parse({ limit: '20' }).limit).toBe(20);
   });
   test('platform business requires owners', () => {
     expect(platformBusinessSchema.safeParse({}).success).toBe(false);
+  });
+  test('platform owners keep a stored email the strict email check would refuse', () => {
+    const business = {
+      id: ids.id,
+      displayName: 'Cafe Mitte',
+      legalName: 'Cafe Mitte GmbH',
+      status: 'active',
+      createdAt: '2026-03-01T10:00:00+00:00',
+      storeCount: 1,
+      memberCount: 3,
+      owners: [{ name: 'Mia Schneider', email: 'Mia..Schneider@example.com' }],
+    };
+    expect(platformBusinessSchema.parse(business).owners[0]?.email).toBe(
+      'Mia..Schneider@example.com',
+    );
+  });
+  test('pay override lookup wraps a missing override instead of answering null', () => {
+    const response = endpoints.payOverrides.get.response;
+    expect(response.parse({ payOverride: null })).toEqual({ payOverride: null });
+    const override = {
+      memberId: ids.memberId,
+      storeId: ids.id,
+      hourlyRateCents: 1600,
+      validFrom: '2026-03-01',
+    };
+    expect(response.parse({ payOverride: override })).toEqual({ payOverride: override });
+    expect(response.safeParse(null).success).toBe(false);
+    expectTypeOf<PayOverrideResult>().toEqualTypeOf<{ payOverride: PayOverride | null }>();
+  });
+  test('vacation error details name the minimum', () => {
+    expect(vacationBelowMinimumDetailsSchema.parse({ minimum: 20 })).toEqual({ minimum: 20 });
+    expect(vacationBelowMinimumDetailsSchema.safeParse({}).success).toBe(false);
+  });
+  test('request body types are exported as inputs', () => {
+    expectTypeOf<PutPayOverrideRequest>().toEqualTypeOf<{
+      hourlyRateCents: number | null;
+      validFrom: string;
+    }>();
+    expectTypeOf<SuspendBusinessRequest>().toEqualTypeOf<{ reason: string }>();
   });
   test('endpoints exist', () => {
     expect(endpoints.contracts.create.method).toBe('POST');

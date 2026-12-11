@@ -17,6 +17,8 @@ export const membershipSchema = z.object({
   memberId: uuidSchema,
   isOwner: z.boolean(),
   clockCode: z.number().int(),
+  /** Whether the member has set a kiosk PIN in this business; the PIN itself is never sent. */
+  hasPin: z.boolean(),
   stores: z.array(
     z.object({
       id: uuidSchema,

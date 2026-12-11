@@ -1,7 +1,43 @@
 import { z } from 'zod';
 import { pageLimitSchema } from './pagination.js';
-import { uuidSchema } from './primitives.js';
+import { instantSchema, isoDateSchema, uuidSchema } from './primitives.js';
 
+/** Actions the API records in the audit log; backend and translations share this list. */
+export const auditActions = [
+  'business.created',
+  'business.updated',
+  'business.suspended',
+  'business.unsuspended',
+  'store.created',
+  'store.updated',
+  'store.archived',
+  'member.joined',
+  'member.updated',
+  'member.left',
+  'member.store_assigned',
+  'member.store_unassigned',
+  'owner.added',
+  'owner.removed',
+  'invitation.created',
+  'invitation.revoked',
+  'invitation.resent',
+  'invitation.accepted',
+  'permissions.changed',
+  'contract.created',
+  'pay_override.set',
+  'pin.changed',
+] as const;
+export type AuditAction = (typeof auditActions)[number];
+
+// z.unknown() accepts a missing key; the API always sends before/after, using null for none.
+const snapshotSchema = z
+  .unknown()
+  .refine((v) => v !== undefined, { error: 'must be present; use null for no value' });
+
+/**
+ * One audit log entry. `action` stays a plain string so entries recorded by a newer server
+ * (new actions in later phases) still parse; clients fall back to the raw action text.
+ */
 export const auditEntrySchema = z.object({
   id: uuidSchema,
   storeId: uuidSchema.nullable(),
@@ -9,20 +45,24 @@ export const auditEntrySchema = z.object({
   action: z.string(),
   entityType: z.string(),
   entityId: z.string(),
-  // Required keys: `z.unknown()` alone would make them optional in the inferred type.
-  before: z.unknown().refine((v) => v !== undefined, { error: 'required' }),
-  after: z.unknown().refine((v) => v !== undefined, { error: 'required' }),
+  before: snapshotSchema,
+  after: snapshotSchema,
   reason: z.string().nullable(),
-  createdAt: z.iso.datetime({ offset: true }),
+  createdAt: instantSchema,
 });
 export type AuditEntry = z.output<typeof auditEntrySchema>;
 
-/** Filters and paging for the audit log. */
+/**
+ * Filters and paging for the audit log. `from` and `to` are calendar days in the store's time
+ * zone, both inclusive.
+ */
 export const auditQuerySchema = z.object({
   storeId: uuidSchema.optional(),
   action: z.string().max(80).optional(),
   entityType: z.string().max(80).optional(),
   entityId: z.string().max(80).optional(),
+  from: isoDateSchema.optional(),
+  to: isoDateSchema.optional(),
   cursor: z.string().optional(),
   limit: pageLimitSchema,
 });

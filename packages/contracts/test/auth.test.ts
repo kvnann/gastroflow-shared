@@ -1,6 +1,8 @@
 import { describe, expect, expectTypeOf, test } from 'vitest';
 import {
+  businessSchema,
   endpoints,
+  instantSchema,
   loginRequestSchema,
   profileFieldsSchema,
   registerRequestSchema,
@@ -73,6 +75,26 @@ describe('auth schemas', () => {
     expect(tokenResponseSchema.safeParse({ ...ok, accessTokenExpiresAt: 'tomorrow' }).success).toBe(
       false,
     );
+  });
+
+  test('every response instant accepts a UTC offset as well as Z', () => {
+    const ok = { userId, accessToken: 't', accessTokenExpiresAt: '2030-01-01T01:00:00+01:00' };
+    expect(tokenResponseSchema.safeParse(ok).success).toBe(true);
+    expect(instantSchema.safeParse('2030-01-01T00:00:00Z').success).toBe(true);
+    expect(instantSchema.safeParse('2030-01-01T00:00:00+00:00').success).toBe(true);
+    expect(instantSchema.safeParse('2030-01-01').success).toBe(false);
+    expect(
+      businessSchema.safeParse({
+        id: userId,
+        displayName: 'Cafe Mitte',
+        legalName: 'Cafe Mitte GmbH',
+        address: { street: 'Hauptstraße 1', postalCode: '10115', city: 'Berlin' },
+        taxNumber: null,
+        country: 'DE',
+        status: 'active',
+        createdAt: '2026-03-01T10:00:00+00:00',
+      }).success,
+    ).toBe(true);
   });
 });
 

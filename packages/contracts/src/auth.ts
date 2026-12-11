@@ -1,6 +1,12 @@
 import { z } from 'zod';
 import { profileFieldsSchema } from './me.js';
-import { emailSchema, localeSchema, passwordSchema, uuidSchema } from './primitives.js';
+import {
+  emailSchema,
+  instantSchema,
+  localeSchema,
+  passwordSchema,
+  uuidSchema,
+} from './primitives.js';
 
 export const registerRequestSchema = z.object({
   email: emailSchema,
@@ -26,7 +32,7 @@ export const loginRequestSchema = z.object({
 export const tokenResponseSchema = z.object({
   userId: uuidSchema,
   accessToken: z.string(),
-  accessTokenExpiresAt: z.iso.datetime(),
+  accessTokenExpiresAt: instantSchema,
   refreshToken: z.string().optional(),
 });
 

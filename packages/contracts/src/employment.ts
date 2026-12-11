@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { droppingUnknown } from './forward-compatible.js';
 import { isoDateSchema, moneyCentsSchema, uuidSchema } from './primitives.js';
 
 export const employmentTypeSchema = z.enum([
@@ -9,10 +10,12 @@ export const employmentTypeSchema = z.enum([
   'apprentice',
   'other',
 ]);
+export type EmploymentType = z.output<typeof employmentTypeSchema>;
 export const payTypeSchema = z.enum(['hourly', 'fixed', 'fixed_plus_hourly']);
 export type PayType = z.output<typeof payTypeSchema>;
 
 export const contractWarningSchema = z.enum(['BELOW_MINIMUM_WAGE', 'MINIJOB_CAP_EXCEEDED']);
+export type ContractWarning = z.output<typeof contractWarningSchema>;
 
 const contractFieldsSchema = z.object({
   type: employmentTypeSchema,
@@ -33,7 +36,8 @@ const contractFieldsSchema = z.object({
 
 /**
  * New contract version for a member. Pay-type consistency is checked here; the vacation minimum
- * is checked server-side (`VACATION_BELOW_MINIMUM`) so the error can name the minimum.
+ * depends on legal rules the server owns, so it is checked there (`VACATION_BELOW_MINIMUM`, with
+ * the minimum in `details`, see `vacationBelowMinimumDetailsSchema`).
  */
 export const createContractRequestSchema = contractFieldsSchema.superRefine((c, ctx) => {
   const need = (ok: boolean, path: keyof typeof c, message: string): void => {
@@ -70,7 +74,8 @@ export const contractSchema = contractFieldsSchema.extend({
   id: uuidSchema,
   memberId: uuidSchema,
   validTo: isoDateSchema.nullable(),
-  warnings: z.array(contractWarningSchema),
+  /** Warnings this client does not know yet are dropped. */
+  warnings: droppingUnknown(z.array(contractWarningSchema), contractWarningSchema.options),
 });
 export type Contract = z.output<typeof contractSchema>;
 
@@ -83,8 +88,16 @@ export const payOverrideSchema = z.object({
 });
 export type PayOverride = z.output<typeof payOverrideSchema>;
 
+/**
+ * Result of the pay override lookup. Wrapped because a bare `null` body cannot be told apart from
+ * an empty response (servers send nothing for `null`, and the client reads both as `{}`).
+ */
+export const payOverrideResultSchema = z.object({ payOverride: payOverrideSchema.nullable() });
+export type PayOverrideResult = z.output<typeof payOverrideResultSchema>;
+
 /** Body of the pay override upsert; the ids come from the path. */
 export const putPayOverrideRequestSchema = payOverrideSchema.pick({
   hourlyRateCents: true,
   validFrom: true,
 });
+export type PutPayOverrideRequest = z.input<typeof putPayOverrideRequestSchema>;

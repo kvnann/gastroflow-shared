@@ -109,6 +109,46 @@ describe('api client', () => {
     expect(calls[0]?.init.method).toBe('GET');
   });
 
+  test('pay override lookup round-trips "no override" and an override', async () => {
+    const params = { businessId: meBody.id, memberId: meBody.id, storeId: meBody.id };
+    const override = {
+      memberId: meBody.id,
+      storeId: meBody.id,
+      hourlyRateCents: 1600,
+      validFrom: '2026-03-01',
+    };
+    const none = setup(() => json(200, { payOverride: null }));
+    await expect(none.client.call(endpoints.payOverrides.get, { params })).resolves.toEqual({
+      payOverride: null,
+    });
+    const some = setup(() => json(200, { payOverride: override }));
+    await expect(some.client.call(endpoints.payOverrides.get, { params })).resolves.toEqual({
+      payOverride: override,
+    });
+  });
+
+  test('null and empty bodies parse as an empty object', async () => {
+    for (const body of ['null', '']) {
+      const { client } = setup(() => new Response(body, { status: 200 }));
+      await expect(client.call(endpoints.auth.logout, { body: {} })).resolves.toEqual({});
+      const lookup = setup(() => new Response(body, { status: 200 }));
+      await expect(
+        lookup.client.call(endpoints.payOverrides.get, {
+          params: { businessId: meBody.id, memberId: meBody.id, storeId: meBody.id },
+        }),
+      ).rejects.toMatchObject({ code: 'INVALID_RESPONSE' });
+    }
+  });
+
+  test('an error with a code this client does not know keeps its status', async () => {
+    const { client } = setup(() => json(409, { code: 'SHIFT_LOCKED', message: 'locked' }));
+    await expect(client.call(me, {})).rejects.toMatchObject({
+      status: 409,
+      code: 'INTERNAL',
+      message: 'locked',
+    });
+  });
+
   test('rejects a response that breaks the schema with INVALID_RESPONSE', async () => {
     const { client } = setup(() => json(200, { id: 1 }));
     await expect(client.call(me, {})).rejects.toMatchObject({
