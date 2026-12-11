@@ -1,10 +1,12 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, expectTypeOf, test } from 'vitest';
 import {
   contractSchema,
   createContractRequestSchema,
   endpoints,
   platformBusinessSchema,
   auditQuerySchema,
+  auditEntrySchema,
+  type AuditEntry,
 } from '../src/index.js';
 
 const base = {
@@ -35,6 +37,7 @@ const fixedPlus = {
   hourlyRateCents: null,
   monthlySalaryCents: 300000,
   extraHourlyRateCents: 1800,
+  extraHoursEnabled: true,
 } as const;
 
 describe('createContractRequestSchema', () => {
@@ -114,6 +117,54 @@ describe('createContractRequestSchema', () => {
       createContractRequestSchema.safeParse({ ...hourly, validFrom: '2026-03-01T00:00:00Z' })
         .success,
     ).toBe(false);
+  });
+});
+
+describe('exclusive pay type fields', () => {
+  const rejects = (c: object): void => {
+    expect(createContractRequestSchema.safeParse(c).success).toBe(false);
+  };
+  test('hourly rejects extra hours and extra rate', () => {
+    rejects({ ...hourly, extraHoursEnabled: true, extraHourlyRateCents: 1800 });
+    rejects({ ...hourly, extraHourlyRateCents: 1800 });
+  });
+  test('fixed rejects an extra rate', () => {
+    rejects({ ...fixed, extraHourlyRateCents: 1800 });
+  });
+  test('fixed_plus_hourly rejects an hourly rate', () => {
+    rejects({ ...fixedPlus, hourlyRateCents: 1500 });
+  });
+  test('fixed_plus_hourly without extra hours rejects an extra rate', () => {
+    rejects({ ...fixedPlus, extraHoursEnabled: false, extraHourlyRateCents: 1800 });
+  });
+  test('fixed_plus_hourly salary message names the pay type', () => {
+    const r = createContractRequestSchema.safeParse({ ...fixedPlus, monthlySalaryCents: null });
+    expect(r.error?.issues[0]?.message).toContain('fixed plus hourly');
+  });
+});
+
+describe('auditEntrySchema', () => {
+  const entry = {
+    id: '0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b',
+    storeId: null,
+    actor: { userId: '0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c', name: 'Mia Schneider' },
+    action: 'member.update',
+    entityType: 'member',
+    entityId: 'x',
+    before: null,
+    after: { a: 1 },
+    reason: null,
+    createdAt: '2026-03-01T10:00:00Z',
+  };
+  test('accepts null before/after', () => {
+    expect(auditEntrySchema.safeParse(entry).success).toBe(true);
+  });
+  test('requires before and after keys', () => {
+    const rest: Partial<typeof entry> = { ...entry };
+    delete rest.before;
+    expect(auditEntrySchema.safeParse(rest).success).toBe(false);
+    expectTypeOf<AuditEntry>().toHaveProperty('before');
+    expectTypeOf<{ before?: unknown }>().not.toEqualTypeOf<Pick<AuditEntry, 'before'>>();
   });
 });
 

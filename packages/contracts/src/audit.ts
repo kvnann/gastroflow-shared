@@ -9,8 +9,9 @@ export const auditEntrySchema = z.object({
   action: z.string(),
   entityType: z.string(),
   entityId: z.string(),
-  before: z.unknown(),
-  after: z.unknown(),
+  // Required keys: `z.unknown()` alone would make them optional in the inferred type.
+  before: z.unknown().refine((v) => v !== undefined, { error: 'required' }),
+  after: z.unknown().refine((v) => v !== undefined, { error: 'required' }),
   reason: z.string().nullable(),
   createdAt: z.iso.datetime({ offset: true }),
 });

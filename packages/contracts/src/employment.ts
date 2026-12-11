@@ -42,16 +42,20 @@ export const createContractRequestSchema = contractFieldsSchema.superRefine((c, 
   if (c.payType === 'hourly') {
     need(c.hourlyRateCents !== null, 'hourlyRateCents', 'required for hourly pay');
     need(c.monthlySalaryCents === null, 'monthlySalaryCents', 'not allowed for hourly pay');
+    need(!c.extraHoursEnabled, 'extraHoursEnabled', 'not allowed for hourly pay');
+    need(c.extraHourlyRateCents === null, 'extraHourlyRateCents', 'not allowed for hourly pay');
   } else if (c.payType === 'fixed') {
     need(c.monthlySalaryCents !== null, 'monthlySalaryCents', 'required for fixed pay');
     need(c.hourlyRateCents === null, 'hourlyRateCents', 'not allowed for fixed pay');
     need(!c.extraHoursEnabled, 'extraHoursEnabled', 'not allowed for fixed pay');
+    need(c.extraHourlyRateCents === null, 'extraHourlyRateCents', 'not allowed for fixed pay');
   } else {
-    need(c.monthlySalaryCents !== null, 'monthlySalaryCents', 'required for fixed pay');
+    need(c.monthlySalaryCents !== null, 'monthlySalaryCents', 'required for fixed plus hourly pay');
+    need(c.hourlyRateCents === null, 'hourlyRateCents', 'not allowed for fixed plus hourly pay');
     need(
-      !c.extraHoursEnabled || c.extraHourlyRateCents !== null,
+      c.extraHoursEnabled === (c.extraHourlyRateCents !== null),
       'extraHourlyRateCents',
-      'required when extra hours are enabled',
+      'required exactly when extra hours are enabled',
     );
   }
 });
