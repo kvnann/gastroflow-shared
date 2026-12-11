@@ -1,11 +1,11 @@
 import { z } from 'zod';
+import { profileFieldsSchema } from './me.js';
 import { emailSchema, localeSchema, passwordSchema, uuidSchema } from './primitives.js';
 
 export const registerRequestSchema = z.object({
   email: emailSchema,
   password: passwordSchema,
-  firstName: z.string().min(1).max(80),
-  lastName: z.string().min(1).max(80),
+  ...profileFieldsSchema.shape,
   locale: localeSchema,
 });
 
