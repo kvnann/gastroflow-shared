@@ -16,5 +16,11 @@
   "BUSINESS_SUSPENDED": "This business is currently suspended.",
   "INTERNAL": "Something went wrong. Please try again later.",
   "NETWORK_ERROR": "Can't reach the server. Please check your internet connection.",
-  "INVALID_RESPONSE": "The server's response could not be processed."
+  "INVALID_RESPONSE": "The server's response could not be processed.",
+  "LAST_OWNER": "The business needs at least one owner.",
+  "INVITATION_EMAIL_MISMATCH": "This invitation was sent to a different email address.",
+  "GRANT_NOT_ALLOWED": "You aren't allowed to grant this permission.",
+  "PIN_TOO_SIMPLE": "This PIN is too simple. Please choose another one.",
+  "CONTRACT_OVERLAP": "The contract overlaps with an existing contract.",
+  "VACATION_BELOW_MINIMUM": "The vacation entitlement is below the legal minimum."
 }

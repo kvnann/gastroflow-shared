@@ -11,10 +11,20 @@ import {
   twoFactorSetupResponseSchema,
   verifyEmailRequestSchema,
 } from './auth.js';
+import {
+  businessSchema,
+  createBusinessRequestSchema,
+  updateBusinessRequestSchema,
+} from './businesses.js';
 import { defineEndpoint } from './endpoint.js';
+import { membershipSchema } from './memberships.js';
+import { uuidSchema } from './primitives.js';
+import { createStoreRequestSchema, storeSchema, updateStoreRequestSchema } from './stores.js';
 import { meSchema, updateMeRequestSchema } from './me.js';
 
 const empty = z.object({});
+const businessParams = z.object({ businessId: uuidSchema });
+const storeParams = z.object({ businessId: uuidSchema, storeId: uuidSchema });
 
 /** All HTTP endpoints of the Gastroflow API, grouped by area. */
 export const endpoints = {
@@ -103,6 +113,75 @@ export const endpoints = {
       auth: 'user',
       body: updateMeRequestSchema,
       response: meSchema,
+    }),
+    memberships: defineEndpoint({
+      method: 'GET',
+      path: '/v1/me/memberships',
+      auth: 'user',
+      response: z.array(membershipSchema),
+    }),
+  },
+  businesses: {
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses',
+      auth: 'user',
+      body: createBusinessRequestSchema,
+      response: businessSchema,
+    }),
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId',
+      auth: 'user',
+      params: businessParams,
+      response: businessSchema,
+    }),
+    update: defineEndpoint({
+      method: 'PATCH',
+      path: '/v1/businesses/:businessId',
+      auth: 'user',
+      params: businessParams,
+      body: updateBusinessRequestSchema,
+      response: businessSchema,
+    }),
+  },
+  stores: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores',
+      auth: 'user',
+      params: businessParams,
+      response: z.array(storeSchema),
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores',
+      auth: 'user',
+      params: businessParams,
+      body: createStoreRequestSchema,
+      response: storeSchema,
+    }),
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId',
+      auth: 'user',
+      params: storeParams,
+      response: storeSchema,
+    }),
+    update: defineEndpoint({
+      method: 'PATCH',
+      path: '/v1/businesses/:businessId/stores/:storeId',
+      auth: 'user',
+      params: storeParams,
+      body: updateStoreRequestSchema,
+      response: storeSchema,
+    }),
+    archive: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/archive',
+      auth: 'user',
+      params: storeParams,
+      response: storeSchema,
     }),
   },
 };

@@ -20,6 +20,12 @@ export const errorCodes = [
   'INTERNAL',
   'NETWORK_ERROR',
   'INVALID_RESPONSE',
+  'LAST_OWNER',
+  'INVITATION_EMAIL_MISMATCH',
+  'GRANT_NOT_ALLOWED',
+  'PIN_TOO_SIMPLE',
+  'CONTRACT_OVERLAP',
+  'VACATION_BELOW_MINIMUM',
 ] as const;
 export type ErrorCode = (typeof errorCodes)[number];
 
