@@ -1,0 +1,45 @@
+{
+  "title": "Verträge",
+  "empty": "Noch kein Vertrag hinterlegt.",
+  "create": "Neuen Vertrag anlegen",
+  "current": "Aktueller Vertrag",
+  "history": "Vertragsverlauf",
+  "saved": "Der Vertrag wurde gespeichert.",
+  "fields": {
+    "type": "Beschäftigungsart",
+    "validFrom": "Gültig ab",
+    "payType": "Vergütungsart",
+    "hourlyRate": "Stundenlohn",
+    "monthlySalary": "Monatsgehalt",
+    "extraHoursEnabled": "Mehrarbeit vergüten",
+    "extraHourlyRate": "Stundensatz für Mehrarbeit",
+    "weeklyHours": "Wochenstunden",
+    "workingDays": "Arbeitstage pro Woche",
+    "vacationDays": "Urlaubstage pro Jahr"
+  },
+  "employmentTypes": {
+    "full_time": "Vollzeit",
+    "part_time": "Teilzeit",
+    "minijob": "Minijob",
+    "werkstudent": "Werkstudent:in",
+    "apprentice": "Auszubildende",
+    "other": "Sonstige"
+  },
+  "payTypes": {
+    "hourly": "Stundenlohn",
+    "fixed": "Festgehalt",
+    "fixed_plus_hourly": "Festgehalt plus Stundenlohn"
+  },
+  "warnings": {
+    "BELOW_MINIMUM_WAGE": "Der Stundenlohn liegt unter dem gesetzlichen Mindestlohn.",
+    "MINIJOB_CAP_EXCEEDED": "Das Entgelt überschreitet die Verdienstgrenze für Minijobs."
+  },
+  "payOverride": {
+    "title": "Stundenlohn für diesen Standort",
+    "none": "Kein abweichender Stundenlohn. Es gilt der Stundenlohn aus dem Vertrag.",
+    "saved": "Der Stundenlohn für diesen Standort wurde gespeichert."
+  },
+  "vacationMinimum": "Gesetzliches Minimum: {{days}} Tage pro Jahr",
+  "perHour": "{{amount}} pro Stunde",
+  "perMonth": "{{amount}} pro Monat"
+}

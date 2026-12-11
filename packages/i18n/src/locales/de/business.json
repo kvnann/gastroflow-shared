@@ -1,0 +1,33 @@
+{
+  "title": "Unternehmen",
+  "fields": {
+    "displayName": "Anzeigename",
+    "legalName": "Rechtlicher Name",
+    "address": "Anschrift",
+    "taxNumber": "Steuernummer",
+    "status": "Status"
+  },
+  "status": {
+    "active": "Aktiv",
+    "suspended": "Gesperrt"
+  },
+  "create": {
+    "title": "Unternehmen anlegen",
+    "description": "Legen Sie Ihr Unternehmen und den ersten Standort an.",
+    "submit": "Unternehmen anlegen"
+  },
+  "onboarding": {
+    "title": "Willkommen bei Gastroflow",
+    "steps": {
+      "business": "Unternehmen",
+      "store": "Erster Standort"
+    },
+    "next": "Weiter",
+    "verifyEmail": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse. Danach können Sie Ihr Unternehmen anlegen."
+  },
+  "edit": {
+    "title": "Unternehmensdaten",
+    "saved": "Die Unternehmensdaten wurden gespeichert."
+  },
+  "suspendedNotice": "Dieses Unternehmen ist derzeit gesperrt. Bitte wenden Sie sich an den Support."
+}

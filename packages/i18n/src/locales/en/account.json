@@ -12,5 +12,25 @@
   "twoFactor": {
     "title": "Two-factor authentication"
   },
+  "ownerTwoFactor": {
+    "banner_one": "Set up two-factor authentication: {{count}} day left.",
+    "banner_other": "Set up two-factor authentication: {{count}} days left.",
+    "overdue": "Set up two-factor authentication to make changes again.",
+    "required": "Owner accounts require two-factor authentication. After setting it up, you return to the previous page.",
+    "action": "Set up now"
+  },
+  "clockCode": "Your clock code: {{code}}",
+  "pin": {
+    "title": "Kiosk PIN",
+    "statusSet": "Your PIN is set.",
+    "statusNotSet": "You haven't set a PIN yet.",
+    "set": "Set PIN",
+    "change": "Change PIN",
+    "enter": "Enter a 4-digit PIN.",
+    "confirm": "Enter the PIN again to confirm.",
+    "mismatch": "The PINs don't match. Please enter the PIN again.",
+    "deleteDigit": "Delete last digit",
+    "saved": "Your PIN was saved."
+  },
   "appVersion": "App version {{version}}"
 }

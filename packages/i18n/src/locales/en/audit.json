@@ -1,0 +1,62 @@
+{
+  "title": "Audit log",
+  "empty": "No entries found.",
+  "columns": {
+    "time": "Time",
+    "actor": "Performed by",
+    "action": "Action",
+    "entity": "Object",
+    "details": "Details"
+  },
+  "filters": {
+    "action": "Action",
+    "entityType": "Object type",
+    "entityId": "Object ID",
+    "from": "From",
+    "to": "To",
+    "reset": "Reset filters"
+  },
+  "actions": {
+    "business": {
+      "created": "Business created",
+      "updated": "Business details changed",
+      "suspended": "Business suspended",
+      "unsuspended": "Suspension lifted"
+    },
+    "store": {
+      "created": "Store created",
+      "updated": "Store changed",
+      "archived": "Store archived"
+    },
+    "member": {
+      "joined": "Team member joined",
+      "updated": "Team member details changed",
+      "left": "Departure recorded",
+      "store_assigned": "Assigned to store",
+      "store_unassigned": "Store assignment removed"
+    },
+    "owner": {
+      "added": "Owner added",
+      "removed": "Owner removed"
+    },
+    "invitation": {
+      "created": "Invitation sent",
+      "revoked": "Invitation revoked",
+      "resent": "Invitation resent",
+      "accepted": "Invitation accepted"
+    },
+    "permissions": {
+      "changed": "Permissions changed"
+    },
+    "contract": {
+      "created": "Contract created"
+    },
+    "pay_override": {
+      "set": "Store hourly rate set"
+    },
+    "pin": {
+      "changed": "PIN changed"
+    }
+  },
+  "loadMore": "Load more"
+}

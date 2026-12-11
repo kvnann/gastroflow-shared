@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { z } from 'zod';
 import {
   ApiError,
+  defineEndpoint,
   createApiClient,
   createMemoryTokenStore,
   endpoints,
@@ -20,6 +21,7 @@ const meBody = {
   isPlatformAdmin: false,
 };
 const tokens = {
+  userId: meBody.id,
   accessToken: 'new-access',
   accessTokenExpiresAt: '2030-01-01T00:00:00.000Z',
 };
@@ -90,11 +92,61 @@ function refreshFlow(): Handler {
 }
 
 describe('api client', () => {
+  test('sends a numeric query limit as a string and keeps it typed', async () => {
+    const { client, calls } = setup(() => json(200, { items: [], nextCursor: null }));
+    const params = { businessId: meBody.id };
+    await client.call(endpoints.members.list, { params, query: { limit: 20 } });
+    expect(calls[0]?.query).toBe('?limit=20');
+    await expect(
+      // @ts-expect-error limit must stay a number or numeric string, not an arbitrary value
+      client.call(endpoints.members.list, { params, query: { limit: {} } }),
+    ).rejects.toThrow();
+  });
   test('parses a successful response', async () => {
     const { client, calls } = setup(() => json(200, meBody));
     await expect(client.call(me, {})).resolves.toEqual(meBody);
     expect(calls[0]?.path).toBe('/v1/me');
     expect(calls[0]?.init.method).toBe('GET');
+  });
+
+  test('pay override lookup round-trips "no override" and an override', async () => {
+    const params = { businessId: meBody.id, memberId: meBody.id, storeId: meBody.id };
+    const override = {
+      memberId: meBody.id,
+      storeId: meBody.id,
+      hourlyRateCents: 1600,
+      validFrom: '2026-03-01',
+    };
+    const none = setup(() => json(200, { payOverride: null }));
+    await expect(none.client.call(endpoints.payOverrides.get, { params })).resolves.toEqual({
+      payOverride: null,
+    });
+    const some = setup(() => json(200, { payOverride: override }));
+    await expect(some.client.call(endpoints.payOverrides.get, { params })).resolves.toEqual({
+      payOverride: override,
+    });
+  });
+
+  test('null and empty bodies parse as an empty object', async () => {
+    for (const body of ['null', '']) {
+      const { client } = setup(() => new Response(body, { status: 200 }));
+      await expect(client.call(endpoints.auth.logout, { body: {} })).resolves.toEqual({});
+      const lookup = setup(() => new Response(body, { status: 200 }));
+      await expect(
+        lookup.client.call(endpoints.payOverrides.get, {
+          params: { businessId: meBody.id, memberId: meBody.id, storeId: meBody.id },
+        }),
+      ).rejects.toMatchObject({ code: 'INVALID_RESPONSE' });
+    }
+  });
+
+  test('an error with a code this client does not know keeps its status', async () => {
+    const { client } = setup(() => json(409, { code: 'SHIFT_LOCKED', message: 'locked' }));
+    await expect(client.call(me, {})).rejects.toMatchObject({
+      status: 409,
+      code: 'INTERNAL',
+      message: 'locked',
+    });
   });
 
   test('rejects a response that breaks the schema with INVALID_RESPONSE', async () => {
@@ -380,6 +432,17 @@ describe('refreshSession', () => {
 });
 
 describe('session expiry re-arming', () => {
+  test('refreshSession reports expiry again after the app stores new tokens', async () => {
+    const { client, store, onSessionExpired } = setup(() => unauthorized());
+    await store.setTokens({ accessToken: 'old' });
+    await expect(client.call(me, {})).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    expect(onSessionExpired).toHaveBeenCalledTimes(1);
+    await store.setTokens({ accessToken: 'logged-in-again' });
+    await expect(client.refreshSession()).resolves.toBe(false);
+    expect(onSessionExpired).toHaveBeenCalledTimes(2);
+    expect(store.getAccessToken()).toBeNull();
+  });
+
   test('reports expiry again after the app stores new tokens', async () => {
     const { client, store, onSessionExpired } = setup(() => unauthorized());
     await store.setTokens({ accessToken: 'old' });
@@ -388,6 +451,22 @@ describe('session expiry re-arming', () => {
     await store.setTokens({ accessToken: 'logged-in-again' });
     await expect(client.call(me, {})).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
     expect(onSessionExpired).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('optional query', () => {
+  const list = defineEndpoint({
+    method: 'GET',
+    path: '/v1/things',
+    auth: 'user',
+    query: z.object({ search: z.string().optional() }),
+    response: z.object({}),
+  });
+
+  test('an endpoint with only optional query fields accepts no input', async () => {
+    const { client, calls } = setup(() => json(200, {}));
+    await expect(client.call(list)).resolves.toEqual({});
+    expect(calls[0]?.query).toBe('');
   });
 });
 

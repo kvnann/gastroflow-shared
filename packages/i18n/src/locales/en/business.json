@@ -1,0 +1,33 @@
+{
+  "title": "Business",
+  "fields": {
+    "displayName": "Display name",
+    "legalName": "Legal name",
+    "address": "Address",
+    "taxNumber": "Tax number",
+    "status": "Status"
+  },
+  "status": {
+    "active": "Active",
+    "suspended": "Suspended"
+  },
+  "create": {
+    "title": "Create business",
+    "description": "Set up your business and its first store.",
+    "submit": "Create business"
+  },
+  "onboarding": {
+    "title": "Welcome to Gastroflow",
+    "steps": {
+      "business": "Business",
+      "store": "First store"
+    },
+    "next": "Next",
+    "verifyEmail": "Please verify your email address first. Then you can create your business."
+  },
+  "edit": {
+    "title": "Business details",
+    "saved": "The business details were saved."
+  },
+  "suspendedNotice": "This business is currently suspended. Please contact support."
+}

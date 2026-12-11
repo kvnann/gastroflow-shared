@@ -5,6 +5,14 @@ import deEmail from './locales/de/email.json' with { type: 'json' };
 import deErrors from './locales/de/errors.json' with { type: 'json' };
 import deHome from './locales/de/home.json' with { type: 'json' };
 import deNav from './locales/de/nav.json' with { type: 'json' };
+import deBusiness from './locales/de/business.json' with { type: 'json' };
+import deStores from './locales/de/stores.json' with { type: 'json' };
+import deWorkers from './locales/de/workers.json' with { type: 'json' };
+import dePermissions from './locales/de/permissions.json' with { type: 'json' };
+import deContracts from './locales/de/contracts.json' with { type: 'json' };
+import deAudit from './locales/de/audit.json' with { type: 'json' };
+import dePlatform from './locales/de/platform.json' with { type: 'json' };
+import deInvitations from './locales/de/invitations.json' with { type: 'json' };
 import enAccount from './locales/en/account.json' with { type: 'json' };
 import enAuth from './locales/en/auth.json' with { type: 'json' };
 import enCommon from './locales/en/common.json' with { type: 'json' };
@@ -12,6 +20,14 @@ import enEmail from './locales/en/email.json' with { type: 'json' };
 import enErrors from './locales/en/errors.json' with { type: 'json' };
 import enHome from './locales/en/home.json' with { type: 'json' };
 import enNav from './locales/en/nav.json' with { type: 'json' };
+import enBusiness from './locales/en/business.json' with { type: 'json' };
+import enStores from './locales/en/stores.json' with { type: 'json' };
+import enWorkers from './locales/en/workers.json' with { type: 'json' };
+import enPermissions from './locales/en/permissions.json' with { type: 'json' };
+import enContracts from './locales/en/contracts.json' with { type: 'json' };
+import enAudit from './locales/en/audit.json' with { type: 'json' };
+import enPlatform from './locales/en/platform.json' with { type: 'json' };
+import enInvitations from './locales/en/invitations.json' with { type: 'json' };
 
 /** Languages the product is translated into. */
 export const supportedLocales = ['de', 'en'] as const;
@@ -20,7 +36,23 @@ export type Locale = (typeof supportedLocales)[number];
 /** Language used when nothing else matches. */
 export const defaultLocale: Locale = 'de';
 
-export const namespaces = ['common', 'auth', 'nav', 'errors', 'email', 'account', 'home'] as const;
+export const namespaces = [
+  'common',
+  'auth',
+  'nav',
+  'errors',
+  'email',
+  'account',
+  'home',
+  'business',
+  'stores',
+  'workers',
+  'permissions',
+  'contracts',
+  'audit',
+  'platform',
+  'invitations',
+] as const;
 export type Namespace = (typeof namespaces)[number];
 
 /**
@@ -36,6 +68,14 @@ export const resources = {
     email: deEmail,
     account: deAccount,
     home: deHome,
+    business: deBusiness,
+    stores: deStores,
+    workers: deWorkers,
+    permissions: dePermissions,
+    contracts: deContracts,
+    audit: deAudit,
+    platform: dePlatform,
+    invitations: deInvitations,
   },
   en: {
     common: enCommon,
@@ -45,6 +85,14 @@ export const resources = {
     email: enEmail,
     account: enAccount,
     home: enHome,
+    business: enBusiness,
+    stores: enStores,
+    workers: enWorkers,
+    permissions: enPermissions,
+    contracts: enContracts,
+    audit: enAudit,
+    platform: enPlatform,
+    invitations: enInvitations,
   },
 } satisfies Record<Locale, Record<Namespace, object>>;
 

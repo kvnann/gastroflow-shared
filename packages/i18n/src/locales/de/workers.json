@@ -1,0 +1,66 @@
+{
+  "title": "Mitarbeitende",
+  "empty": "Noch keine Mitarbeitenden vorhanden.",
+  "noMatches": "Keine Mitarbeitenden passen zu Ihrer Suche.",
+  "search": "Nach Name oder E-Mail-Adresse suchen",
+  "tabs": {
+    "team": "Team",
+    "invitations": "Einladungen"
+  },
+  "fields": {
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "clockCode": "Stempelnummer",
+    "email": "E-Mail-Adresse",
+    "role": "Rolle",
+    "stores": "Standorte",
+    "status": "Status",
+    "pin": "PIN",
+    "birthDate": "Geburtsdatum"
+  },
+  "roles": {
+    "owner": "Inhaber:in",
+    "manager": "Manager:in",
+    "worker": "Mitarbeitende"
+  },
+  "status": {
+    "active": "Aktiv",
+    "left": "Ausgeschieden"
+  },
+  "actions": {
+    "invite": "Mitarbeitende einladen",
+    "remove": "Aus dem Unternehmen entfernen",
+    "removeConfirm": "Möchten Sie diese Person wirklich entfernen?",
+    "setPin": "PIN festlegen",
+    "resetPin": "PIN zurücksetzen"
+  },
+  "leave": {
+    "title": "Austritt erfassen",
+    "date": "Austrittsdatum",
+    "warning": "Ab diesem Tag enden alle Berechtigungen und der Zugang zu den Standorten.",
+    "submit": "Austritt speichern",
+    "done": "Der Austritt wurde gespeichert."
+  },
+  "storeAssignments": {
+    "title": "Standorte und Rollen",
+    "add": "Standort zuweisen",
+    "remove": "Zuweisung entfernen",
+    "empty": "Dieser Person ist noch kein Standort zugewiesen.",
+    "inactive": "Inaktiv",
+    "saved": "Die Standortzuweisung wurde gespeichert."
+  },
+  "owners": {
+    "make": "Als Inhaber:in festlegen",
+    "makeConfirm": "{{name}} erhält vollen Zugriff auf das Unternehmen und alle Standorte.",
+    "remove": "Rolle Inhaber:in entziehen",
+    "removeConfirm": "{{name}} ist danach nicht mehr Inhaber:in.",
+    "added": "{{name}} ist jetzt Inhaber:in.",
+    "removed": "{{name}} ist nicht mehr Inhaber:in."
+  },
+  "pin": {
+    "hint": "Die PIN besteht aus genau 4 Ziffern.",
+    "saved": "Die PIN wurde gespeichert."
+  },
+  "count_one": "{{count}} Person",
+  "count_other": "{{count}} Personen"
+}

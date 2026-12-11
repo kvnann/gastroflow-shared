@@ -2,6 +2,7 @@ import { describe, expect, expectTypeOf, test } from 'vitest';
 import { z } from 'zod';
 import {
   allEndpoints,
+  apiErrorSchema,
   buildPath,
   defineEndpoint,
   endpoints,
@@ -51,7 +52,7 @@ describe('allEndpoints', () => {
 
   test('every endpoint path starts with /v1/', () => {
     const all = allEndpoints(endpoints);
-    expect(all.length).toBe(13);
+    expect(all.length).toBe(49);
     for (const e of all) expect(e.path.startsWith('/v1/')).toBe(true);
   });
 });
@@ -108,5 +109,28 @@ describe('endpoint types', () => {
     expectTypeOf(endpoints.auth.login.method).toEqualTypeOf<'POST'>();
     expectTypeOf(endpoints.auth.login.path).toEqualTypeOf<'/v1/auth/login'>();
     expectTypeOf(endpoints.me.get.auth).toEqualTypeOf<'user'>();
+  });
+});
+
+describe('endpoint table', () => {
+  // The client maps a JSON null or empty body to `{}`, so a response that may be null itself
+  // could never be told apart from "no content"; nullable results go inside an object instead.
+  test('no endpoint answers with a bare null', () => {
+    for (const def of allEndpoints(endpoints)) {
+      expect(def.response.safeParse(null).success, `${def.method} ${def.path}`).toBe(false);
+    }
+  });
+
+  // The backend builds its OpenAPI document from these schemas; a transform on the side it
+  // describes (input for requests, output for responses) cannot be represented and would throw.
+  test('every schema can be described as JSON Schema', () => {
+    for (const def of allEndpoints(endpoints)) {
+      const where = `${def.method} ${def.path}`;
+      expect(() => z.toJSONSchema(def.response, { io: 'output' }), where).not.toThrow();
+      for (const part of [def.params, def.query, def.body]) {
+        if (part) expect(() => z.toJSONSchema(part, { io: 'input' }), where).not.toThrow();
+      }
+    }
+    expect(() => z.toJSONSchema(apiErrorSchema, { io: 'output' })).not.toThrow();
   });
 });

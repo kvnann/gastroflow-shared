@@ -1,0 +1,26 @@
+{
+  "title": "Platform",
+  "businesses": {
+    "title": "Businesses",
+    "empty": "No businesses found.",
+    "search": "Search businesses",
+    "columns": {
+      "name": "Name",
+      "status": "Status",
+      "stores": "Stores",
+      "members": "People",
+      "owners": "Owners",
+      "created": "Created"
+    }
+  },
+  "suspend": {
+    "action": "Suspend business",
+    "reason": "Reason for suspension",
+    "confirm": "The business and everyone in it lose access until the suspension is lifted.",
+    "done": "The business was suspended."
+  },
+  "unsuspend": {
+    "action": "Lift suspension",
+    "done": "The suspension was lifted."
+  }
+}

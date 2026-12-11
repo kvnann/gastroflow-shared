@@ -7,6 +7,7 @@ repositories to the GitHub Packages registry.
 
 - `@kvnann/gastroflow-config`: shared ESLint, Prettier and TypeScript configuration.
 - `@kvnann/gastroflow-contracts`: zod schemas and TypeScript types for the API contracts (`zod` ^4 is a peer dependency).
+- `@kvnann/gastroflow-domain`: pure business rules (permissions and grants, vacation minimum, PIN, age) without runtime dependencies. `@kvnann/gastroflow-contracts` depends on it at runtime.
 - `@kvnann/gastroflow-i18n`: translation catalogues and locale helpers (`de` default, `en`).
   Strings use the i18next built-in format: `{{name}}` interpolation and `_one` / `_other`
   plural keys resolved with `count` (decided in ADR 0001 in the docs repository).

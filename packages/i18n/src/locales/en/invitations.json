@@ -1,0 +1,42 @@
+{
+  "title": "Invitations",
+  "empty": "No invitations.",
+  "fields": {
+    "email": "Email address",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "stores": "Stores and roles",
+    "expiresAt": "Valid until",
+    "invitedBy": "Invited by",
+    "status": "Status"
+  },
+  "status": {
+    "pending": "Pending",
+    "accepted": "Accepted",
+    "revoked": "Revoked",
+    "expired": "Expired"
+  },
+  "actions": {
+    "create": "Send invitation",
+    "revoke": "Revoke invitation",
+    "resend": "Resend"
+  },
+  "addStore": "Add another store",
+  "removeStore": "Remove store",
+  "sent": "The invitation was sent.",
+  "revoked": "The invitation was revoked.",
+  "accept": {
+    "title": "Accept invitation",
+    "summary": "{{inviterName}} invites you to {{businessName}}.",
+    "forEmail": "This invitation is for {{email}}.",
+    "action": "Accept invitation",
+    "signInFirst": "Please sign in with this email address to accept the invitation.",
+    "expired": "This invitation has expired. Ask for a new one.",
+    "done": "Welcome to {{businessName}}.",
+    "logIn": "Log in",
+    "register": "Create account",
+    "wrongAccount": "This invitation is for {{email}}. You're signed in with a different account.",
+    "switchAccount": "Log out and switch account",
+    "notFound": "This invitation is no longer valid. It was revoked or already accepted."
+  }
+}

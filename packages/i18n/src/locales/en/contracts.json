@@ -1,0 +1,45 @@
+{
+  "title": "Contracts",
+  "empty": "No contract on file yet.",
+  "create": "Add new contract",
+  "current": "Current contract",
+  "history": "Contract history",
+  "saved": "The contract was saved.",
+  "fields": {
+    "type": "Employment type",
+    "validFrom": "Valid from",
+    "payType": "Pay type",
+    "hourlyRate": "Hourly rate",
+    "monthlySalary": "Monthly salary",
+    "extraHoursEnabled": "Pay extra hours",
+    "extraHourlyRate": "Extra-hours rate",
+    "weeklyHours": "Weekly hours",
+    "workingDays": "Working days per week",
+    "vacationDays": "Vacation days per year"
+  },
+  "employmentTypes": {
+    "full_time": "Full-time",
+    "part_time": "Part-time",
+    "minijob": "Mini-job",
+    "werkstudent": "Working student",
+    "apprentice": "Apprentice",
+    "other": "Other"
+  },
+  "payTypes": {
+    "hourly": "Hourly",
+    "fixed": "Fixed salary",
+    "fixed_plus_hourly": "Fixed salary plus hourly"
+  },
+  "warnings": {
+    "BELOW_MINIMUM_WAGE": "The hourly rate is below the statutory minimum wage.",
+    "MINIJOB_CAP_EXCEEDED": "The pay exceeds the earnings cap for mini-jobs."
+  },
+  "payOverride": {
+    "title": "Hourly rate for this store",
+    "none": "No store-specific hourly rate. The contract rate applies.",
+    "saved": "The hourly rate for this store was saved."
+  },
+  "vacationMinimum": "Statutory minimum: {{days}} days per year",
+  "perHour": "{{amount}} per hour",
+  "perMonth": "{{amount}} per month"
+}

@@ -16,5 +16,14 @@
     "expiry_one": "Der Link ist {{count}} Stunde gültig.",
     "expiry_other": "Der Link ist {{count}} Stunden gültig.",
     "ignore": "Wenn Sie das nicht angefordert haben, können Sie diese Nachricht ignorieren. Ihr Passwort bleibt unverändert."
+  },
+  "invitation": {
+    "subject": "{{inviterName}} hat Sie ins Team von {{businessName}} eingeladen",
+    "greeting": "Hallo {{firstName}},",
+    "intro": "{{inviterName}} hat Sie ins Team von {{businessName}} bei Gastroflow eingeladen.",
+    "action": "Einladung annehmen",
+    "expiry_one": "Die Einladung ist {{count}} Tag gültig.",
+    "expiry_other": "Die Einladung ist {{count}} Tage gültig.",
+    "ignore": "Wenn Sie diese Einladung nicht erwartet haben, können Sie diese Nachricht ignorieren."
   }
 }

@@ -17,6 +17,15 @@ describe('color contrast', () => {
   });
 });
 
+describe('non-text contrast', () => {
+  test.each<[ColorToken, ColorToken]>([
+    ['borderStrong', 'bg'],
+    ['borderStrong', 'surface'],
+  ])('%s on %s meets WCAG 1.4.11 (3:1)', (fg, bg) => {
+    expect(contrastRatio(tokens.color[fg], tokens.color[bg])).toBeGreaterThanOrEqual(3);
+  });
+});
+
 describe('contrastRatio', () => {
   test('black on white is 21', () => {
     expect(contrastRatio('#000000', '#ffffff')).toBeCloseTo(21, 5);

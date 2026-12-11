@@ -16,5 +16,11 @@
   "BUSINESS_SUSPENDED": "Dieses Unternehmen ist derzeit gesperrt.",
   "INTERNAL": "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut.",
   "NETWORK_ERROR": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.",
-  "INVALID_RESPONSE": "Die Antwort des Servers konnte nicht verarbeitet werden."
+  "INVALID_RESPONSE": "Die Antwort des Servers konnte nicht verarbeitet werden.",
+  "LAST_OWNER": "Das Unternehmen braucht mindestens eine Person mit der Rolle Inhaber:in.",
+  "INVITATION_EMAIL_MISMATCH": "Die Einladung gilt für eine andere E-Mail-Adresse.",
+  "GRANT_NOT_ALLOWED": "Diese Berechtigung dürfen Sie nicht vergeben.",
+  "PIN_TOO_SIMPLE": "Die PIN ist zu einfach. Bitte wählen Sie eine andere.",
+  "CONTRACT_OVERLAP": "Der Vertrag überschneidet sich mit einem bestehenden Vertrag.",
+  "VACATION_BELOW_MINIMUM": "Der Urlaubsanspruch liegt unter dem gesetzlichen Minimum."
 }

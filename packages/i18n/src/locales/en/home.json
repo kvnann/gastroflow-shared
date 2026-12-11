@@ -1,4 +1,9 @@
 {
   "greeting": "Hello, {{firstName}}",
-  "empty": "Your shifts and working hours will appear here soon."
+  "empty": "Your shifts and working hours will appear here soon.",
+  "noBusiness": {
+    "title": "No business yet",
+    "description": "Ask your manager for an invitation. Once you open the link in the email, your business appears here."
+  },
+  "manageOnWeb": "Manage permissions, contracts and store settings on the web at {{url}}."
 }

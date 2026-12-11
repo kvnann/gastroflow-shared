@@ -8,6 +8,9 @@ export interface PackedManifest {
   main?: string;
   module?: string;
   types?: string;
+  peerDependencies?: Record<string, string>;
+  dependencies?: Record<string, string>;
+  optionalDependencies?: Record<string, string>;
   [key: string]: unknown;
 }
 

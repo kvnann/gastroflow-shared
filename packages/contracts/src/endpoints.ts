@@ -11,10 +11,64 @@ import {
   twoFactorSetupResponseSchema,
   verifyEmailRequestSchema,
 } from './auth.js';
+import {
+  businessSchema,
+  createBusinessRequestSchema,
+  updateBusinessRequestSchema,
+} from './businesses.js';
 import { defineEndpoint } from './endpoint.js';
+import {
+  createInvitationRequestSchema,
+  invitationPreviewSchema,
+  invitationSchema,
+  invitationStatusSchema,
+  invitationTokenSchema,
+} from './invitations.js';
+import {
+  addOwnerRequestSchema,
+  assignStoreRequestSchema,
+  leaveMemberRequestSchema,
+  memberListQuerySchema,
+  memberSchema,
+  setPinRequestSchema,
+  updateMemberRequestSchema,
+} from './members.js';
+import { membershipSchema } from './memberships.js';
+import { cursorPageSchema } from './pagination.js';
+import {
+  memberPermissionsSchema,
+  myPermissionsSchema,
+  putPermissionsRequestSchema,
+  staleGrantListSchema,
+} from './permissions.js';
+import { uuidSchema } from './primitives.js';
+import {
+  contractSchema,
+  createContractRequestSchema,
+  payOverrideResultSchema,
+  payOverrideSchema,
+  putPayOverrideRequestSchema,
+} from './employment.js';
+import { auditEntrySchema, auditQuerySchema } from './audit.js';
+import {
+  platformBusinessListQuerySchema,
+  platformBusinessSchema,
+  suspendBusinessRequestSchema,
+} from './platform.js';
+import { createStoreRequestSchema, storeSchema, updateStoreRequestSchema } from './stores.js';
 import { meSchema, updateMeRequestSchema } from './me.js';
 
 const empty = z.object({});
+const businessParams = z.object({ businessId: uuidSchema });
+const memberParams = z.object({ businessId: uuidSchema, memberId: uuidSchema });
+const memberStoreParams = z.object({
+  businessId: uuidSchema,
+  memberId: uuidSchema,
+  storeId: uuidSchema,
+});
+const invitationParams = z.object({ businessId: uuidSchema, invitationId: uuidSchema });
+const platformBusinessParams = z.object({ businessId: uuidSchema });
+const storeParams = z.object({ businessId: uuidSchema, storeId: uuidSchema });
 
 /** All HTTP endpoints of the Gastroflow API, grouped by area. */
 export const endpoints = {
@@ -103,6 +157,294 @@ export const endpoints = {
       auth: 'user',
       body: updateMeRequestSchema,
       response: meSchema,
+    }),
+    memberships: defineEndpoint({
+      method: 'GET',
+      path: '/v1/me/memberships',
+      auth: 'user',
+      response: z.array(membershipSchema),
+    }),
+    setPin: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/me/pin',
+      auth: 'user',
+      params: businessParams,
+      body: setPinRequestSchema,
+      response: empty,
+    }),
+  },
+  businesses: {
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses',
+      auth: 'user',
+      body: createBusinessRequestSchema,
+      response: businessSchema,
+    }),
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId',
+      auth: 'user',
+      params: businessParams,
+      response: businessSchema,
+    }),
+    update: defineEndpoint({
+      method: 'PATCH',
+      path: '/v1/businesses/:businessId',
+      auth: 'user',
+      params: businessParams,
+      body: updateBusinessRequestSchema,
+      response: businessSchema,
+    }),
+  },
+  stores: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores',
+      auth: 'user',
+      params: businessParams,
+      response: z.array(storeSchema),
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores',
+      auth: 'user',
+      params: businessParams,
+      body: createStoreRequestSchema,
+      response: storeSchema,
+    }),
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId',
+      auth: 'user',
+      params: storeParams,
+      response: storeSchema,
+    }),
+    update: defineEndpoint({
+      method: 'PATCH',
+      path: '/v1/businesses/:businessId/stores/:storeId',
+      auth: 'user',
+      params: storeParams,
+      body: updateStoreRequestSchema,
+      response: storeSchema,
+    }),
+    archive: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/archive',
+      auth: 'user',
+      params: storeParams,
+      response: storeSchema,
+    }),
+  },
+  members: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/members',
+      auth: 'user',
+      params: businessParams,
+      query: memberListQuerySchema,
+      response: cursorPageSchema(memberSchema),
+    }),
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/members/:memberId',
+      auth: 'user',
+      params: memberParams,
+      response: memberSchema,
+    }),
+    update: defineEndpoint({
+      method: 'PATCH',
+      path: '/v1/businesses/:businessId/members/:memberId',
+      auth: 'user',
+      params: memberParams,
+      body: updateMemberRequestSchema,
+      response: memberSchema,
+    }),
+    leave: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/members/:memberId/leave',
+      auth: 'user',
+      params: memberParams,
+      body: leaveMemberRequestSchema,
+      response: memberSchema,
+    }),
+    assignStore: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/members/:memberId/stores/:storeId',
+      auth: 'user',
+      params: memberStoreParams,
+      body: assignStoreRequestSchema,
+      response: memberSchema,
+    }),
+    unassignStore: defineEndpoint({
+      method: 'DELETE',
+      path: '/v1/businesses/:businessId/members/:memberId/stores/:storeId',
+      auth: 'user',
+      params: memberStoreParams,
+      response: memberSchema,
+    }),
+  },
+  owners: {
+    add: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/owners',
+      auth: 'user',
+      params: businessParams,
+      body: addOwnerRequestSchema,
+      response: memberSchema,
+    }),
+    remove: defineEndpoint({
+      method: 'DELETE',
+      path: '/v1/businesses/:businessId/owners/:memberId',
+      auth: 'user',
+      params: memberParams,
+      response: memberSchema,
+    }),
+  },
+  invitations: {
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/invitations',
+      auth: 'user',
+      params: businessParams,
+      body: createInvitationRequestSchema,
+      response: invitationSchema,
+    }),
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/invitations',
+      auth: 'user',
+      params: businessParams,
+      query: z.object({ status: invitationStatusSchema.optional() }),
+      response: z.array(invitationSchema),
+    }),
+    revoke: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/invitations/:invitationId/revoke',
+      auth: 'user',
+      params: invitationParams,
+      response: invitationSchema,
+    }),
+    resend: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/invitations/:invitationId/resend',
+      auth: 'user',
+      params: invitationParams,
+      response: invitationSchema,
+    }),
+    preview: defineEndpoint({
+      method: 'GET',
+      path: '/v1/invitations/preview',
+      auth: 'public',
+      query: invitationTokenSchema,
+      response: invitationPreviewSchema,
+    }),
+    accept: defineEndpoint({
+      method: 'POST',
+      path: '/v1/invitations/accept',
+      auth: 'user',
+      body: invitationTokenSchema,
+      response: membershipSchema,
+    }),
+  },
+  permissions: {
+    getForMember: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/members/:memberId/permissions',
+      auth: 'user',
+      params: memberStoreParams,
+      response: memberPermissionsSchema,
+    }),
+    putForMember: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/stores/:storeId/members/:memberId/permissions',
+      auth: 'user',
+      params: memberStoreParams,
+      body: putPermissionsRequestSchema,
+      response: memberPermissionsSchema,
+    }),
+    mine: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/my-permissions',
+      auth: 'user',
+      params: storeParams,
+      response: myPermissionsSchema,
+    }),
+    review: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/permissions/review',
+      auth: 'user',
+      params: storeParams,
+      response: staleGrantListSchema,
+    }),
+  },
+  contracts: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/members/:memberId/contracts',
+      auth: 'user',
+      params: memberParams,
+      response: z.array(contractSchema),
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/members/:memberId/contracts',
+      auth: 'user',
+      params: memberParams,
+      body: createContractRequestSchema,
+      response: contractSchema,
+    }),
+  },
+  payOverrides: {
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/members/:memberId/stores/:storeId/pay-override',
+      auth: 'user',
+      params: memberStoreParams,
+      response: payOverrideResultSchema,
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/members/:memberId/stores/:storeId/pay-override',
+      auth: 'user',
+      params: memberStoreParams,
+      body: putPayOverrideRequestSchema,
+      response: payOverrideSchema,
+    }),
+  },
+  audit: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/audit',
+      auth: 'user',
+      params: businessParams,
+      query: auditQuerySchema,
+      response: cursorPageSchema(auditEntrySchema),
+    }),
+  },
+  // The backend enforces the platform-admin role; the endpoint model has no separate auth kind.
+  platform: {
+    businesses: defineEndpoint({
+      method: 'GET',
+      path: '/v1/platform/businesses',
+      auth: 'user',
+      query: platformBusinessListQuerySchema,
+      response: cursorPageSchema(platformBusinessSchema),
+    }),
+    suspend: defineEndpoint({
+      method: 'POST',
+      path: '/v1/platform/businesses/:businessId/suspend',
+      auth: 'user',
+      params: platformBusinessParams,
+      body: suspendBusinessRequestSchema,
+      response: platformBusinessSchema,
+    }),
+    unsuspend: defineEndpoint({
+      method: 'POST',
+      path: '/v1/platform/businesses/:businessId/unsuspend',
+      auth: 'user',
+      params: platformBusinessParams,
+      response: platformBusinessSchema,
     }),
   },
 };
