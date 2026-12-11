@@ -8,9 +8,10 @@ import { packFileList, packManifest } from './check-pack.ts';
 const root = resolve(import.meta.dirname, '..');
 const pkgDir = (pkg: string): string => resolve(root, 'packages', pkg);
 
-const all = ['config', 'contracts', 'i18n', 'ui-tokens'];
+const all = ['config', 'contracts', 'domain', 'i18n', 'ui-tokens'];
 const built: Record<string, { name: string; exportName: string }> = {
   contracts: { name: 'contracts', exportName: 'errorCodes' },
+  domain: { name: 'domain', exportName: 'validatePin' },
   i18n: { name: 'i18n', exportName: 'resolveLocale' },
   'ui-tokens': { name: 'ui-tokens', exportName: 'tokens' },
 };
