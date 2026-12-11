@@ -16,6 +16,47 @@
     "to": "Bis",
     "reset": "Filter zurücksetzen"
   },
-  "system": "System",
+  "actions": {
+    "business": {
+      "created": "Unternehmen angelegt",
+      "updated": "Unternehmensdaten geändert",
+      "suspended": "Unternehmen gesperrt",
+      "unsuspended": "Sperre aufgehoben"
+    },
+    "store": {
+      "created": "Standort angelegt",
+      "updated": "Standort geändert",
+      "archived": "Standort archiviert"
+    },
+    "member": {
+      "joined": "Person beigetreten",
+      "updated": "Personendaten geändert",
+      "left": "Austritt erfasst",
+      "store_assigned": "Standort zugewiesen",
+      "store_unassigned": "Standortzuweisung entfernt"
+    },
+    "owner": {
+      "added": "Inhaber:in hinzugefügt",
+      "removed": "Inhaber:in entfernt"
+    },
+    "invitation": {
+      "created": "Einladung versendet",
+      "revoked": "Einladung zurückgezogen",
+      "resent": "Einladung erneut gesendet",
+      "accepted": "Einladung angenommen"
+    },
+    "permissions": {
+      "changed": "Berechtigungen geändert"
+    },
+    "contract": {
+      "created": "Vertrag angelegt"
+    },
+    "pay_override": {
+      "set": "Stundenlohn für Standort festgelegt"
+    },
+    "pin": {
+      "changed": "PIN geändert"
+    }
+  },
   "loadMore": "Mehr laden"
 }

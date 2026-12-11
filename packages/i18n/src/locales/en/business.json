@@ -16,14 +16,18 @@
     "description": "Set up your business and its first store.",
     "submit": "Create business"
   },
+  "onboarding": {
+    "title": "Welcome to Gastroflow",
+    "steps": {
+      "business": "Business",
+      "store": "First store"
+    },
+    "next": "Next",
+    "verifyEmail": "Please verify your email address first. Then you can create your business."
+  },
   "edit": {
     "title": "Business details",
     "saved": "The business details were saved."
   },
-  "suspendedNotice": "This business is currently suspended. Please contact support.",
-  "roles": {
-    "owner": "Owner",
-    "manager": "Manager",
-    "worker": "Worker"
-  }
+  "suspendedNotice": "This business is currently suspended. Please contact support."
 }

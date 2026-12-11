@@ -22,12 +22,15 @@
   },
   "edit": {
     "title": "Edit store",
-    "saved": "The store was saved."
+    "saved": "The store was saved.",
+    "viewOnly": "You can only view these settings."
   },
   "archive": {
     "action": "Archive store",
-    "confirm": "Do you really want to archive this store?"
+    "confirm": "Do you really want to archive the store {{name}}?",
+    "done": "The store was archived."
   },
+  "archivedNotice": "This store is archived. Its data can only be viewed.",
   "switcher": {
     "label": "Choose store",
     "all": "All stores"

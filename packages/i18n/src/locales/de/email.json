@@ -19,6 +19,11 @@
   },
   "invitation": {
     "subject": "{{inviterName}} hat Sie ins Team von {{businessName}} eingeladen",
-    "body": "{{inviterName}} hat Sie ins Team von {{businessName}} bei Gastroflow eingeladen. Über diesen Link können Sie die Einladung annehmen: {{link}}"
+    "greeting": "Hallo {{firstName}},",
+    "intro": "{{inviterName}} hat Sie ins Team von {{businessName}} bei Gastroflow eingeladen.",
+    "action": "Einladung annehmen",
+    "expiry_one": "Die Einladung ist {{count}} Tag gültig.",
+    "expiry_other": "Die Einladung ist {{count}} Tage gültig.",
+    "ignore": "Wenn Sie diese Einladung nicht erwartet haben, können Sie diese Nachricht ignorieren."
   }
 }

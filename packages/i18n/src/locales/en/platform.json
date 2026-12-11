@@ -3,7 +3,15 @@
   "businesses": {
     "title": "Businesses",
     "empty": "No businesses found.",
-    "search": "Search businesses"
+    "search": "Search businesses",
+    "columns": {
+      "name": "Name",
+      "status": "Status",
+      "stores": "Stores",
+      "members": "People",
+      "owners": "Owners",
+      "created": "Created"
+    }
   },
   "suspend": {
     "action": "Suspend business",
@@ -13,7 +21,6 @@
   },
   "unsuspend": {
     "action": "Lift suspension",
-    "reason": "Reason for lifting",
     "done": "The suspension was lifted."
   }
 }

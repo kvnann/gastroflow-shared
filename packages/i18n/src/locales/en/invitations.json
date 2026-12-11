@@ -21,6 +21,8 @@
     "revoke": "Revoke invitation",
     "resend": "Resend"
   },
+  "addStore": "Add another store",
+  "removeStore": "Remove store",
   "sent": "The invitation was sent.",
   "revoked": "The invitation was revoked.",
   "accept": {
@@ -30,6 +32,11 @@
     "action": "Accept invitation",
     "signInFirst": "Please sign in with this email address to accept the invitation.",
     "expired": "This invitation has expired. Ask for a new one.",
-    "done": "Welcome to {{businessName}}."
+    "done": "Welcome to {{businessName}}.",
+    "logIn": "Log in",
+    "register": "Create account",
+    "wrongAccount": "This invitation is for {{email}}. You're signed in with a different account.",
+    "switchAccount": "Log out and switch account",
+    "notFound": "This invitation is no longer valid. It was revoked or already accepted."
   }
 }

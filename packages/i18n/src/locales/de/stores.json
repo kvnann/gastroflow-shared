@@ -22,12 +22,15 @@
   },
   "edit": {
     "title": "Standort bearbeiten",
-    "saved": "Der Standort wurde gespeichert."
+    "saved": "Der Standort wurde gespeichert.",
+    "viewOnly": "Sie können diese Einstellungen nur ansehen."
   },
   "archive": {
     "action": "Standort archivieren",
-    "confirm": "Möchten Sie diesen Standort wirklich archivieren?"
+    "confirm": "Möchten Sie den Standort {{name}} wirklich archivieren?",
+    "done": "Der Standort wurde archiviert."
   },
+  "archivedNotice": "Dieser Standort ist archiviert. Seine Daten können nur noch angesehen werden.",
   "switcher": {
     "label": "Standort wählen",
     "all": "Alle Standorte"

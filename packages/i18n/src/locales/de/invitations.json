@@ -21,6 +21,8 @@
     "revoke": "Einladung zurückziehen",
     "resend": "Erneut senden"
   },
+  "addStore": "Weiteren Standort hinzufügen",
+  "removeStore": "Standort entfernen",
   "sent": "Die Einladung wurde versendet.",
   "revoked": "Die Einladung wurde zurückgezogen.",
   "accept": {
@@ -30,6 +32,11 @@
     "action": "Einladung annehmen",
     "signInFirst": "Bitte melden Sie sich mit dieser E-Mail-Adresse an, um die Einladung anzunehmen.",
     "expired": "Diese Einladung ist abgelaufen. Bitten Sie um eine neue Einladung.",
-    "done": "Willkommen bei {{businessName}}."
+    "done": "Willkommen bei {{businessName}}.",
+    "logIn": "Anmelden",
+    "register": "Konto erstellen",
+    "wrongAccount": "Diese Einladung gilt für {{email}}. Sie sind mit einem anderen Konto angemeldet.",
+    "switchAccount": "Abmelden und Konto wechseln",
+    "notFound": "Diese Einladung ist nicht mehr gültig. Sie wurde zurückgezogen oder bereits angenommen."
   }
 }

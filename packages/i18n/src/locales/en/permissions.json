@@ -50,12 +50,31 @@
   "editTitle": "Edit permissions",
   "saved": "The permissions were saved.",
   "ownGrantsLocked": "You cannot change your own permissions.",
+  "rejections": {
+    "NO_GRANT_RIGHT": "You may not pass this section on.",
+    "EXCEEDS_OWN_LEVEL": "You can grant at most your own level.",
+    "MANAGER_ONLY_SECTION": "This section is reserved for managers.",
+    "CANNOT_DELEGATE_WITHOUT_ACCESS": "Passing on requires at least the View level.",
+    "SELF_GRANT": "You cannot change your own permissions."
+  },
   "staleGrants": {
     "title": "Review permissions",
     "description": "These permissions are no longer valid and should be reviewed.",
+    "empty": "There are no permissions to review.",
+    "columns": {
+      "member": "Team member",
+      "section": "Section",
+      "grant": "Permission",
+      "grantedBy": "Granted by",
+      "reason": "Reason"
+    },
     "reasons": {
       "NO_GRANT_RIGHT": "The person who granted this may no longer grant it.",
       "EXCEEDS_OWN_LEVEL": "The permission is higher than the level of the person who granted it."
-    }
+    },
+    "revoke": "Revoke",
+    "revokeHint": "Lowers the permission to the current level of the person who granted it.",
+    "keep": "Keep",
+    "revoked": "The permission was adjusted."
   }
 }

@@ -1,9 +1,16 @@
 {
   "title": "Team members",
   "empty": "No team members yet.",
+  "noMatches": "No team members match your search.",
+  "search": "Search by name or email address",
+  "tabs": {
+    "team": "Team",
+    "invitations": "Invitations"
+  },
   "fields": {
     "firstName": "First name",
     "lastName": "Last name",
+    "clockCode": "Clock code",
     "email": "Email address",
     "role": "Role",
     "stores": "Stores",
@@ -26,6 +33,29 @@
     "removeConfirm": "Do you really want to remove this person?",
     "setPin": "Set PIN",
     "resetPin": "Reset PIN"
+  },
+  "leave": {
+    "title": "Record departure",
+    "date": "Leaving date",
+    "warning": "From this day on, all permissions and store access end.",
+    "submit": "Save departure",
+    "done": "The departure was saved."
+  },
+  "storeAssignments": {
+    "title": "Stores and roles",
+    "add": "Assign store",
+    "remove": "Remove assignment",
+    "empty": "This person is not assigned to any store yet.",
+    "inactive": "Inactive",
+    "saved": "The store assignment was saved."
+  },
+  "owners": {
+    "make": "Make owner",
+    "makeConfirm": "{{name}} gets full access to the business and all stores.",
+    "remove": "Remove as owner",
+    "removeConfirm": "{{name}} will no longer be an owner.",
+    "added": "{{name}} is now an owner.",
+    "removed": "{{name}} is no longer an owner."
   },
   "pin": {
     "hint": "The PIN consists of exactly 4 digits.",

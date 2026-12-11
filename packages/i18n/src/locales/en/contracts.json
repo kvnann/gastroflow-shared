@@ -34,6 +34,11 @@
     "BELOW_MINIMUM_WAGE": "The hourly rate is below the statutory minimum wage.",
     "MINIJOB_CAP_EXCEEDED": "The pay exceeds the earnings cap for mini-jobs."
   },
+  "payOverride": {
+    "title": "Hourly rate for this store",
+    "none": "No store-specific hourly rate. The contract rate applies.",
+    "saved": "The hourly rate for this store was saved."
+  },
   "vacationMinimum": "Statutory minimum: {{days}} days per year",
   "perHour": "{{amount}} per hour",
   "perMonth": "{{amount}} per month"

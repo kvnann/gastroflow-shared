@@ -19,6 +19,11 @@
   },
   "invitation": {
     "subject": "{{inviterName}} invited you to {{businessName}}",
-    "body": "{{inviterName}} has invited you to {{businessName}} on Gastroflow. Use this link to accept the invitation: {{link}}"
+    "greeting": "Hi {{firstName}},",
+    "intro": "{{inviterName}} has invited you to join {{businessName}} on Gastroflow.",
+    "action": "Accept invitation",
+    "expiry_one": "This invitation is valid for {{count}} day.",
+    "expiry_other": "This invitation is valid for {{count}} days.",
+    "ignore": "If you weren't expecting this invitation, you can safely ignore this email."
   }
 }

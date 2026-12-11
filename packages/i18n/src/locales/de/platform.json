@@ -3,7 +3,15 @@
   "businesses": {
     "title": "Unternehmen",
     "empty": "Keine Unternehmen gefunden.",
-    "search": "Unternehmen suchen"
+    "search": "Unternehmen suchen",
+    "columns": {
+      "name": "Name",
+      "status": "Status",
+      "stores": "Standorte",
+      "members": "Personen",
+      "owners": "Inhaber:innen",
+      "created": "Angelegt am"
+    }
   },
   "suspend": {
     "action": "Unternehmen sperren",
@@ -13,7 +21,6 @@
   },
   "unsuspend": {
     "action": "Sperre aufheben",
-    "reason": "Grund der Aufhebung",
     "done": "Die Sperre wurde aufgehoben."
   }
 }

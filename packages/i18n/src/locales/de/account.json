@@ -12,5 +12,25 @@
   "twoFactor": {
     "title": "Zwei-Faktor-Authentifizierung"
   },
+  "ownerTwoFactor": {
+    "banner_one": "Richten Sie die Zwei-Faktor-Authentifizierung ein: noch {{count}} Tag.",
+    "banner_other": "Richten Sie die Zwei-Faktor-Authentifizierung ein: noch {{count}} Tage.",
+    "overdue": "Richten Sie die Zwei-Faktor-Authentifizierung ein, um wieder Änderungen vornehmen zu können.",
+    "required": "Für Inhaberkonten ist die Zwei-Faktor-Authentifizierung erforderlich. Nach der Einrichtung kehren Sie zur vorherigen Seite zurück.",
+    "action": "Jetzt einrichten"
+  },
+  "clockCode": "Ihre Stempelnummer: {{code}}",
+  "pin": {
+    "title": "Kiosk-PIN",
+    "statusSet": "Ihre PIN ist festgelegt.",
+    "statusNotSet": "Sie haben noch keine PIN festgelegt.",
+    "set": "PIN festlegen",
+    "change": "PIN ändern",
+    "enter": "Geben Sie eine 4-stellige PIN ein.",
+    "confirm": "Geben Sie die PIN zur Bestätigung erneut ein.",
+    "mismatch": "Die PINs stimmen nicht überein. Bitte geben Sie die PIN erneut ein.",
+    "deleteDigit": "Letzte Ziffer löschen",
+    "saved": "Ihre PIN wurde gespeichert."
+  },
   "appVersion": "App-Version {{version}}"
 }

@@ -1,4 +1,9 @@
 {
   "greeting": "Hallo, {{firstName}}",
-  "empty": "Hier sehen Sie bald Ihre Schichten und Arbeitszeiten."
+  "empty": "Hier sehen Sie bald Ihre Schichten und Arbeitszeiten.",
+  "noBusiness": {
+    "title": "Noch kein Unternehmen",
+    "description": "Bitten Sie Ihre Führungskraft um eine Einladung. Sobald Sie den Link in der E-Mail öffnen, erscheint Ihr Unternehmen hier."
+  },
+  "manageOnWeb": "Berechtigungen, Verträge und Standorteinstellungen verwalten Sie im Web unter {{url}}."
 }
