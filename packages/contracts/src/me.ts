@@ -13,11 +13,16 @@ export const meSchema = z.object({
 });
 export type Me = z.output<typeof meSchema>;
 
+/** Name fields shared by every form that edits a person's profile. */
+export const profileFieldsSchema = z.object({
+  firstName: z.string().min(1).max(80),
+  lastName: z.string().min(1).max(80),
+});
+
 /** Partial profile update; an empty object is rejected so a request always changes something. */
 export const updateMeRequestSchema = z
   .object({
-    firstName: z.string().min(1).max(80),
-    lastName: z.string().min(1).max(80),
+    ...profileFieldsSchema.shape,
     locale: localeSchema,
   })
   .partial()

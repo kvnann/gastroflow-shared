@@ -4,6 +4,7 @@ export const tokens = {
     bg: '#FFFFFF',
     surface: '#F8F9FB',
     border: '#E4E7EC',
+    borderStrong: '#667085',
     text: '#101828',
     textMuted: '#475467',
     primary: '#1F6F5C',

@@ -2,8 +2,10 @@ import { describe, expect, expectTypeOf, test } from 'vitest';
 import {
   endpoints,
   loginRequestSchema,
+  profileFieldsSchema,
   registerRequestSchema,
   tokenResponseSchema,
+  totpCodeSchema,
   twoFactorDisableRequestSchema,
   twoFactorEnableRequestSchema,
   updateMeRequestSchema,
@@ -15,6 +17,30 @@ import {
   type TwoFactorSetupResponse,
   type UpdateMeRequest,
 } from '../src/index.js';
+
+const userId = '3f0c2a52-6f0e-4f43-9a52-1f3b2f1d9c11';
+
+describe('exported form field schemas', () => {
+  test('totpCodeSchema accepts exactly six digits', () => {
+    expect(totpCodeSchema.safeParse('123456').success).toBe(true);
+    expect(totpCodeSchema.safeParse('12345').success).toBe(false);
+    expect(totpCodeSchema.safeParse('12345a').success).toBe(false);
+  });
+
+  test('profileFieldsSchema requires names of 1 to 80 characters', () => {
+    const ok = { firstName: 'Mia', lastName: 'Schneider' };
+    expect(profileFieldsSchema.safeParse(ok).success).toBe(true);
+    expect(profileFieldsSchema.safeParse({ ...ok, firstName: '' }).success).toBe(false);
+    expect(profileFieldsSchema.safeParse({ ...ok, lastName: 'x'.repeat(81) }).success).toBe(false);
+    expect(profileFieldsSchema.safeParse({ firstName: 'Mia' }).success).toBe(false);
+  });
+
+  test('updateMeRequestSchema stays partial with the same name rules', () => {
+    expect(updateMeRequestSchema.safeParse({ firstName: 'Mia' }).success).toBe(true);
+    expect(updateMeRequestSchema.safeParse({ lastName: '' }).success).toBe(false);
+    expect(updateMeRequestSchema.safeParse({}).success).toBe(false);
+  });
+});
 
 describe('auth schemas', () => {
   const login = { email: 'a@example.com', password: 'x'.repeat(10) };
@@ -35,8 +61,14 @@ describe('auth schemas', () => {
     expect(registerRequestSchema.safeParse({ ...base, locale: 'fr' }).success).toBe(false);
   });
 
-  test('token response requires an ISO datetime', () => {
+  test('token response requires a user id', () => {
     const ok = { accessToken: 't', accessTokenExpiresAt: '2030-01-01T00:00:00.000Z' };
+    expect(tokenResponseSchema.safeParse(ok).success).toBe(false);
+    expect(tokenResponseSchema.safeParse({ ...ok, userId: 'not-a-uuid' }).success).toBe(false);
+  });
+
+  test('token response requires an ISO datetime', () => {
+    const ok = { userId, accessToken: 't', accessTokenExpiresAt: '2030-01-01T00:00:00.000Z' };
     expect(tokenResponseSchema.safeParse(ok).success).toBe(true);
     expect(tokenResponseSchema.safeParse({ ...ok, accessTokenExpiresAt: 'tomorrow' }).success).toBe(
       false,

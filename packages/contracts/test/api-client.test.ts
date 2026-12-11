@@ -21,6 +21,7 @@ const meBody = {
   isPlatformAdmin: false,
 };
 const tokens = {
+  userId: meBody.id,
   accessToken: 'new-access',
   accessTokenExpiresAt: '2030-01-01T00:00:00.000Z',
 };

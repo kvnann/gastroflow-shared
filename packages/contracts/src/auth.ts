@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { emailSchema, localeSchema, passwordSchema } from './primitives.js';
+import { emailSchema, localeSchema, passwordSchema, uuidSchema } from './primitives.js';
 
 export const registerRequestSchema = z.object({
   email: emailSchema,
@@ -9,7 +9,8 @@ export const registerRequestSchema = z.object({
   locale: localeSchema,
 });
 
-const totpCodeSchema = z.string().regex(/^\d{6}$/);
+/** Six-digit authenticator code. */
+export const totpCodeSchema = z.string().regex(/^\d{6}$/);
 
 /** Login does not apply the registration password policy so accounts created under an older policy can still sign in. */
 export const loginRequestSchema = z.object({
@@ -18,8 +19,12 @@ export const loginRequestSchema = z.object({
   totpCode: totpCodeSchema.optional(),
 });
 
-/** Refresh token is optional because web clients carry it in an HTTP-only cookie. */
+/**
+ * Refresh token is optional because web clients carry it in an HTTP-only cookie. `userId`
+ * lets clients bind refreshed tokens to a user without decoding the access token.
+ */
 export const tokenResponseSchema = z.object({
+  userId: uuidSchema,
   accessToken: z.string(),
   accessTokenExpiresAt: z.iso.datetime(),
   refreshToken: z.string().optional(),
