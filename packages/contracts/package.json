@@ -41,6 +41,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
+  "dependencies": {
+    "@kvnann/gastroflow-domain": "workspace:*"
+  },
   "peerDependencies": {
     "zod": "^4.0.0"
   },

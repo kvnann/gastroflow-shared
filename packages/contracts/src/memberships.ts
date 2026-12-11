@@ -3,9 +3,9 @@ import { businessStatusSchema } from './businesses.js';
 import { uuidSchema } from './primitives.js';
 import { storeStatusSchema } from './stores.js';
 
-/** Role a member holds in one store. */
-export const storeRoleSchema = z.enum(['owner', 'manager', 'worker']);
-export type StoreRole = z.output<typeof storeRoleSchema>;
+/** Role shown for a store in a membership; owners hold every store implicitly. */
+export const membershipRoleSchema = z.enum(['owner', 'manager', 'worker']);
+export type MembershipRole = z.output<typeof membershipRoleSchema>;
 
 /** One business the signed-in user belongs to, with the stores and roles they hold in it. */
 export const membershipSchema = z.object({
@@ -21,7 +21,7 @@ export const membershipSchema = z.object({
     z.object({
       id: uuidSchema,
       name: z.string(),
-      role: storeRoleSchema,
+      role: membershipRoleSchema,
       status: storeStatusSchema,
     }),
   ),

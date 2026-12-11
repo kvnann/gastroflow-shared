@@ -1,6 +1,15 @@
-import { readFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { packFileList, packManifest } from './check-pack.ts';
@@ -53,6 +62,29 @@ describe.each(all)('%s tarball', (pkg) => {
   });
 });
 
+/**
+ * Copies a package's published manifest and dist into a scratch node_modules tree so its dependencies
+ * resolve to published layouts, not to the workspace sources the dev manifests point at.
+ */
+const stagePublished = (pkg: string): string => {
+  const root = mkdtempSync(join(tmpdir(), 'gastroflow-stage-'));
+  const nodeModules = join(root, 'node_modules');
+  const place = (name: string, dir: string): string => {
+    const target = join(nodeModules, name);
+    mkdirSync(target, { recursive: true });
+    writeFileSync(join(target, 'package.json'), JSON.stringify(packManifest(dir)));
+    cpSync(join(dir, 'dist'), join(target, 'dist'), { recursive: true });
+    return target;
+  };
+  mkdirSync(join(nodeModules, '@kvnann'), { recursive: true });
+  symlinkSync(
+    realpathSync(resolve(pkgDir('contracts'), 'node_modules/zod')),
+    join(nodeModules, 'zod'),
+  );
+  place('@kvnann/gastroflow-domain', pkgDir('domain'));
+  return place(`@kvnann/gastroflow-${pkg}`, pkgDir(pkg));
+};
+
 describe.each(Object.keys(built))('%s published entry points', (pkg) => {
   const files = packFileList(pkgDir(pkg));
   const manifest = packManifest(pkgDir(pkg));
@@ -73,8 +105,9 @@ describe.each(Object.keys(built))('%s published entry points', (pkg) => {
   test('built ESM and CJS entries export the public API', async () => {
     const exports = manifest.exports?.['.'] as Record<string, { default: string }>;
     const { exportName } = built[pkg] ?? { exportName: '' };
-    const esmPath = resolve(pkgDir(pkg), exports['import']?.default ?? '');
-    const cjsPath = resolve(pkgDir(pkg), exports['require']?.default ?? '');
+    const dir = pkg === 'contracts' ? stagePublished(pkg) : pkgDir(pkg);
+    const esmPath = resolve(dir, exports['import']?.default ?? '');
+    const cjsPath = resolve(dir, exports['require']?.default ?? '');
     const esm = (await import(pathToFileURL(esmPath).href)) as Record<string, unknown>;
     const cjs = createRequire(import.meta.url)(cjsPath) as Record<string, unknown>;
     expect(esm[exportName]).toBeDefined();
@@ -91,6 +124,19 @@ describe('contracts zod dependency', () => {
     const bundle = readFileSync(resolve(pkgDir('contracts'), 'dist/index.mjs'), 'utf8');
     expect(bundle).toMatch(/from ["']zod["']/);
     expect(bundle).not.toContain('ZodError');
+  });
+});
+
+describe('contracts domain dependency', () => {
+  test('domain is a runtime dependency pinned to its version and is not bundled', () => {
+    const manifest = packManifest(pkgDir('contracts'));
+    const domain = JSON.parse(readFileSync(resolve(pkgDir('domain'), 'package.json'), 'utf8')) as {
+      version: string;
+    };
+    expect(manifest.dependencies?.['@kvnann/gastroflow-domain']).toBe(domain.version);
+    const bundle = readFileSync(resolve(pkgDir('contracts'), 'dist/index.mjs'), 'utf8');
+    expect(bundle).toMatch(/from ["']@kvnann\/gastroflow-domain["']/);
+    expect(bundle).not.toContain('validatePin');
   });
 });
 
