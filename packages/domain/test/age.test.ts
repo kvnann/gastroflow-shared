@@ -14,3 +14,15 @@ test('leap day birthday is reached on 1 March in common years', () => {
 test('rejects non-date input', () => {
   expect(() => ageOn('2008-12-10T00:00:00Z', '2026-12-10')).toThrow(RangeError);
 });
+
+test.each(['2026-02-30', '2026-13-01', '2026-00-10', '2023-02-29'])(
+  'rejects impossible date %s',
+  (d) => {
+    expect(() => ageOn(d, '2026-12-10')).toThrow(RangeError);
+    expect(() => ageOn('2000-01-01', d)).toThrow(RangeError);
+  },
+);
+
+test('accepts a real leap day', () => {
+  expect(ageOn('2024-02-29', '2026-12-10')).toBe(2);
+});
