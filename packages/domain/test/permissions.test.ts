@@ -1,5 +1,16 @@
 import { expect, test } from 'vitest';
-import { checkGrant, findStaleGrants, type StoreActor } from '../src/index.js';
+import {
+  checkGrant,
+  effectiveGrant,
+  findStaleGrants,
+  grantRejections,
+  noGrant,
+  staleGrantReasons,
+  storeRoles,
+  type GrantRejection,
+  type StaleGrantReason,
+  type StoreActor,
+} from '../src/index.js';
 
 const manager = (grants: StoreActor['grants']): StoreActor => ({
   isOwner: false,
@@ -104,4 +115,29 @@ test('stale grants after losing the grant right', () => {
     ])[0]?.reason,
   ).toBe('NO_GRANT_RIGHT');
   expect(findStaleGrants(owner, [])).toEqual([]);
+});
+
+test('rejection and role lists are exported at runtime', () => {
+  expect(grantRejections).toEqual([
+    'NO_GRANT_RIGHT',
+    'EXCEEDS_OWN_LEVEL',
+    'MANAGER_ONLY_SECTION',
+    'CANNOT_DELEGATE_WITHOUT_ACCESS',
+    'SELF_GRANT',
+  ]);
+  expect(staleGrantReasons).toEqual(['NO_GRANT_RIGHT', 'EXCEEDS_OWN_LEVEL']);
+  const stale: GrantRejection = staleGrantReasons[0] satisfies StaleGrantReason;
+  expect(grantRejections).toContain(stale);
+  expect(storeRoles).toEqual(['manager', 'worker']);
+});
+
+test('shared default grants cannot be mutated through a result', () => {
+  const worker: StoreActor = { isOwner: false, role: 'worker', grants: {} };
+  expect(Object.isFrozen(noGrant)).toBe(true);
+  expect(Object.isFrozen(effectiveGrant(worker, 'shifts'))).toBe(true);
+  expect(Object.isFrozen(effectiveGrant(owner, 'shifts'))).toBe(true);
+  expect(() => {
+    (effectiveGrant(worker, 'shifts') as { level: string }).level = 'edit';
+  }).toThrow(TypeError);
+  expect(effectiveGrant(worker, 'shifts')).toEqual({ level: 'none', canGrant: false });
 });

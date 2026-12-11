@@ -30,28 +30,46 @@ export function levelRank(level: PermissionLevel): 0 | 1 | 2 {
   }
 }
 
+/** Roles a member can hold in a store; ownership is a business-level flag instead. */
+export const storeRoles = ['manager', 'worker'] as const;
+export type StoreRole = (typeof storeRoles)[number];
+
 export interface Grant {
   level: PermissionLevel;
   canGrant: boolean;
 }
-export const noGrant: Grant = { level: 'none', canGrant: false };
+
+// Frozen because effectiveGrant hands out these shared objects; a caller mutating one would
+// otherwise change the answer for every later call.
+export const noGrant: Readonly<Grant> = Object.freeze({ level: 'none', canGrant: false });
+const ownerGrant: Readonly<Grant> = Object.freeze({ level: 'edit', canGrant: true });
 
 export interface StoreActor {
   isOwner: boolean;
-  role: 'manager' | 'worker' | null;
+  role: StoreRole | null;
   grants: Partial<Record<Section, Grant>>;
 }
 
-export type GrantRejection =
-  | 'NO_GRANT_RIGHT'
-  | 'EXCEEDS_OWN_LEVEL'
-  | 'MANAGER_ONLY_SECTION'
-  | 'CANNOT_DELEGATE_WITHOUT_ACCESS'
-  | 'SELF_GRANT';
+/** Reasons `checkGrant` refuses a grant; the API returns them in `GRANT_NOT_ALLOWED` details. */
+export const grantRejections = [
+  'NO_GRANT_RIGHT',
+  'EXCEEDS_OWN_LEVEL',
+  'MANAGER_ONLY_SECTION',
+  'CANNOT_DELEGATE_WITHOUT_ACCESS',
+  'SELF_GRANT',
+] as const;
+export type GrantRejection = (typeof grantRejections)[number];
+
+/** Reasons `findStaleGrants` reports; a subset of `grantRejections`. */
+export const staleGrantReasons = [
+  'NO_GRANT_RIGHT',
+  'EXCEEDS_OWN_LEVEL',
+] as const satisfies readonly GrantRejection[];
+export type StaleGrantReason = (typeof staleGrantReasons)[number];
 
 /** Returns the grant an actor effectively holds; owners hold `edit` with grant right everywhere. */
-export function effectiveGrant(actor: StoreActor, section: Section): Grant {
-  if (actor.isOwner) return { level: 'edit', canGrant: true };
+export function effectiveGrant(actor: StoreActor, section: Section): Readonly<Grant> {
+  if (actor.isOwner) return ownerGrant;
   return actor.grants[section] ?? noGrant;
 }
 
@@ -69,7 +87,7 @@ export function checkGrant(input: {
   granter: StoreActor;
   granterMemberId: string;
   targetMemberId: string;
-  targetRole: 'manager' | 'worker';
+  targetRole: StoreRole;
   section: Section;
   requested: Grant;
 }): { ok: true } | { ok: false; reason: GrantRejection } {
@@ -101,7 +119,7 @@ export function findStaleGrants(
   targetMemberId: string;
   section: Section;
   grant: Grant;
-  reason: 'NO_GRANT_RIGHT' | 'EXCEEDS_OWN_LEVEL';
+  reason: StaleGrantReason;
 }[] {
   const stale: ReturnType<typeof findStaleGrants> = [];
   for (const entry of given) {
