@@ -25,7 +25,7 @@
   "revoked": "Die Einladung wurde zurückgezogen.",
   "accept": {
     "title": "Einladung annehmen",
-    "summary": "{{inviterName}} lädt Sie zu {{businessName}} ein.",
+    "summary": "{{inviterName}} lädt Sie ins Team von {{businessName}} bei Gastroflow ein.",
     "forEmail": "Die Einladung gilt für {{email}}.",
     "action": "Einladung annehmen",
     "signInFirst": "Bitte melden Sie sich mit dieser E-Mail-Adresse an, um die Einladung anzunehmen.",

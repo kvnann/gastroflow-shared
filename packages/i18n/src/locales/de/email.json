@@ -18,7 +18,7 @@
     "ignore": "Wenn Sie das nicht angefordert haben, können Sie diese Nachricht ignorieren. Ihr Passwort bleibt unverändert."
   },
   "invitation": {
-    "subject": "{{inviterName}} hat Sie zu {{businessName}} eingeladen",
-    "body": "{{inviterName}} hat Sie zu {{businessName}} bei Gastroflow eingeladen. Über diesen Link können Sie die Einladung annehmen: {{link}}"
+    "subject": "{{inviterName}} hat Sie ins Team von {{businessName}} eingeladen",
+    "body": "{{inviterName}} hat Sie ins Team von {{businessName}} bei Gastroflow eingeladen. Über diesen Link können Sie die Einladung annehmen: {{link}}"
   }
 }
