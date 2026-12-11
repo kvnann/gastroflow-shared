@@ -42,6 +42,18 @@ import {
   staleGrantSchema,
 } from './permissions.js';
 import { uuidSchema } from './primitives.js';
+import {
+  contractSchema,
+  createContractRequestSchema,
+  payOverrideSchema,
+  putPayOverrideRequestSchema,
+} from './employment.js';
+import { auditEntrySchema, auditQuerySchema } from './audit.js';
+import {
+  platformBusinessListQuerySchema,
+  platformBusinessSchema,
+  suspendBusinessRequestSchema,
+} from './platform.js';
 import { createStoreRequestSchema, storeSchema, updateStoreRequestSchema } from './stores.js';
 import { meSchema, updateMeRequestSchema } from './me.js';
 
@@ -54,6 +66,7 @@ const memberStoreParams = z.object({
   storeId: uuidSchema,
 });
 const invitationParams = z.object({ businessId: uuidSchema, invitationId: uuidSchema });
+const platformBusinessParams = z.object({ businessId: uuidSchema });
 const storeParams = z.object({ businessId: uuidSchema, storeId: uuidSchema });
 
 /** All HTTP endpoints of the Gastroflow API, grouped by area. */
@@ -362,6 +375,75 @@ export const endpoints = {
       auth: 'user',
       params: storeParams,
       response: z.array(staleGrantSchema),
+    }),
+  },
+  contracts: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/members/:memberId/contracts',
+      auth: 'user',
+      params: memberParams,
+      response: z.array(contractSchema),
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/members/:memberId/contracts',
+      auth: 'user',
+      params: memberParams,
+      body: createContractRequestSchema,
+      response: contractSchema,
+    }),
+  },
+  payOverrides: {
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/members/:memberId/stores/:storeId/pay-override',
+      auth: 'user',
+      params: memberStoreParams,
+      response: payOverrideSchema.nullable(),
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/members/:memberId/stores/:storeId/pay-override',
+      auth: 'user',
+      params: memberStoreParams,
+      body: putPayOverrideRequestSchema,
+      response: payOverrideSchema,
+    }),
+  },
+  audit: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/audit',
+      auth: 'user',
+      params: businessParams,
+      query: auditQuerySchema,
+      response: cursorPageSchema(auditEntrySchema),
+    }),
+  },
+  // The backend enforces the platform-admin role; the endpoint model has no separate auth kind.
+  platform: {
+    businesses: defineEndpoint({
+      method: 'GET',
+      path: '/v1/platform/businesses',
+      auth: 'user',
+      query: platformBusinessListQuerySchema,
+      response: cursorPageSchema(platformBusinessSchema),
+    }),
+    suspend: defineEndpoint({
+      method: 'POST',
+      path: '/v1/platform/businesses/:businessId/suspend',
+      auth: 'user',
+      params: platformBusinessParams,
+      body: suspendBusinessRequestSchema,
+      response: platformBusinessSchema,
+    }),
+    unsuspend: defineEndpoint({
+      method: 'POST',
+      path: '/v1/platform/businesses/:businessId/unsuspend',
+      auth: 'user',
+      params: platformBusinessParams,
+      response: platformBusinessSchema,
     }),
   },
 };
