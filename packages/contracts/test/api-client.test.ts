@@ -92,6 +92,16 @@ function refreshFlow(): Handler {
 }
 
 describe('api client', () => {
+  test('sends a numeric query limit as a string and keeps it typed', async () => {
+    const { client, calls } = setup(() => json(200, { items: [], nextCursor: null }));
+    const params = { businessId: meBody.id };
+    await client.call(endpoints.members.list, { params, query: { limit: 20 } });
+    expect(calls[0]?.query).toBe('?limit=20');
+    await expect(
+      // @ts-expect-error limit must stay a number or numeric string, not an arbitrary value
+      client.call(endpoints.members.list, { params, query: { limit: {} } }),
+    ).rejects.toThrow();
+  });
   test('parses a successful response', async () => {
     const { client, calls } = setup(() => json(200, meBody));
     await expect(client.call(me, {})).resolves.toEqual(meBody);

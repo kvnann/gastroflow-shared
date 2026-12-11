@@ -55,9 +55,12 @@ describe('member contracts', () => {
     expect(setPinRequestSchema.safeParse({ pin: '135' }).success).toBe(false);
     expect(setPinRequestSchema.safeParse({ pin: '13a7' }).success).toBe(false);
   });
-  test('member list limit defaults to 50 and is capped at 100', () => {
+  test('member list limit accepts numeric strings, defaults to 50 and is capped at 100', () => {
+    expect(memberListQuerySchema.parse({ limit: '20' }).limit).toBe(20);
+    expect(memberListQuerySchema.parse({ limit: 20 }).limit).toBe(20);
     expect(memberListQuerySchema.parse({}).limit).toBe(50);
-    expect(memberListQuerySchema.safeParse({ limit: 101 }).success).toBe(false);
+    for (const bad of ['0', '101', 'abc', '1.5', 101, 0])
+      expect(memberListQuerySchema.safeParse({ limit: bad }).success).toBe(false);
   });
   test('invitation preview is public', () => {
     expect(endpoints.invitations.preview.auth).toBe('public');

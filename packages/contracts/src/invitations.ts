@@ -42,4 +42,5 @@ export const invitationPreviewSchema = z.object({
 });
 export type InvitationPreview = z.output<typeof invitationPreviewSchema>;
 
-export const invitationTokenSchema = z.object({ token: z.string().min(1) });
+/** Invitation token from the emailed link; bounded because `invitations.preview` is public. */
+export const invitationTokenSchema = z.object({ token: z.string().min(1).max(512) });

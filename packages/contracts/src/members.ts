@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { pageLimitSchema } from './pagination.js';
 import { isoDateSchema, uuidSchema } from './primitives.js';
 
 /** Role a member can be assigned to a store; ownership is a business-level flag instead. */
@@ -30,15 +31,19 @@ export const memberListQuerySchema = z.object({
   status: memberStatusSchema.optional(),
   search: z.string().max(80).optional(),
   cursor: z.string().optional(),
-  limit: z.number().int().min(1).max(100).default(50),
+  limit: pageLimitSchema,
 });
 export type MemberListQuery = z.input<typeof memberListQuerySchema>;
 
+/** Partial update of a member's personal data. */
 export const updateMemberRequestSchema = z.object({
   birthDate: isoDateSchema.nullable().optional(),
 });
+/** Marks a member as having left on the given calendar day. */
 export const leaveMemberRequestSchema = z.object({ leftOn: isoDateSchema });
+/** Role to assign in the store addressed by the path. */
 export const assignStoreRequestSchema = z.object({ role: storeRoleSchema });
+/** Member to promote to owner. */
 export const addOwnerRequestSchema = z.object({ memberId: uuidSchema });
 
 /** Four-digit clock-in PIN; the "too simple" rule is enforced by the server so its message can be specific. */
