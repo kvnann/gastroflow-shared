@@ -4,6 +4,7 @@ import {
   mkdtempSync,
   readFileSync,
   realpathSync,
+  rmSync,
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
@@ -11,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { describe, expect, test } from 'vitest';
+import { afterAll, describe, expect, test } from 'vitest';
 import { packFileList, packManifest } from './check-pack.ts';
 
 const root = resolve(import.meta.dirname, '..');
@@ -66,8 +67,14 @@ describe.each(all)('%s tarball', (pkg) => {
  * Copies a package's published manifest and dist into a scratch node_modules tree so its dependencies
  * resolve to published layouts, not to the workspace sources the dev manifests point at.
  */
+const stagedRoots: string[] = [];
+afterAll(() => {
+  for (const dir of stagedRoots) rmSync(dir, { recursive: true, force: true });
+});
+
 const stagePublished = (pkg: string): string => {
   const root = mkdtempSync(join(tmpdir(), 'gastroflow-stage-'));
+  stagedRoots.push(root);
   const nodeModules = join(root, 'node_modules');
   const place = (name: string, dir: string): string => {
     const target = join(nodeModules, name);
