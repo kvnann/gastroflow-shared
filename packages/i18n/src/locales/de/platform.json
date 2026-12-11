@@ -1,0 +1,19 @@
+{
+  "title": "Plattform",
+  "businesses": {
+    "title": "Unternehmen",
+    "empty": "Keine Unternehmen gefunden.",
+    "search": "Unternehmen suchen"
+  },
+  "suspend": {
+    "action": "Unternehmen sperren",
+    "reason": "Grund der Sperrung",
+    "confirm": "Das Unternehmen und alle zugehörigen Personen verlieren den Zugang, bis die Sperre aufgehoben wird.",
+    "done": "Das Unternehmen wurde gesperrt."
+  },
+  "unsuspend": {
+    "action": "Sperre aufheben",
+    "reason": "Grund der Aufhebung",
+    "done": "Die Sperre wurde aufgehoben."
+  }
+}

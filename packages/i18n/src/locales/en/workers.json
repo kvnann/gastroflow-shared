@@ -1,0 +1,36 @@
+{
+  "title": "Team members",
+  "empty": "No team members yet.",
+  "fields": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email address",
+    "role": "Role",
+    "stores": "Stores",
+    "status": "Status",
+    "pin": "PIN",
+    "birthDate": "Date of birth"
+  },
+  "roles": {
+    "owner": "Owner",
+    "manager": "Manager",
+    "worker": "Worker"
+  },
+  "status": {
+    "active": "Active",
+    "left": "Left"
+  },
+  "actions": {
+    "invite": "Invite team member",
+    "remove": "Remove from business",
+    "removeConfirm": "Do you really want to remove this person?",
+    "setPin": "Set PIN",
+    "resetPin": "Reset PIN"
+  },
+  "pin": {
+    "hint": "The PIN consists of exactly 4 digits.",
+    "saved": "The PIN was saved."
+  },
+  "count_one": "{{count}} team member",
+  "count_other": "{{count}} team members"
+}

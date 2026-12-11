@@ -1,0 +1,35 @@
+{
+  "title": "Einladungen",
+  "empty": "Keine Einladungen vorhanden.",
+  "fields": {
+    "email": "E-Mail-Adresse",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "stores": "Standorte und Rollen",
+    "expiresAt": "Gültig bis",
+    "invitedBy": "Eingeladen von",
+    "status": "Status"
+  },
+  "status": {
+    "pending": "Offen",
+    "accepted": "Angenommen",
+    "revoked": "Zurückgezogen",
+    "expired": "Abgelaufen"
+  },
+  "actions": {
+    "create": "Einladung senden",
+    "revoke": "Einladung zurückziehen",
+    "resend": "Erneut senden"
+  },
+  "sent": "Die Einladung wurde versendet.",
+  "revoked": "Die Einladung wurde zurückgezogen.",
+  "accept": {
+    "title": "Einladung annehmen",
+    "summary": "{{inviterName}} lädt Sie zu {{businessName}} ein.",
+    "forEmail": "Die Einladung gilt für {{email}}.",
+    "action": "Einladung annehmen",
+    "signInFirst": "Bitte melden Sie sich mit dieser E-Mail-Adresse an, um die Einladung anzunehmen.",
+    "expired": "Diese Einladung ist abgelaufen. Bitten Sie um eine neue Einladung.",
+    "done": "Willkommen bei {{businessName}}."
+  }
+}

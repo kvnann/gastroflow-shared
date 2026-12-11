@@ -1,0 +1,61 @@
+{
+  "title": "Berechtigungen",
+  "sections": {
+    "dashboard": {
+      "name": "Übersicht",
+      "description": "Kennzahlen und aktuelle Hinweise des Standorts."
+    },
+    "shifts": {
+      "name": "Dienstplan",
+      "description": "Schichten planen und Mitarbeitenden zuweisen."
+    },
+    "availability": {
+      "name": "Verfügbarkeit",
+      "description": "Wann Mitarbeitende arbeiten können oder nicht."
+    },
+    "absences": {
+      "name": "Abwesenheiten",
+      "description": "Urlaub, Krankheit und weitere Abwesenheiten."
+    },
+    "workers": {
+      "name": "Mitarbeitende",
+      "description": "Personen, Einladungen und Verträge verwalten."
+    },
+    "time_tracking": {
+      "name": "Zeiterfassung",
+      "description": "Arbeitszeiten einsehen und korrigieren."
+    },
+    "payroll": {
+      "name": "Lohnabrechnung",
+      "description": "Bruttolöhne berechnen und exportieren."
+    },
+    "store_settings": {
+      "name": "Standorteinstellungen",
+      "description": "Stammdaten und Einstellungen des Standorts."
+    },
+    "activities": {
+      "name": "Aktivitäten",
+      "description": "Verlauf der Änderungen an diesem Standort."
+    }
+  },
+  "levels": {
+    "none": "Kein Zugriff",
+    "view": "Ansehen",
+    "edit": "Bearbeiten"
+  },
+  "canGrant": "Darf vergeben",
+  "canGrantHint": "Die Person darf diese Berechtigung an andere weitergeben.",
+  "managerOnly": "Nur für Manager:innen",
+  "ownerImplicit": "Inhaber:innen haben automatisch vollen Zugriff.",
+  "editTitle": "Berechtigungen bearbeiten",
+  "saved": "Die Berechtigungen wurden gespeichert.",
+  "ownGrantsLocked": "Ihre eigenen Berechtigungen können Sie nicht ändern.",
+  "staleGrants": {
+    "title": "Berechtigungen prüfen",
+    "description": "Diese Berechtigungen sind nicht mehr zulässig und sollten geprüft werden.",
+    "reasons": {
+      "NO_GRANT_RIGHT": "Die vergebende Person darf diese Berechtigung nicht mehr vergeben.",
+      "EXCEEDS_OWN_LEVEL": "Die Berechtigung liegt über der Stufe der vergebenden Person."
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Standorte",
+  "empty": "Noch keine Standorte vorhanden.",
+  "fields": {
+    "name": "Name",
+    "address": "Anschrift",
+    "street": "Straße und Hausnummer",
+    "postalCode": "Postleitzahl",
+    "city": "Ort",
+    "region": "Bundesland",
+    "phone": "Telefon",
+    "timezone": "Zeitzone",
+    "status": "Status"
+  },
+  "status": {
+    "active": "Aktiv",
+    "archived": "Archiviert"
+  },
+  "create": {
+    "title": "Standort anlegen",
+    "submit": "Standort anlegen"
+  },
+  "edit": {
+    "title": "Standort bearbeiten",
+    "saved": "Der Standort wurde gespeichert."
+  },
+  "archive": {
+    "action": "Standort archivieren",
+    "confirm": "Möchten Sie diesen Standort wirklich archivieren?"
+  },
+  "switcher": {
+    "label": "Standort wählen",
+    "all": "Alle Standorte"
+  },
+  "regions": {
+    "DE-BW": "Baden-Württemberg",
+    "DE-BY": "Bayern",
+    "DE-BE": "Berlin",
+    "DE-BB": "Brandenburg",
+    "DE-HB": "Bremen",
+    "DE-HH": "Hamburg",
+    "DE-HE": "Hessen",
+    "DE-MV": "Mecklenburg-Vorpommern",
+    "DE-NI": "Niedersachsen",
+    "DE-NW": "Nordrhein-Westfalen",
+    "DE-RP": "Rheinland-Pfalz",
+    "DE-SL": "Saarland",
+    "DE-SN": "Sachsen",
+    "DE-ST": "Sachsen-Anhalt",
+    "DE-SH": "Schleswig-Holstein",
+    "DE-TH": "Thüringen"
+  }
+}

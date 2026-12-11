@@ -1,0 +1,53 @@
+{
+  "title": "Stores",
+  "empty": "No stores yet.",
+  "fields": {
+    "name": "Name",
+    "address": "Address",
+    "street": "Street and number",
+    "postalCode": "Postal code",
+    "city": "City",
+    "region": "State",
+    "phone": "Phone",
+    "timezone": "Time zone",
+    "status": "Status"
+  },
+  "status": {
+    "active": "Active",
+    "archived": "Archived"
+  },
+  "create": {
+    "title": "Add store",
+    "submit": "Add store"
+  },
+  "edit": {
+    "title": "Edit store",
+    "saved": "The store was saved."
+  },
+  "archive": {
+    "action": "Archive store",
+    "confirm": "Do you really want to archive this store?"
+  },
+  "switcher": {
+    "label": "Choose store",
+    "all": "All stores"
+  },
+  "regions": {
+    "DE-BW": "Baden-Württemberg",
+    "DE-BY": "Bavaria",
+    "DE-BE": "Berlin",
+    "DE-BB": "Brandenburg",
+    "DE-HB": "Bremen",
+    "DE-HH": "Hamburg",
+    "DE-HE": "Hesse",
+    "DE-MV": "Mecklenburg-Western Pomerania",
+    "DE-NI": "Lower Saxony",
+    "DE-NW": "North Rhine-Westphalia",
+    "DE-RP": "Rhineland-Palatinate",
+    "DE-SL": "Saarland",
+    "DE-SN": "Saxony",
+    "DE-ST": "Saxony-Anhalt",
+    "DE-SH": "Schleswig-Holstein",
+    "DE-TH": "Thuringia"
+  }
+}

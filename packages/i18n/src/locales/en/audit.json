@@ -1,0 +1,21 @@
+{
+  "title": "Audit log",
+  "empty": "No entries found.",
+  "columns": {
+    "time": "Time",
+    "actor": "Performed by",
+    "action": "Action",
+    "entity": "Object",
+    "details": "Details"
+  },
+  "filters": {
+    "action": "Action",
+    "entityType": "Object type",
+    "entityId": "Object ID",
+    "from": "From",
+    "to": "To",
+    "reset": "Reset filters"
+  },
+  "system": "System",
+  "loadMore": "Load more"
+}

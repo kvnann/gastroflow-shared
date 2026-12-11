@@ -1,0 +1,21 @@
+{
+  "title": "Aktivitätsprotokoll",
+  "empty": "Keine Einträge gefunden.",
+  "columns": {
+    "time": "Zeitpunkt",
+    "actor": "Durchgeführt von",
+    "action": "Aktion",
+    "entity": "Objekt",
+    "details": "Details"
+  },
+  "filters": {
+    "action": "Aktion",
+    "entityType": "Objektart",
+    "entityId": "Objekt-ID",
+    "from": "Von",
+    "to": "Bis",
+    "reset": "Filter zurücksetzen"
+  },
+  "system": "System",
+  "loadMore": "Mehr laden"
+}

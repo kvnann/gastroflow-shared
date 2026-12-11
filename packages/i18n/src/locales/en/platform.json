@@ -1,0 +1,19 @@
+{
+  "title": "Platform",
+  "businesses": {
+    "title": "Businesses",
+    "empty": "No businesses found.",
+    "search": "Search businesses"
+  },
+  "suspend": {
+    "action": "Suspend business",
+    "reason": "Reason for suspension",
+    "confirm": "The business and everyone in it lose access until the suspension is lifted.",
+    "done": "The business was suspended."
+  },
+  "unsuspend": {
+    "action": "Lift suspension",
+    "reason": "Reason for lifting",
+    "done": "The suspension was lifted."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Mitarbeitende",
+  "empty": "Noch keine Mitarbeitenden vorhanden.",
+  "fields": {
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "email": "E-Mail-Adresse",
+    "role": "Rolle",
+    "stores": "Standorte",
+    "status": "Status",
+    "pin": "PIN",
+    "birthDate": "Geburtsdatum"
+  },
+  "roles": {
+    "owner": "Inhaber:in",
+    "manager": "Manager:in",
+    "worker": "Mitarbeitende"
+  },
+  "status": {
+    "active": "Aktiv",
+    "left": "Ausgeschieden"
+  },
+  "actions": {
+    "invite": "Mitarbeitende einladen",
+    "remove": "Aus dem Unternehmen entfernen",
+    "removeConfirm": "Möchten Sie diese Person wirklich entfernen?",
+    "setPin": "PIN festlegen",
+    "resetPin": "PIN zurücksetzen"
+  },
+  "pin": {
+    "hint": "Die PIN besteht aus genau 4 Ziffern.",
+    "saved": "Die PIN wurde gespeichert."
+  },
+  "count_one": "{{count}} Person",
+  "count_other": "{{count}} Personen"
+}

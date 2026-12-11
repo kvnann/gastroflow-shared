@@ -118,6 +118,9 @@ importers:
       '@kvnann/gastroflow-contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@kvnann/gastroflow-domain':
+        specifier: workspace:*
+        version: link:../domain
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.4

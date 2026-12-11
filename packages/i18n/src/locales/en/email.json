@@ -16,5 +16,9 @@
     "expiry_one": "This link is valid for {{count}} hour.",
     "expiry_other": "This link is valid for {{count}} hours.",
     "ignore": "If you didn't request this, you can safely ignore this email. Your password won't change."
+  },
+  "invitation": {
+    "subject": "{{inviterName}} invited you to {{businessName}}",
+    "body": "{{inviterName}} has invited you to {{businessName}} on Gastroflow. Use this link to accept the invitation: {{link}}"
   }
 }
