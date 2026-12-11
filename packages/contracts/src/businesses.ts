@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { createStoreRequestSchema, addressSchema } from './stores.js';
 import { uuidSchema } from './primitives.js';
 
+/** Whether a business may use the platform. */
 export const businessStatusSchema = z.enum(['active', 'suspended']);
 
 const businessFields = {
@@ -33,5 +34,8 @@ export type CreateBusinessRequest = z.input<typeof createBusinessRequestSchema>;
 export const updateBusinessRequestSchema = z
   .object(businessFields)
   .partial()
-  .refine((value) => Object.keys(value).length > 0, 'At least one field is required');
+  .refine(
+    (value) => Object.values(value).some((field) => field !== undefined),
+    'At least one field is required',
+  );
 export type UpdateBusinessRequest = z.input<typeof updateBusinessRequestSchema>;

@@ -3,6 +3,7 @@ import { businessStatusSchema } from './businesses.js';
 import { uuidSchema } from './primitives.js';
 import { storeStatusSchema } from './stores.js';
 
+/** Role a member holds in one store. */
 export const storeRoleSchema = z.enum(['owner', 'manager', 'worker']);
 export type StoreRole = z.output<typeof storeRoleSchema>;
 

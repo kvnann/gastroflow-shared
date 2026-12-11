@@ -1,9 +1,11 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import {
   addressSchema,
   createBusinessRequestSchema,
+  createStoreRequestSchema,
   endpoints,
   regionSchema,
+  storeSchema,
   timezoneSchema,
   updateStoreRequestSchema,
 } from '../src/index.js';
@@ -41,5 +43,37 @@ describe('business contracts', () => {
     expect(endpoints.me.memberships.path).toBe('/v1/me/memberships');
     expect(endpoints.stores.archive.auth).toBe('user');
     expect(endpoints.businesses.create.auth).toBe('user');
+  });
+  test('request timezone accepts aliases and UTC, rejects unknown and malformed names', () => {
+    for (const zone of ['UTC', 'Europe/Berlin', 'Europe/Kyiv', 'Europe/Kiev']) {
+      expect(timezoneSchema.safeParse(zone).success).toBe(true);
+    }
+    for (const zone of ['Mars/Olympus', 'Europe/Berlin; DROP']) {
+      expect(timezoneSchema.safeParse(zone).success).toBe(false);
+    }
+  });
+  test('update without timezone does not default it', () => {
+    expect(updateStoreRequestSchema.parse({ name: 'x' })).toEqual({ name: 'x' });
+    expect(updateStoreRequestSchema.safeParse({ name: undefined }).success).toBe(false);
+  });
+  test('store response accepts a well-formed zone the runtime does not know', () => {
+    const parsed = storeSchema.safeParse({
+      id: '0190a000-0000-7000-8000-000000000001',
+      businessId: '0190a000-0000-7000-8000-000000000002',
+      ...store,
+      timezone: 'Mars/Olympus',
+      phone: null,
+      status: 'active',
+    });
+    expect(parsed.success).toBe(true);
+    expect(createStoreRequestSchema.safeParse({ ...store, timezone: 'Mars/Olympus' }).success).toBe(
+      false,
+    );
+  });
+  test('importing the module without Intl.supportedValuesOf does not throw', async () => {
+    vi.stubGlobal('Intl', { ...Intl, supportedValuesOf: undefined });
+    vi.resetModules();
+    await expect(import('../src/stores.js')).resolves.toBeDefined();
+    vi.unstubAllGlobals();
   });
 });

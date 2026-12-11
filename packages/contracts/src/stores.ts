@@ -31,23 +31,37 @@ export const regions = [
 export const regionSchema = z.enum(regions);
 export type Region = z.output<typeof regionSchema>;
 
-const knownTimezones = new Set(Intl.supportedValuesOf('timeZone'));
+const timezoneShape = /^(UTC|[A-Za-z][A-Za-z0-9_+-]*(\/[A-Za-z0-9_+-]+){1,2})$/;
 
-const ianaTimezoneSchema = z
-  .string()
-  .refine((value) => knownTimezones.has(value), 'Unknown IANA timezone');
+/**
+ * Shape-only check of an IANA zone name. Responses use it because the set of known zones
+ * differs between runtimes (ICU versions, Hermes), so a stored zone must not fail parsing on a client.
+ */
+const timezoneFormatSchema = z.string().regex(timezoneShape);
 
-/** IANA timezone name known to the runtime; defaults to `Europe/Berlin`. */
+/** Accepts aliases such as `UTC` and `Europe/Kiev`, unlike the runtime's canonical zone list. */
+function isKnownToRuntime(value: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const ianaTimezoneSchema = timezoneFormatSchema.refine(isKnownToRuntime, 'Unknown IANA timezone');
+
+/** IANA time zone of a request, checked against the runtime when parsing; defaults to `Europe/Berlin`. */
 export const timezoneSchema = ianaTimezoneSchema.default('Europe/Berlin');
 
 const storeFields = {
   name: z.string().min(1).max(80),
   address: addressSchema,
   region: regionSchema,
-  timezone: timezoneSchema,
   phone: z.string().min(1).max(40).nullable(),
 };
 
+/** Lifecycle state of a store. */
 export const storeStatusSchema = z.enum(['active', 'archived']);
 
 /** A store (location) of a business. */
@@ -55,6 +69,7 @@ export const storeSchema = z.object({
   id: uuidSchema,
   businessId: uuidSchema,
   ...storeFields,
+  timezone: timezoneFormatSchema,
   status: storeStatusSchema,
 });
 export type Store = z.output<typeof storeSchema>;
@@ -62,6 +77,7 @@ export type Store = z.output<typeof storeSchema>;
 /** Store fields without server-assigned id, business and status; `phone` may be omitted. */
 export const createStoreRequestSchema = z.object({
   ...storeFields,
+  timezone: timezoneSchema,
   phone: storeFields.phone.optional(),
 });
 export type CreateStoreRequest = z.input<typeof createStoreRequestSchema>;
@@ -70,5 +86,8 @@ export type CreateStoreRequest = z.input<typeof createStoreRequestSchema>;
 export const updateStoreRequestSchema = z
   .object({ ...storeFields, timezone: ianaTimezoneSchema })
   .partial()
-  .refine((value) => Object.keys(value).length > 0, 'At least one field is required');
+  .refine(
+    (value) => Object.values(value).some((field) => field !== undefined),
+    'At least one field is required',
+  );
 export type UpdateStoreRequest = z.input<typeof updateStoreRequestSchema>;
