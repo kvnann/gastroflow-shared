@@ -141,3 +141,41 @@ test('shared default grants cannot be mutated through a result', () => {
   }).toThrow(TypeError);
   expect(effectiveGrant(worker, 'shifts')).toEqual({ level: 'none', canGrant: false });
 });
+
+test('cannot lower or remove a grant above own level', () => {
+  const g = manager({ shifts: { level: 'view', canGrant: true } });
+  expect(
+    checkGrant({
+      ...base,
+      granter: g,
+      section: 'shifts',
+      current: { level: 'edit', canGrant: false },
+      requested: { level: 'none', canGrant: false },
+    }),
+  ).toEqual({ ok: false, reason: 'EXCEEDS_OWN_LEVEL' });
+});
+
+test('can lower a grant within own level', () => {
+  const g = manager({ shifts: { level: 'view', canGrant: true } });
+  expect(
+    checkGrant({
+      ...base,
+      granter: g,
+      section: 'shifts',
+      current: { level: 'view', canGrant: false },
+      requested: { level: 'none', canGrant: false },
+    }),
+  ).toEqual({ ok: true });
+});
+
+test('owner can lower any grant', () => {
+  expect(
+    checkGrant({
+      ...base,
+      granter: owner,
+      section: 'shifts',
+      current: { level: 'edit', canGrant: true },
+      requested: { level: 'none', canGrant: false },
+    }),
+  ).toEqual({ ok: true });
+});
