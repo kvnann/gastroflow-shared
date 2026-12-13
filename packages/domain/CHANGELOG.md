@@ -1,5 +1,11 @@
 # @kvnann/gastroflow-domain
 
+## 0.5.0
+
+### Minor Changes
+
+- `checkGrant` takes the member's `current` grant and rejects a change with `EXCEEDS_OWN_LEVEL` when the current grant is above what the granter could give, so a lower-level granter cannot undo a higher grant.
+
 ## 0.4.0
 
 ### Minor Changes

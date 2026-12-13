@@ -82,7 +82,11 @@ export function hasAccess(
   return levelRank(effectiveGrant(actor, section).level) >= levelRank(min);
 }
 
-/** Decides whether the granter may set the requested grant for another member. */
+/**
+ * Decides whether the granter may change another member's grant from `current` (default: none)
+ * to `requested`. Both values must be within what the granter could give, so a lower-level
+ * granter can neither raise a grant above their own nor undo a higher one.
+ */
 export function checkGrant(input: {
   granter: StoreActor;
   granterMemberId: string;
@@ -90,6 +94,7 @@ export function checkGrant(input: {
   targetRole: StoreRole;
   section: Section;
   requested: Grant;
+  current?: Grant;
 }): { ok: true } | { ok: false; reason: GrantRejection } {
   const { granter, section, requested } = input;
   if (input.granterMemberId === input.targetMemberId) return { ok: false, reason: 'SELF_GRANT' };
@@ -106,6 +111,10 @@ export function checkGrant(input: {
   const own = effectiveGrant(granter, section);
   if (!own.canGrant) return { ok: false, reason: 'NO_GRANT_RIGHT' };
   if (levelRank(requested.level) > levelRank(own.level)) {
+    return { ok: false, reason: 'EXCEEDS_OWN_LEVEL' };
+  }
+  const current = input.current ?? noGrant;
+  if (levelRank(current.level) > levelRank(own.level)) {
     return { ok: false, reason: 'EXCEEDS_OWN_LEVEL' };
   }
   return { ok: true };
