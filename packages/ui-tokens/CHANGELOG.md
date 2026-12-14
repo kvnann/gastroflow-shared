@@ -1,5 +1,11 @@
 # @kvnann/gastroflow-ui-tokens
 
+## 0.7.0
+
+### Minor Changes
+
+- set the brand navy `#000F47` as the main text colour and tint the shadows with it, and add a `radius.button` token (12) so buttons are rounder than inputs and cards
+
 ## 0.6.0
 
 ### Minor Changes
