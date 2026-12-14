@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- add the Phase 2 shift planning contracts: labor rule checks and store-local date helpers in the domain package; scheduling settings, staffing requirement and exception, shift plan, shift, claim, notification, push token and realtime contracts with their endpoints; new error codes (`ALREADY_MEMBER`, `INVITATION_PENDING`, `STORE_ARCHIVED` and the shift planning codes) and audit actions; `LevelGrant`, `ownerTwoFactorGraceDays` and `auditEntrySchema.redacted`; German and English texts for shift planning, scheduling and notifications. `TokenStore.setTokens` takes an optional second argument `{ userId }`, which is additive: stores that ignore it keep working.
+- add the Phase 2 shift planning contracts: labor rule checks and store-local date helpers in the domain package; scheduling settings, staffing requirement and exception, shift plan, shift, claim, notification, push token and realtime contracts with their endpoints; new error codes (`ALREADY_MEMBER`, `INVITATION_PENDING`, `STORE_ARCHIVED` and the shift planning codes) and audit actions; `LevelGrant`, `ownerTwoFactorGraceDays` and `auditEntrySchema.redacted`; German and English texts for shift planning, scheduling and notifications. `TokenStore.setTokens` takes an optional second argument `{ userId }`, which is additive: stores that ignore it keep working. The shift changed text names the previous date and time (`previousDate`, `previousTime`, with a `body_noPrevious` variant), claim rejections have the texts `body_taken`, `body_manager` and `body_managerWithReason`, and `shifts:editor.conflict` was added.
 
 ## 0.5.0
 

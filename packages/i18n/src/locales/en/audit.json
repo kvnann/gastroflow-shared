@@ -71,7 +71,7 @@
       "created": "Shift created",
       "updated": "Shift changed",
       "deleted": "Shift deleted",
-      "unassigned_on_leave": "Shift released after member left"
+      "unassigned_on_leave": "Shift released (person no longer at the store)"
     },
     "shift_plan": {
       "published": "Shift plan published"

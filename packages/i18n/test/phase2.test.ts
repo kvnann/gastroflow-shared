@@ -100,4 +100,22 @@ describe('phase 2 texts', () => {
       expect(mail.body).toContain('{{link}}');
     }
   });
+
+  test('shift texts cover the changed and rejected variants', () => {
+    for (const locale of supportedLocales) {
+      const { shift, shift_claim: claim } = resources[locale].notifications.types;
+      expect(shift.changed.body, locale).toContain('{{previousDate}}');
+      expect(shift.changed.body, locale).toContain('{{previousTime}}');
+      expect(shift.changed.body_noPrevious, locale).not.toContain('previous');
+      expect(claim.rejected.body_taken, locale).not.toContain('{{reason}}');
+      expect(claim.rejected.body_manager, locale).not.toContain('{{reason}}');
+      expect(claim.rejected.body_managerWithReason, locale).toContain('{{reason}}');
+    }
+  });
+
+  test('the editor has a version conflict text', () => {
+    for (const locale of supportedLocales) {
+      expect(resources[locale].shifts.editor.conflict, locale).toBeTruthy();
+    }
+  });
 });

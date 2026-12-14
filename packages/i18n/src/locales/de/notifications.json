@@ -10,14 +10,15 @@
     "shift": {
       "assigned": {
         "title": "Neue Schicht in {{storeName}}",
-        "body": "Sie wurden am {{date}} von {{time}} eingeplant."
+        "body": "Sie wurden am {{date}} ({{time}}) eingeplant."
       },
       "changed": {
-        "title": "Schicht geändert in {{storeName}}",
-        "body": "Ihre Schicht am {{date}} wurde geändert: {{time}}."
+        "title": "Schicht in {{storeName}} geändert",
+        "body": "Ihre Schicht wurde geändert: {{date}} ({{time}}), vorher {{previousDate}} ({{previousTime}}).",
+        "body_noPrevious": "Ihre Schicht am {{date}} wurde geändert: {{time}}."
       },
       "unassigned": {
-        "title": "Schicht entfällt in {{storeName}}",
+        "title": "Schicht in {{storeName}} nicht mehr zugewiesen",
         "body": "Sie sind für die Schicht am {{date}} ({{time}}) nicht mehr eingeplant."
       },
       "cancelled": {
@@ -36,7 +37,9 @@
       },
       "rejected": {
         "title": "Schichtanfrage abgelehnt",
-        "body": "Ihre Anfrage für die Schicht am {{date}} ({{time}}) in {{storeName}} wurde abgelehnt. Grund: {{reason}}"
+        "body_taken": "Die Schicht am {{date}} ({{time}}) in {{storeName}} wurde bereits an eine andere Person vergeben.",
+        "body_manager": "Ihre Anfrage für die Schicht am {{date}} ({{time}}) in {{storeName}} wurde abgelehnt.",
+        "body_managerWithReason": "Ihre Anfrage für die Schicht am {{date}} ({{time}}) in {{storeName}} wurde abgelehnt. Grund: {{reason}}"
       }
     }
   },

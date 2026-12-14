@@ -8,7 +8,7 @@
     "MINOR_NIGHT": "Die Schicht liegt außerhalb der für Jugendliche erlaubten Arbeitszeit (zulässig: {{limit}}, geplant: {{actual}}).",
     "MINOR_WEEKLY_MAX": "Die wöchentliche Höchstarbeitszeit für Jugendliche von {{limit}} wird überschritten (geplant: {{actual}}).",
     "MINOR_MAX_DAYS": "Jugendliche dürfen höchstens {{limit}} Tage pro Woche arbeiten (geplant: {{actual}}).",
-    "WEEKLY_AVERAGE": "Die Wochenarbeitszeit liegt über {{limit}} (geplant: {{actual}}). Sie muss im Durchschnitt ausgeglichen werden.",
+    "WEEKLY_AVERAGE": "Die Wochenarbeitszeit liegt über {{limit}} (geplant: {{actual}}). Diese muss im Durchschnitt ausgeglichen werden.",
     "SUNDAYS_FREE": "Es bleiben nur {{actual}} freie Sonntage im Jahr, vorgesehen sind mindestens {{limit}}."
   },
   "severity": {
@@ -42,6 +42,7 @@
     "note": "Notiz",
     "delete": "Schicht löschen",
     "deleteConfirm": "Möchten Sie diese Schicht wirklich löschen?",
+    "conflict": "Diese Schicht wurde inzwischen von jemand anderem geändert.",
     "conflicts": "Hinweise zur Arbeitszeit"
   },
   "publish": {

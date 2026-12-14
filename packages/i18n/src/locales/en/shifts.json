@@ -42,6 +42,7 @@
     "note": "Note",
     "delete": "Delete shift",
     "deleteConfirm": "Do you really want to delete this shift?",
+    "conflict": "This shift was changed by someone else.",
     "conflicts": "Working time notes"
   },
   "publish": {

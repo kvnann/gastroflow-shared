@@ -71,7 +71,7 @@
       "created": "Schicht angelegt",
       "updated": "Schicht geändert",
       "deleted": "Schicht gelöscht",
-      "unassigned_on_leave": "Schicht wegen Austritt freigegeben"
+      "unassigned_on_leave": "Schicht freigegeben (Person nicht mehr im Standort)"
     },
     "shift_plan": {
       "published": "Dienstplan veröffentlicht"
