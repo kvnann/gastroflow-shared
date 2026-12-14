@@ -1,6 +1,12 @@
-import { daysBetween, minutesOfDay } from '@kvnann/gastroflow-domain';
+import { daysBetween, laborRulesFor, minutesOfDay } from '@kvnann/gastroflow-domain';
 import { z } from 'zod';
 import { isoDateSchema, localTimeSchema, uuidSchema } from './primitives.js';
+
+const { adult: adultRules } = laborRulesFor('DE', '2026-01-01');
+const lastBreak = adultRules.breaks[adultRules.breaks.length - 1];
+if (!lastBreak) throw new Error('labor rule set has no break steps');
+/** Longest shift the rules allow: the daily work limit plus the largest mandatory break. */
+const maxShiftBoundMinutes = adultRules.maxDailyMinutes + lastBreak.minBreak;
 
 /** ISO weekday, 1 (Monday) to 7 (Sunday). */
 export const weekdaySchema = z.number().int().min(1).max(7);
@@ -22,8 +28,8 @@ export const schedulingSettingsSchema = z.object({
   storeId: uuidSchema,
   openingHours: openingHoursSchema,
   minShiftMinutes: z.number().int().min(60).max(480),
-  maxShiftMinutes: z.number().int().min(120).max(645),
-  restMinutes: z.number().int().min(600).max(660),
+  maxShiftMinutes: z.number().int().min(120).max(maxShiftBoundMinutes),
+  restMinutes: z.number().int().min(adultRules.restMinutes.min).max(adultRules.restMinutes.max),
   claimMode: claimModeSchema,
   version: z.number().int().min(0),
 });
@@ -33,8 +39,8 @@ export type SchedulingSettings = z.output<typeof schedulingSettingsSchema>;
 export const defaultSchedulingSettings = {
   openingHours: [],
   minShiftMinutes: 240,
-  maxShiftMinutes: 645,
-  restMinutes: 660,
+  maxShiftMinutes: maxShiftBoundMinutes,
+  restMinutes: adultRules.restMinutes.default,
   claimMode: 'approval',
   version: 0,
 } as const satisfies Omit<SchedulingSettings, 'storeId'>;

@@ -77,9 +77,13 @@ export type GrantNotAllowedDetails = z.output<typeof grantNotAllowedDetailsSchem
 export const vacationBelowMinimumDetailsSchema = z.object({ minimum: z.number().nonnegative() });
 export type VacationBelowMinimumDetails = z.output<typeof vacationBelowMinimumDetailsSchema>;
 
-/** `details` of `LABOR_RULE_VIOLATION`: the hard violations that blocked the write. */
+/** `details` of `LABOR_RULE_VIOLATION`: all violations of the rejected write. */
 export const laborRuleViolationDetailsSchema = laborViolationListSchema;
 export type LaborRuleViolationDetails = z.output<typeof laborRuleViolationDetailsSchema>;
+
+/** `details` of `SHIFT_NOT_CLAIMABLE`: the violations that make the shift unclaimable for this person. */
+export const shiftNotClaimableDetailsSchema = laborViolationListSchema;
+export type ShiftNotClaimableDetails = z.output<typeof shiftNotClaimableDetailsSchema>;
 
 /** `details` of `VERSION_CONFLICT`: the stored version, or `null` when the record is deleted. */
 export const versionConflictDetailsSchema = z.object({

@@ -11,6 +11,8 @@ import {
   realtimeEvents,
   realtimePath,
   registerPushTokenRequestSchema,
+  pushDataSchema,
+  shiftNotClaimableDetailsSchema,
   shiftsChangedEventSchema,
 } from '../src/index.js';
 
@@ -81,8 +83,12 @@ describe('notifications', () => {
       { type: 'shift.unassigned', payload: assigned.payload },
       { type: 'shift.cancelled', payload: assigned.payload },
       { type: 'shift_claim.created', payload: { ...claim, claimantName: 'Mia Schneider' } },
-      { type: 'shift_claim.approved', payload: { ...claim, reason: null } },
-      { type: 'shift_claim.rejected', payload: { ...claim, reason: 'full' } },
+      { type: 'shift_claim.approved', payload: claim },
+      {
+        type: 'shift_claim.rejected',
+        payload: { ...claim, reasonCode: 'manager', reason: 'full' },
+      },
+      { type: 'shift_claim.rejected', payload: { ...claim, reasonCode: 'taken', reason: null } },
     ];
     for (const sample of samples)
       expect(notificationSchema.safeParse({ ...base, ...sample }).success, sample.type).toBe(true);
@@ -154,9 +160,34 @@ describe('realtime', () => {
       shiftsChangedEventSchema.safeParse({
         businessId: id,
         storeId: id,
-        dates: Array.from({ length: 43 }, () => '2026-12-14'),
+        dates: Array.from({ length: 400 }, () => '2026-12-14'),
+      }).success,
+    ).toBe(true);
+    expect(
+      shiftsChangedEventSchema.safeParse({
+        businessId: id,
+        storeId: id,
+        dates: Array.from({ length: 401 }, () => '2026-12-14'),
       }).success,
     ).toBe(false);
+  });
+  test('claim rejection needs a code', () => {
+    const payload = { ...assigned.payload, claimId: id, reason: null };
+    expect(
+      notificationSchema.safeParse({ ...base, type: 'shift_claim.rejected', payload }).success,
+    ).toBe(false);
+  });
+  test('push data', () => {
+    const data = {
+      businessId: id,
+      storeId: null,
+      type: 'future.type',
+      shiftId: null,
+      notificationId: id,
+    };
+    expect(pushDataSchema.safeParse(data).success).toBe(true);
+    expect(pushDataSchema.safeParse({ ...data, notificationId: undefined }).success).toBe(false);
+    expect(shiftNotClaimableDetailsSchema.safeParse([]).success).toBe(true);
   });
   test('endpoints', () => {
     expect(endpoints.notifications.getPreferences.path).toBe('/v1/me/notification-preferences');

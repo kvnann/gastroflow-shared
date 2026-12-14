@@ -18,11 +18,15 @@ export const notificationCreatedEventSchema = z.object({
 });
 export type NotificationCreatedEvent = z.output<typeof notificationCreatedEventSchema>;
 
-/** Sent to subscribers of a store; clients refetch the listed dates. */
+/**
+ * Sent to subscribers of a store; clients refetch the listed dates. Releasing every future shift
+ * of a member or changing a store's timezone can touch many days, so the bound is generous; a
+ * server that needs more sends several events.
+ */
 export const shiftsChangedEventSchema = z.object({
   businessId: uuidSchema,
   storeId: uuidSchema,
-  dates: z.array(isoDateSchema).min(1).max(42),
+  dates: z.array(isoDateSchema).min(1).max(400),
 });
 export type ShiftsChangedEvent = z.output<typeof shiftsChangedEventSchema>;
 

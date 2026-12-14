@@ -42,6 +42,12 @@ const claimDecidedPayload = z.object({
   claimId: uuidSchema,
   shiftId: uuidSchema,
   ...slot,
+});
+/** `taken`: another claim was approved for the shift; `manager`: a manager rejected it, optionally with a reason. */
+export const claimRejectionCodeSchema = z.enum(['taken', 'manager']);
+export type ClaimRejectionCode = z.output<typeof claimRejectionCodeSchema>;
+const claimRejectedPayload = claimDecidedPayload.extend({
+  reasonCode: claimRejectionCodeSchema,
   reason: z.string().nullable(),
 });
 
@@ -64,9 +70,28 @@ export const notificationSchema = z.discriminatedUnion('type', [
   notificationOf('shift.cancelled', shiftPayload),
   notificationOf('shift_claim.created', claimCreatedPayload),
   notificationOf('shift_claim.approved', claimDecidedPayload),
-  notificationOf('shift_claim.rejected', claimDecidedPayload),
+  notificationOf('shift_claim.rejected', claimRejectedPayload),
 ]);
 export type Notification = z.output<typeof notificationSchema>;
+
+/** Payload of one notification type. */
+export type NotificationPayload<T extends NotificationType> = Extract<
+  Notification,
+  { type: T }
+>['payload'];
+
+/**
+ * `data` of a push message. `type` is a plain string so that clients still route notification
+ * types they do not know yet to the inbox.
+ */
+export const pushDataSchema = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema.nullable(),
+  type: z.string(),
+  shiftId: uuidSchema.nullable(),
+  notificationId: uuidSchema,
+});
+export type PushData = z.output<typeof pushDataSchema>;
 
 /** One page of notifications; types this client does not know yet are dropped. */
 export const notificationPageSchema = z.object({
