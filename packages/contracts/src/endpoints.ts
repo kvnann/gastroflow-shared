@@ -77,6 +77,16 @@ import {
   shiftWriteResultSchema,
   updateShiftRequestSchema,
 } from './shifts.js';
+import {
+  markNotificationsReadRequestSchema,
+  markNotificationsReadResponseSchema,
+  notificationListQuerySchema,
+  notificationPageSchema,
+  notificationPreferencesSchema,
+  registerPushTokenRequestSchema,
+  unreadCountSchema,
+  unregisterPushTokenRequestSchema,
+} from './notifications.js';
 import { meSchema, updateMeRequestSchema } from './me.js';
 import {
   dateRangeQuerySchema,
@@ -622,6 +632,60 @@ export const endpoints = {
       auth: 'user',
       params: claimParams,
       response: shiftClaimSchema,
+    }),
+  },
+  notifications: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/me/notifications',
+      auth: 'user',
+      params: businessParams,
+      query: notificationListQuerySchema,
+      response: notificationPageSchema,
+    }),
+    unreadCount: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/me/notifications/unread-count',
+      auth: 'user',
+      params: businessParams,
+      response: unreadCountSchema,
+    }),
+    markRead: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/me/notifications/read',
+      auth: 'user',
+      params: businessParams,
+      body: markNotificationsReadRequestSchema,
+      response: markNotificationsReadResponseSchema,
+    }),
+    getPreferences: defineEndpoint({
+      method: 'GET',
+      path: '/v1/me/notification-preferences',
+      auth: 'user',
+      response: notificationPreferencesSchema,
+    }),
+    putPreferences: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/me/notification-preferences',
+      auth: 'user',
+      body: notificationPreferencesSchema,
+      response: notificationPreferencesSchema,
+    }),
+  },
+  pushTokens: {
+    register: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/me/push-tokens',
+      auth: 'user',
+      body: registerPushTokenRequestSchema,
+      response: empty,
+    }),
+    unregister: defineEndpoint({
+      method: 'POST',
+      path: '/v1/me/push-tokens/unregister',
+      auth: 'user',
+      body: unregisterPushTokenRequestSchema,
+      response: empty,
     }),
   },
   audit: {

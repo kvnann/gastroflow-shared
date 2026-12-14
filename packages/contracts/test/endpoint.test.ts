@@ -52,7 +52,7 @@ describe('allEndpoints', () => {
 
   test('every endpoint path starts with /v1/', () => {
     const all = allEndpoints(endpoints);
-    expect(all.length).toBe(70);
+    expect(all.length).toBe(77);
     for (const e of all) expect(e.path.startsWith('/v1/')).toBe(true);
   });
 });
