@@ -1,5 +1,6 @@
 export * from './audit.js';
 export * from './auth.js';
+export * from './claims.js';
 export * from './businesses.js';
 export * from './employment.js';
 export * from './endpoint.js';
@@ -14,6 +15,7 @@ export * from './permissions.js';
 export * from './platform.js';
 export * from './primitives.js';
 export * from './scheduling.js';
+export * from './shifts.js';
 export * from './stores.js';
 export * from './client/api-client.js';
 export * from './client/api-error.js';

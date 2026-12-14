@@ -27,7 +27,7 @@ describe('errors', () => {
   });
   test('errorCodes lists every code once', () => {
     expect(new Set(errorCodes).size).toBe(errorCodes.length);
-    expect(errorCodes).toHaveLength(27);
+    expect(errorCodes).toHaveLength(35);
   });
 });
 

@@ -25,5 +25,13 @@
   "VACATION_BELOW_MINIMUM": "The vacation entitlement is below the legal minimum.",
   "ALREADY_MEMBER": "This person is already a member of the business.",
   "INVITATION_PENDING": "There is already a pending invitation for this email address.",
-  "STORE_ARCHIVED": "This location is archived and can no longer be changed."
+  "STORE_ARCHIVED": "This location is archived and can no longer be changed.",
+  "LABOR_RULE_VIOLATION": "The shift breaks working time rules.",
+  "VERSION_CONFLICT": "The data was changed in the meantime. Please reload.",
+  "SHIFT_DAY_LOCKED": "This day is closed and the shift can no longer be changed.",
+  "SHIFT_NOT_CLAIMABLE": "This open shift cannot be taken.",
+  "SHIFT_ALREADY_TAKEN": "This shift has already been assigned.",
+  "CLAIM_NOT_PENDING": "This request has already been decided.",
+  "PLAN_HAS_VIOLATIONS": "The shift plan contains shifts that break working time rules.",
+  "ASSIGNEE_NOT_IN_STORE": "This person does not belong to this location."
 }

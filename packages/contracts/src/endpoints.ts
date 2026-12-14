@@ -56,6 +56,27 @@ import {
   suspendBusinessRequestSchema,
 } from './platform.js';
 import { createStoreRequestSchema, storeSchema, updateStoreRequestSchema } from './stores.js';
+import {
+  claimListQuerySchema,
+  openShiftListSchema,
+  openShiftsQuerySchema,
+  rejectClaimRequestSchema,
+  shiftClaimSchema,
+} from './claims.js';
+import {
+  createShiftRequestSchema,
+  deleteShiftQuerySchema,
+  myShiftSchema,
+  myShiftsQuerySchema,
+  planViewQuerySchema,
+  planViewSchema,
+  publishPlansRequestSchema,
+  publishPlansResponseSchema,
+  publishPreviewSchema,
+  shiftSchema,
+  shiftWriteResultSchema,
+  updateShiftRequestSchema,
+} from './shifts.js';
 import { meSchema, updateMeRequestSchema } from './me.js';
 import {
   dateRangeQuerySchema,
@@ -78,6 +99,9 @@ const memberStoreParams = z.object({
 const invitationParams = z.object({ businessId: uuidSchema, invitationId: uuidSchema });
 const platformBusinessParams = z.object({ businessId: uuidSchema });
 const storeParams = z.object({ businessId: uuidSchema, storeId: uuidSchema });
+const shiftParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, shiftId: uuidSchema });
+const planParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, planId: uuidSchema });
+const claimParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, claimId: uuidSchema });
 const staffingExceptionParams = z.object({
   businessId: uuidSchema,
   storeId: uuidSchema,
@@ -185,6 +209,14 @@ export const endpoints = {
       params: businessParams,
       body: setPinRequestSchema,
       response: empty,
+    }),
+    shifts: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/me/shifts',
+      auth: 'user',
+      params: businessParams,
+      query: myShiftsQuerySchema,
+      response: z.array(myShiftSchema),
     }),
   },
   businesses: {
@@ -483,6 +515,113 @@ export const endpoints = {
       auth: 'user',
       params: staffingExceptionParams,
       response: empty,
+    }),
+  },
+  shifts: {
+    range: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts',
+      auth: 'user',
+      params: storeParams,
+      query: planViewQuerySchema,
+      response: planViewSchema,
+    }),
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts/:shiftId',
+      auth: 'user',
+      params: shiftParams,
+      response: shiftSchema,
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts',
+      auth: 'user',
+      params: storeParams,
+      body: createShiftRequestSchema,
+      response: shiftWriteResultSchema,
+    }),
+    update: defineEndpoint({
+      method: 'PATCH',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts/:shiftId',
+      auth: 'user',
+      params: shiftParams,
+      body: updateShiftRequestSchema,
+      response: shiftWriteResultSchema,
+    }),
+    remove: defineEndpoint({
+      method: 'DELETE',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts/:shiftId',
+      auth: 'user',
+      params: shiftParams,
+      query: deleteShiftQuerySchema,
+      response: empty,
+    }),
+  },
+  shiftPlans: {
+    publishPreview: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-plans/:planId/publish-preview',
+      auth: 'user',
+      params: planParams,
+      response: publishPreviewSchema,
+    }),
+    publish: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-plans/publish',
+      auth: 'user',
+      params: storeParams,
+      body: publishPlansRequestSchema,
+      response: publishPlansResponseSchema,
+    }),
+  },
+  openShifts: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/open-shifts',
+      auth: 'user',
+      params: storeParams,
+      query: openShiftsQuerySchema,
+      response: openShiftListSchema,
+    }),
+  },
+  shiftClaims: {
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts/:shiftId/claims',
+      auth: 'user',
+      params: shiftParams,
+      response: shiftClaimSchema,
+    }),
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-claims',
+      auth: 'user',
+      params: storeParams,
+      query: claimListQuerySchema,
+      response: z.array(shiftClaimSchema),
+    }),
+    approve: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-claims/:claimId/approve',
+      auth: 'user',
+      params: claimParams,
+      response: shiftClaimSchema,
+    }),
+    reject: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-claims/:claimId/reject',
+      auth: 'user',
+      params: claimParams,
+      body: rejectClaimRequestSchema,
+      response: shiftClaimSchema,
+    }),
+    withdraw: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-claims/:claimId/withdraw',
+      auth: 'user',
+      params: claimParams,
+      response: shiftClaimSchema,
     }),
   },
   audit: {

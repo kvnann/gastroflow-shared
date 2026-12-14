@@ -2,6 +2,8 @@ import { grantRejections, sections } from '@kvnann/gastroflow-domain';
 import { z } from 'zod';
 import { droppingUnknown } from './forward-compatible.js';
 import { grantRejectionSchema, sectionSchema } from './permissions.js';
+import { uuidSchema } from './primitives.js';
+import { laborViolationListSchema } from './shifts.js';
 
 /** Machine-readable error codes returned by the API and produced by clients. */
 export const errorCodes = [
@@ -32,6 +34,14 @@ export const errorCodes = [
   'ALREADY_MEMBER',
   'INVITATION_PENDING',
   'STORE_ARCHIVED',
+  'LABOR_RULE_VIOLATION',
+  'VERSION_CONFLICT',
+  'SHIFT_DAY_LOCKED',
+  'SHIFT_NOT_CLAIMABLE',
+  'SHIFT_ALREADY_TAKEN',
+  'CLAIM_NOT_PENDING',
+  'PLAN_HAS_VIOLATIONS',
+  'ASSIGNEE_NOT_IN_STORE',
 ] as const;
 export type ErrorCode = (typeof errorCodes)[number];
 
@@ -66,3 +76,17 @@ export type GrantNotAllowedDetails = z.output<typeof grantNotAllowedDetailsSchem
 /** `details` of `VACATION_BELOW_MINIMUM`: the statutory minimum in days per year. */
 export const vacationBelowMinimumDetailsSchema = z.object({ minimum: z.number().nonnegative() });
 export type VacationBelowMinimumDetails = z.output<typeof vacationBelowMinimumDetailsSchema>;
+
+/** `details` of `LABOR_RULE_VIOLATION`: the hard violations that blocked the write. */
+export const laborRuleViolationDetailsSchema = laborViolationListSchema;
+export type LaborRuleViolationDetails = z.output<typeof laborRuleViolationDetailsSchema>;
+
+/** `details` of `VERSION_CONFLICT`: the stored version, or `null` when the record is deleted. */
+export const versionConflictDetailsSchema = z.object({
+  currentVersion: z.number().int().nullable(),
+});
+export type VersionConflictDetails = z.output<typeof versionConflictDetailsSchema>;
+
+/** `details` of `PLAN_HAS_VIOLATIONS`: the shifts that still break a hard rule. */
+export const planHasViolationsDetailsSchema = z.object({ shiftIds: z.array(uuidSchema) });
+export type PlanHasViolationsDetails = z.output<typeof planHasViolationsDetailsSchema>;
