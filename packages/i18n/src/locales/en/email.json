@@ -25,5 +25,9 @@
     "expiry_one": "This invitation is valid for {{count}} day.",
     "expiry_other": "This invitation is valid for {{count}} days.",
     "ignore": "If you weren't expecting this invitation, you can safely ignore this email."
+  },
+  "planPublished": {
+    "subject": "New shift plan for {{storeName}}",
+    "body": "The shift plan for {{weeks}} at {{storeName}} is published. You can see your shifts here: {{link}}"
   }
 }

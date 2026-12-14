@@ -13,6 +13,9 @@ import deContracts from './locales/de/contracts.json' with { type: 'json' };
 import deAudit from './locales/de/audit.json' with { type: 'json' };
 import dePlatform from './locales/de/platform.json' with { type: 'json' };
 import deInvitations from './locales/de/invitations.json' with { type: 'json' };
+import deShifts from './locales/de/shifts.json' with { type: 'json' };
+import deScheduling from './locales/de/scheduling.json' with { type: 'json' };
+import deNotifications from './locales/de/notifications.json' with { type: 'json' };
 import enAccount from './locales/en/account.json' with { type: 'json' };
 import enAuth from './locales/en/auth.json' with { type: 'json' };
 import enCommon from './locales/en/common.json' with { type: 'json' };
@@ -28,6 +31,9 @@ import enContracts from './locales/en/contracts.json' with { type: 'json' };
 import enAudit from './locales/en/audit.json' with { type: 'json' };
 import enPlatform from './locales/en/platform.json' with { type: 'json' };
 import enInvitations from './locales/en/invitations.json' with { type: 'json' };
+import enShifts from './locales/en/shifts.json' with { type: 'json' };
+import enScheduling from './locales/en/scheduling.json' with { type: 'json' };
+import enNotifications from './locales/en/notifications.json' with { type: 'json' };
 
 /** Languages the product is translated into. */
 export const supportedLocales = ['de', 'en'] as const;
@@ -52,6 +58,9 @@ export const namespaces = [
   'audit',
   'platform',
   'invitations',
+  'shifts',
+  'scheduling',
+  'notifications',
 ] as const;
 export type Namespace = (typeof namespaces)[number];
 
@@ -76,6 +85,9 @@ export const resources = {
     audit: deAudit,
     platform: dePlatform,
     invitations: deInvitations,
+    shifts: deShifts,
+    scheduling: deScheduling,
+    notifications: deNotifications,
   },
   en: {
     common: enCommon,
@@ -93,6 +105,9 @@ export const resources = {
     audit: enAudit,
     platform: enPlatform,
     invitations: enInvitations,
+    shifts: enShifts,
+    scheduling: enScheduling,
+    notifications: enNotifications,
   },
 } satisfies Record<Locale, Record<Namespace, object>>;
 

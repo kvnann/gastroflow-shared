@@ -5,5 +5,13 @@
     "title": "No business yet",
     "description": "Ask your manager for an invitation. Once you open the link in the email, your business appears here."
   },
-  "manageOnWeb": "Manage permissions, contracts and store settings on the web at {{url}}."
+  "manageOnWeb": "Manage permissions, contracts and store settings on the web at {{url}}.",
+  "dashboard": {
+    "todayShifts": "Today's shifts",
+    "openShifts": "Open shifts",
+    "pendingClaims": "Pending shift requests",
+    "noShiftsToday": "No shifts are planned for today.",
+    "noOpenShifts": "There are no open shifts.",
+    "noPendingClaims": "There are no pending shift requests."
+  }
 }

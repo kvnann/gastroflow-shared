@@ -1,0 +1,51 @@
+{
+  "weekdays": {
+    "1": "Montag",
+    "2": "Dienstag",
+    "3": "Mittwoch",
+    "4": "Donnerstag",
+    "5": "Freitag",
+    "6": "Samstag",
+    "7": "Sonntag"
+  },
+  "weekdaysShort": {
+    "1": "Mo",
+    "2": "Di",
+    "3": "Mi",
+    "4": "Do",
+    "5": "Fr",
+    "6": "Sa",
+    "7": "So"
+  },
+  "settings": {
+    "title": "Planungseinstellungen",
+    "openingHours": "Öffnungszeiten",
+    "opens": "Öffnet",
+    "closes": "Schließt",
+    "closed": "Geschlossen",
+    "addHours": "Zeitraum hinzufügen",
+    "minShift": "Kürzeste Schicht (Minuten)",
+    "maxShift": "Längste Schicht (Minuten)",
+    "rest": "Ruhezeit zwischen Schichten (Minuten)",
+    "restHint": "Das Arbeitszeitgesetz schreibt nach jeder Schicht eine ununterbrochene Ruhezeit vor. In der Gastronomie darf sie unter den gesetzlichen Bedingungen um eine Stunde verkürzt werden, wenn sie innerhalb eines Monats ausgeglichen wird.",
+    "claimMode": "Offene Schichten übernehmen",
+    "claimModeInstant": "Sofort: Die Schicht gehört der ersten Person, die sie übernimmt.",
+    "claimModeApproval": "Mit Genehmigung: Eine Führungskraft bestätigt die Anfrage.",
+    "saved": "Die Planungseinstellungen wurden gespeichert."
+  },
+  "staffing": {
+    "title": "Personalbedarf",
+    "headcount": "Anzahl Personen",
+    "description": "Beschreibung",
+    "addWindow": "Zeitfenster hinzufügen",
+    "empty": "Noch kein Personalbedarf festgelegt.",
+    "exceptions": "Ausnahmen",
+    "exceptionDate": "Datum",
+    "addException": "Ausnahme hinzufügen",
+    "mode": "Art der Ausnahme",
+    "modes": {
+      "replace": "Bedarf für diesen Tag ersetzen",
+      "closed": "Standort an diesem Tag geschlossen"
+    }
+  }
+}

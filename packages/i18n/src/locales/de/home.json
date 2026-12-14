@@ -5,5 +5,13 @@
     "title": "Noch kein Unternehmen",
     "description": "Bitten Sie Ihre Führungskraft um eine Einladung. Sobald Sie den Link in der E-Mail öffnen, erscheint Ihr Unternehmen hier."
   },
-  "manageOnWeb": "Berechtigungen, Verträge und Standorteinstellungen verwalten Sie im Web unter {{url}}."
+  "manageOnWeb": "Berechtigungen, Verträge und Standorteinstellungen verwalten Sie im Web unter {{url}}.",
+  "dashboard": {
+    "todayShifts": "Schichten heute",
+    "openShifts": "Offene Schichten",
+    "pendingClaims": "Offene Schichtanfragen",
+    "noShiftsToday": "Heute sind keine Schichten geplant.",
+    "noOpenShifts": "Es gibt keine offenen Schichten.",
+    "noPendingClaims": "Es gibt keine offenen Schichtanfragen."
+  }
 }

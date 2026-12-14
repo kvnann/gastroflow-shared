@@ -1,0 +1,95 @@
+{
+  "title": "Schichtplan",
+  "violations": {
+    "MAX_DAILY_MINUTES": "Die tägliche Höchstarbeitszeit von {{limit}} wird überschritten (geplant: {{actual}}).",
+    "REST_PERIOD": "Die Ruhezeit von mindestens {{limit}} zwischen zwei Schichten wird unterschritten (geplant: {{actual}}).",
+    "BREAK_TOO_SHORT": "Die Pause ist zu kurz. Vorgeschrieben sind mindestens {{limit}}, geplant sind {{actual}}.",
+    "OVERLAP": "Die Schicht überschneidet sich mit einer anderen Schicht dieser Person.",
+    "MINOR_NIGHT": "Die Schicht liegt außerhalb der für Jugendliche erlaubten Arbeitszeit (zulässig: {{limit}}, geplant: {{actual}}).",
+    "MINOR_WEEKLY_MAX": "Die wöchentliche Höchstarbeitszeit für Jugendliche von {{limit}} wird überschritten (geplant: {{actual}}).",
+    "MINOR_MAX_DAYS": "Jugendliche dürfen höchstens {{limit}} Tage pro Woche arbeiten (geplant: {{actual}}).",
+    "WEEKLY_AVERAGE": "Die Wochenarbeitszeit liegt über {{limit}} (geplant: {{actual}}). Sie muss im Durchschnitt ausgeglichen werden.",
+    "SUNDAYS_FREE": "Es bleiben nur {{actual}} freie Sonntage im Jahr, vorgesehen sind mindestens {{limit}}."
+  },
+  "severity": {
+    "hard": "Verstoß",
+    "soft": "Warnung"
+  },
+  "grid": {
+    "openShifts": "Offene Schichten",
+    "weekLabel": "{{from}}–{{to}}",
+    "previousWeek": "Vorherige Woche",
+    "nextWeek": "Nächste Woche",
+    "thisWeek": "Diese Woche",
+    "dayLocked": "Dieser Tag ist abgeschlossen.",
+    "addShift": "Schicht hinzufügen",
+    "empty": "Für diese Woche sind noch keine Schichten geplant.",
+    "draft": "Entwurf",
+    "published": "Veröffentlicht",
+    "unassigned": "Nicht zugewiesen",
+    "hoursPerWeek": "Stunden pro Woche"
+  },
+  "editor": {
+    "createTitle": "Schicht anlegen",
+    "editTitle": "Schicht bearbeiten",
+    "member": "Mitarbeiter:in",
+    "openShift": "Offene Schicht",
+    "date": "Datum",
+    "start": "Beginn",
+    "end": "Ende",
+    "break": "Pause (Minuten)",
+    "suggestedBreak": "Vorgeschlagene Pause: {{minutes}} Minuten",
+    "note": "Notiz",
+    "delete": "Schicht löschen",
+    "deleteConfirm": "Möchten Sie diese Schicht wirklich löschen?",
+    "conflicts": "Hinweise zur Arbeitszeit"
+  },
+  "publish": {
+    "action": "Dienstplan veröffentlichen",
+    "title": "Dienstplan veröffentlichen?",
+    "summary": "Der Dienstplan für {{weeks}} wird für das Team sichtbar.",
+    "members_one": "{{count}} Person wird benachrichtigt.",
+    "members_other": "{{count}} Personen werden benachrichtigt.",
+    "blocked": "Der Dienstplan kann nicht veröffentlicht werden, solange Schichten gegen Arbeitszeitvorschriften verstoßen.",
+    "confirm": "Veröffentlichen",
+    "success": "Der Dienstplan wurde veröffentlicht."
+  },
+  "claims": {
+    "title": "Schichtanfragen",
+    "empty": "Keine offenen Schichtanfragen.",
+    "status": {
+      "pending": "Ausstehend",
+      "approved": "Genehmigt",
+      "rejected": "Abgelehnt",
+      "auto": "Automatisch übernommen",
+      "withdrawn": "Zurückgezogen"
+    },
+    "claim": "Schicht übernehmen",
+    "request": "Schicht anfragen",
+    "withdraw": "Anfrage zurückziehen",
+    "approve": "Genehmigen",
+    "reject": "Ablehnen",
+    "reason": "Grund (optional)",
+    "claimant": "Angefragt von {{name}}"
+  },
+  "history": {
+    "title": "Verlauf",
+    "empty": "Noch keine Änderungen."
+  },
+  "myShifts": {
+    "title": "Meine Schichten",
+    "upcoming": "Anstehende Schichten",
+    "empty": "Es sind keine Schichten für Sie geplant.",
+    "today": "Heute",
+    "breakMinutes": "{{minutes}} Minuten Pause"
+  },
+  "openShifts": {
+    "title": "Offene Schichten",
+    "empty": "Zurzeit gibt es keine offenen Schichten.",
+    "instantHint": "Wenn Sie die Schicht übernehmen, gehört sie sofort Ihnen.",
+    "approvalHint": "Ihre Anfrage muss von einer Führungskraft genehmigt werden.",
+    "claimed": "Die Schicht gehört jetzt Ihnen.",
+    "requested": "Ihre Anfrage wurde gesendet.",
+    "pending": "Anfrage ausstehend"
+  }
+}

@@ -18,5 +18,6 @@
   "logout": "Abmelden",
   "main": "Hauptnavigation",
   "userMenu": "Benutzermenü",
-  "closeMenu": "Menü schließen"
+  "closeMenu": "Menü schließen",
+  "claims": "Schichtanfragen"
 }
