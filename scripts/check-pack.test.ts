@@ -63,15 +63,15 @@ describe.each(all)('%s tarball', (pkg) => {
   });
 });
 
-/**
- * Copies a package's published manifest and dist into a scratch node_modules tree so its dependencies
- * resolve to published layouts, not to the workspace sources the dev manifests point at.
- */
 const stagedRoots: string[] = [];
 afterAll(() => {
   for (const dir of stagedRoots) rmSync(dir, { recursive: true, force: true });
 });
 
+/**
+ * Copies a package's published manifest and dist into a scratch node_modules tree so its dependencies
+ * resolve to published layouts, not to the workspace sources the dev manifests point at.
+ */
 const stagePublished = (pkg: string): string => {
   const root = mkdtempSync(join(tmpdir(), 'gastroflow-stage-'));
   stagedRoots.push(root);

@@ -7,8 +7,13 @@ export interface TokenStore {
   /**
    * Stores new tokens. The new access token must be visible to `getAccessToken()` synchronously,
    * before the returned promise settles; an omitted refresh token keeps the previous one.
+   * `meta.userId` is passed when the tokens come from a login or refresh response; stores that
+   * do not need it may ignore the argument.
    */
-  setTokens(tokens: { accessToken: string; refreshToken?: string }): Promise<void>;
+  setTokens(
+    tokens: { accessToken: string; refreshToken?: string },
+    meta?: { userId: string },
+  ): Promise<void>;
   /**
    * Removes all tokens. `getAccessToken()` and `getRefreshToken()` must return null synchronously,
    * before any await inside the implementation: the client de-duplicates session expiry by

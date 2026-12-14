@@ -18,5 +18,6 @@
   "logout": "Log out",
   "main": "Main navigation",
   "userMenu": "User menu",
-  "closeMenu": "Close menu"
+  "closeMenu": "Close menu",
+  "claims": "Shift requests"
 }

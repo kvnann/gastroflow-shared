@@ -22,5 +22,16 @@
   "GRANT_NOT_ALLOWED": "Diese Berechtigung dürfen Sie nicht vergeben.",
   "PIN_TOO_SIMPLE": "Die PIN ist zu einfach. Bitte wählen Sie eine andere.",
   "CONTRACT_OVERLAP": "Der Vertrag überschneidet sich mit einem bestehenden Vertrag.",
-  "VACATION_BELOW_MINIMUM": "Der Urlaubsanspruch liegt unter dem gesetzlichen Minimum."
+  "VACATION_BELOW_MINIMUM": "Der Urlaubsanspruch liegt unter dem gesetzlichen Minimum.",
+  "ALREADY_MEMBER": "Diese Person ist bereits Mitglied des Unternehmens.",
+  "INVITATION_PENDING": "Für diese E-Mail-Adresse liegt bereits eine offene Einladung vor.",
+  "STORE_ARCHIVED": "Dieser Standort ist archiviert und kann nicht mehr geändert werden.",
+  "LABOR_RULE_VIOLATION": "Die Schicht verstößt gegen Arbeitszeitvorschriften.",
+  "VERSION_CONFLICT": "Die Daten wurden zwischenzeitlich geändert. Bitte laden Sie die Daten neu.",
+  "SHIFT_DAY_LOCKED": "Dieser Tag ist abgeschlossen und die Schicht kann nicht mehr geändert werden.",
+  "SHIFT_NOT_CLAIMABLE": "Diese offene Schicht kann nicht übernommen werden.",
+  "SHIFT_ALREADY_TAKEN": "Diese Schicht wurde bereits vergeben.",
+  "CLAIM_NOT_PENDING": "Die Anfrage wurde bereits bearbeitet.",
+  "PLAN_HAS_VIOLATIONS": "Der Dienstplan enthält Schichten, die gegen Arbeitszeitvorschriften verstoßen.",
+  "ASSIGNEE_NOT_IN_STORE": "Diese Person gehört nicht zu diesem Standort."
 }

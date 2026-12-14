@@ -157,6 +157,17 @@ describe('api client', () => {
     });
   });
 
+  test('401 with an unknown error code neither refreshes nor expires the session', async () => {
+    const { client, calls, store, onSessionExpired } = setup(() =>
+      json(401, { code: 'SOMETHING_NEW', message: 'nope' }),
+    );
+    await store.setTokens({ accessToken: 'old' });
+    await expect(client.call(me, {})).rejects.toMatchObject({ status: 401, code: 'INTERNAL' });
+    expect(calls.map((c) => c.path)).toEqual(['/v1/me']);
+    expect(onSessionExpired).not.toHaveBeenCalled();
+    expect(store.getAccessToken()).toBe('old');
+  });
+
   test('refreshes once and retries after 401', async () => {
     const { client, calls, store, setTokens } = setup(refreshFlow());
     await store.setTokens({ accessToken: 'old' });
@@ -165,7 +176,10 @@ describe('api client', () => {
     expect(calls.map((c) => c.path)).toEqual(['/v1/me', '/v1/auth/refresh', '/v1/me']);
     expect(calls[0]?.headers.authorization).toBe('Bearer old');
     expect(calls[2]?.headers.authorization).toBe('Bearer new-access');
-    expect(setTokens).toHaveBeenCalledExactlyOnceWith({ accessToken: 'new-access' });
+    expect(setTokens).toHaveBeenCalledExactlyOnceWith(
+      { accessToken: 'new-access' },
+      { userId: meBody.id },
+    );
   });
 
   test('three parallel 401s trigger exactly one refresh', async () => {
@@ -234,7 +248,10 @@ describe('api client', () => {
     expect(calls[1]?.body).toEqual({ refreshToken: 'r1' });
     expect(calls[0]?.init.credentials).toBeUndefined();
     expect(calls[0]?.headers['x-client']).toBe('mobile');
-    expect(setTokens).toHaveBeenCalledWith({ accessToken: 'new-access', refreshToken: 'r2' });
+    expect(setTokens).toHaveBeenCalledWith(
+      { accessToken: 'new-access', refreshToken: 'r2' },
+      { userId: meBody.id },
+    );
   });
 
   test('web refresh sends an empty body', async () => {

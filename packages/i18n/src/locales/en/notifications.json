@@ -1,0 +1,59 @@
+{
+  "types": {
+    "shift_plan": {
+      "published": {
+        "title": "New shift plan at {{storeName}}",
+        "body_one": "The shift plan for {{weeks}} is published. You have {{count}} shift.",
+        "body_other": "The shift plan for {{weeks}} is published. You have {{count}} shifts."
+      }
+    },
+    "shift": {
+      "assigned": {
+        "title": "New shift at {{storeName}}",
+        "body": "You are scheduled on {{date}} ({{time}})."
+      },
+      "changed": {
+        "title": "Shift changed at {{storeName}}",
+        "body": "Your shift was changed: {{date}} ({{time}}), previously {{previousDate}} ({{previousTime}}).",
+        "body_noPrevious": "Your shift on {{date}} was changed: {{time}}."
+      },
+      "unassigned": {
+        "title": "Shift removed at {{storeName}}",
+        "body": "You are no longer scheduled for the shift on {{date}} ({{time}})."
+      },
+      "cancelled": {
+        "title": "Shift cancelled at {{storeName}}",
+        "body": "The shift on {{date}} ({{time}}) was cancelled."
+      }
+    },
+    "shift_claim": {
+      "created": {
+        "title": "New shift request at {{storeName}}",
+        "body": "{{claimantName}} wants to take the shift on {{date}} ({{time}})."
+      },
+      "approved": {
+        "title": "Shift request approved",
+        "body": "The shift on {{date}} ({{time}}) at {{storeName}} is now yours."
+      },
+      "rejected": {
+        "title": "Shift request rejected",
+        "body_taken": "The shift on {{date}} ({{time}}) at {{storeName}} was already given to someone else.",
+        "body_manager": "Your request for the shift on {{date}} ({{time}}) at {{storeName}} was rejected.",
+        "body_managerWithReason": "Your request for the shift on {{date}} ({{time}}) at {{storeName}} was rejected. Reason: {{reason}}"
+      }
+    }
+  },
+  "inbox": {
+    "title": "Notifications",
+    "empty": "No notifications.",
+    "markAllRead": "Mark all as read"
+  },
+  "preferences": {
+    "title": "Notification settings",
+    "push": "Push notifications",
+    "email": "Email notifications",
+    "emailFallback": "Only when push is not possible",
+    "emailAlways": "Always",
+    "emailNever": "Never"
+  }
+}

@@ -56,6 +56,31 @@
     },
     "pin": {
       "changed": "PIN changed"
+    },
+    "scheduling_settings": {
+      "updated": "Scheduling settings changed"
+    },
+    "staffing_requirements": {
+      "replaced": "Staffing requirements changed"
+    },
+    "staffing_exception": {
+      "set": "Staffing exception set",
+      "removed": "Staffing exception removed"
+    },
+    "shift": {
+      "created": "Shift created",
+      "updated": "Shift changed",
+      "deleted": "Shift deleted",
+      "unassigned_on_leave": "Shift released (person no longer at the store)"
+    },
+    "shift_plan": {
+      "published": "Shift plan published"
+    },
+    "shift_claim": {
+      "created": "Shift requested",
+      "approved": "Shift request approved",
+      "rejected": "Shift request rejected",
+      "withdrawn": "Shift request withdrawn"
     }
   },
   "loadMore": "Load more"

@@ -26,6 +26,19 @@ export const auditActions = [
   'contract.created',
   'pay_override.set',
   'pin.changed',
+  'scheduling_settings.updated',
+  'staffing_requirements.replaced',
+  'staffing_exception.set',
+  'staffing_exception.removed',
+  'shift.created',
+  'shift.updated',
+  'shift.deleted',
+  'shift_plan.published',
+  'shift_claim.created',
+  'shift_claim.approved',
+  'shift_claim.rejected',
+  'shift_claim.withdrawn',
+  'shift.unassigned_on_leave',
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 
@@ -49,6 +62,7 @@ export const auditEntrySchema = z.object({
   after: snapshotSchema,
   reason: z.string().nullable(),
   createdAt: instantSchema,
+  redacted: z.boolean().default(false),
 });
 export type AuditEntry = z.output<typeof auditEntrySchema>;
 

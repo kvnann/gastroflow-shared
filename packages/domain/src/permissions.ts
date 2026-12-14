@@ -15,6 +15,9 @@ export type Section = (typeof sections)[number];
 /** Sections that may never be given above `none` to a worker. */
 export const managerOnlySections: readonly Section[] = ['time_tracking', 'payroll'];
 
+/** Days an owner may keep working without two-factor authentication after becoming owner. */
+export const ownerTwoFactorGraceDays = 7;
+
 export const permissionLevels = ['none', 'view', 'edit'] as const;
 export type PermissionLevel = (typeof permissionLevels)[number];
 

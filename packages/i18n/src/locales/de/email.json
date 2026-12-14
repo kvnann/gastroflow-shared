@@ -25,5 +25,9 @@
     "expiry_one": "Die Einladung ist {{count}} Tag gültig.",
     "expiry_other": "Die Einladung ist {{count}} Tage gültig.",
     "ignore": "Wenn Sie diese Einladung nicht erwartet haben, können Sie diese Nachricht ignorieren."
+  },
+  "planPublished": {
+    "subject": "Neuer Dienstplan für {{storeName}}",
+    "body": "Der Dienstplan für {{weeks}} bei {{storeName}} ist veröffentlicht. Ihre Schichten sehen Sie hier: {{link}}"
   }
 }

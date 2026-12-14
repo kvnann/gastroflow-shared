@@ -1,0 +1,59 @@
+{
+  "types": {
+    "shift_plan": {
+      "published": {
+        "title": "Neuer Dienstplan in {{storeName}}",
+        "body_one": "Der Dienstplan für {{weeks}} ist veröffentlicht. Sie haben {{count}} Schicht.",
+        "body_other": "Der Dienstplan für {{weeks}} ist veröffentlicht. Sie haben {{count}} Schichten."
+      }
+    },
+    "shift": {
+      "assigned": {
+        "title": "Neue Schicht in {{storeName}}",
+        "body": "Sie wurden am {{date}} ({{time}}) eingeplant."
+      },
+      "changed": {
+        "title": "Schicht in {{storeName}} geändert",
+        "body": "Ihre Schicht wurde geändert: {{date}} ({{time}}), vorher {{previousDate}} ({{previousTime}}).",
+        "body_noPrevious": "Ihre Schicht am {{date}} wurde geändert: {{time}}."
+      },
+      "unassigned": {
+        "title": "Schicht in {{storeName}} nicht mehr zugewiesen",
+        "body": "Sie sind für die Schicht am {{date}} ({{time}}) nicht mehr eingeplant."
+      },
+      "cancelled": {
+        "title": "Schicht abgesagt in {{storeName}}",
+        "body": "Die Schicht am {{date}} ({{time}}) wurde abgesagt."
+      }
+    },
+    "shift_claim": {
+      "created": {
+        "title": "Neue Schichtanfrage in {{storeName}}",
+        "body": "{{claimantName}} möchte die Schicht am {{date}} ({{time}}) übernehmen."
+      },
+      "approved": {
+        "title": "Schichtanfrage genehmigt",
+        "body": "Die Schicht am {{date}} ({{time}}) in {{storeName}} gehört jetzt Ihnen."
+      },
+      "rejected": {
+        "title": "Schichtanfrage abgelehnt",
+        "body_taken": "Die Schicht am {{date}} ({{time}}) in {{storeName}} wurde bereits an eine andere Person vergeben.",
+        "body_manager": "Ihre Anfrage für die Schicht am {{date}} ({{time}}) in {{storeName}} wurde abgelehnt.",
+        "body_managerWithReason": "Ihre Anfrage für die Schicht am {{date}} ({{time}}) in {{storeName}} wurde abgelehnt. Grund: {{reason}}"
+      }
+    }
+  },
+  "inbox": {
+    "title": "Benachrichtigungen",
+    "empty": "Keine Benachrichtigungen.",
+    "markAllRead": "Alle als gelesen markieren"
+  },
+  "preferences": {
+    "title": "Benachrichtigungseinstellungen",
+    "push": "Push-Benachrichtigungen",
+    "email": "E-Mail-Benachrichtigungen",
+    "emailFallback": "Nur, wenn Push nicht möglich ist",
+    "emailAlways": "Immer",
+    "emailNever": "Nie"
+  }
+}

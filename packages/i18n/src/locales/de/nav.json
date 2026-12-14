@@ -6,7 +6,7 @@
   "workers": "Mitarbeitende",
   "timeTracking": "Zeiterfassung",
   "payroll": "Lohnabrechnung",
-  "storeSettings": "Filialeinstellungen",
+  "storeSettings": "Standorteinstellungen",
   "activities": "Aktivitäten",
   "stores": "Standorte",
   "permissionReview": "Berechtigungen prüfen",
@@ -18,5 +18,6 @@
   "logout": "Abmelden",
   "main": "Hauptnavigation",
   "userMenu": "Benutzermenü",
-  "closeMenu": "Menü schließen"
+  "closeMenu": "Menü schließen",
+  "claims": "Schichtanfragen"
 }

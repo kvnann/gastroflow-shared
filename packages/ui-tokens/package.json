@@ -1,6 +1,6 @@
 {
   "name": "@kvnann/gastroflow-ui-tokens",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Design tokens shared by the Gastroflow web dashboard and mobile app",
   "type": "module",
   "license": "UNLICENSED",

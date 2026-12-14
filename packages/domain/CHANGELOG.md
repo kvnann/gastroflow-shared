@@ -1,5 +1,11 @@
 # @kvnann/gastroflow-domain
 
+## 0.6.0
+
+### Minor Changes
+
+- add the Phase 2 shift planning contracts: labor rule checks and store-local date helpers in the domain package; scheduling settings, staffing requirement and exception, shift plan, shift, claim, notification, push token and realtime contracts with their endpoints; new error codes (`ALREADY_MEMBER`, `INVITATION_PENDING`, `STORE_ARCHIVED` and the shift planning codes) and audit actions; `LevelGrant`, `ownerTwoFactorGraceDays` and `auditEntrySchema.redacted`; German and English texts for shift planning, scheduling and notifications. `TokenStore.setTokens` takes an optional second argument `{ userId }`, which is additive: stores that ignore it keep working. `shiftInterval` returns `null` when the times give no positive length (a start or end inside the spring-forward gap), so `checkShift` returns `null` and `checkMemberShifts` maps such shifts to `null`: that is invalid input, not a labor violation.
+
 ## 0.5.0
 
 ### Minor Changes

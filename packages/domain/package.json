@@ -1,6 +1,6 @@
 {
   "name": "@kvnann/gastroflow-domain",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Pure business rules shared by the Gastroflow API and clients: permissions, vacation, PIN and age",
   "type": "module",
   "license": "UNLICENSED",
@@ -39,7 +39,8 @@
     "build": "tsdown",
     "lint": "eslint . && prettier --check .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run && pnpm test:tz",
+    "test:tz": "TZ=America/New_York vitest run"
   },
   "devDependencies": {
     "@kvnann/gastroflow-config": "workspace:*",

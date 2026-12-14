@@ -144,10 +144,13 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     const data = toResult(endpoints.auth.refresh, response, await readJson(response)) as z.output<
       typeof endpoints.auth.refresh.response
     >;
-    await tokenStore.setTokens({
-      accessToken: data.accessToken,
-      ...(data.refreshToken !== undefined ? { refreshToken: data.refreshToken } : {}),
-    });
+    await tokenStore.setTokens(
+      {
+        accessToken: data.accessToken,
+        ...(data.refreshToken !== undefined ? { refreshToken: data.refreshToken } : {}),
+      },
+      { userId: data.userId },
+    );
     expiryReported = false;
     return true;
   }

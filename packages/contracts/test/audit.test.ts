@@ -42,6 +42,19 @@ describe('audit contracts', () => {
       'contract.created',
       'pay_override.set',
       'pin.changed',
+      'scheduling_settings.updated',
+      'staffing_requirements.replaced',
+      'staffing_exception.set',
+      'staffing_exception.removed',
+      'shift.created',
+      'shift.updated',
+      'shift.deleted',
+      'shift_plan.published',
+      'shift_claim.created',
+      'shift_claim.approved',
+      'shift_claim.rejected',
+      'shift_claim.withdrawn',
+      'shift.unassigned_on_leave',
     ]);
     expectTypeOf<'pin.changed'>().toExtend<AuditAction>();
   });
@@ -60,6 +73,8 @@ describe('audit contracts', () => {
       createdAt: '2026-03-01T10:00:00+01:00',
     };
     expect(auditEntrySchema.safeParse(entry).success).toBe(true);
+    expect(auditEntrySchema.parse(entry).redacted).toBe(false);
+    expect(auditEntrySchema.parse({ ...entry, redacted: true }).redacted).toBe(true);
     const missing: Partial<typeof entry> = { ...entry };
     delete missing.after;
     const issue = auditEntrySchema.safeParse(missing).error?.issues[0];

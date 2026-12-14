@@ -1,0 +1,51 @@
+{
+  "weekdays": {
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday",
+    "7": "Sunday"
+  },
+  "weekdaysShort": {
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat",
+    "7": "Sun"
+  },
+  "settings": {
+    "title": "Scheduling settings",
+    "openingHours": "Opening hours",
+    "opens": "Opens",
+    "closes": "Closes",
+    "closed": "Closed",
+    "addHours": "Add time range",
+    "minShift": "Shortest shift (minutes)",
+    "maxShift": "Longest shift (minutes)",
+    "rest": "Rest between shifts (minutes)",
+    "restHint": "The German Working Hours Act requires an uninterrupted rest period after every shift. In hospitality it may be shortened by one hour under the legal conditions if it is made up for within a month.",
+    "claimMode": "Taking open shifts",
+    "claimModeInstant": "Instantly: the first person to take the shift gets it.",
+    "claimModeApproval": "With approval: a manager confirms the request.",
+    "saved": "The scheduling settings have been saved."
+  },
+  "staffing": {
+    "title": "Staffing needs",
+    "headcount": "Headcount",
+    "description": "Description",
+    "addWindow": "Add time window",
+    "empty": "No staffing needs set yet.",
+    "exceptions": "Exceptions",
+    "exceptionDate": "Date",
+    "addException": "Add exception",
+    "mode": "Type of exception",
+    "modes": {
+      "replace": "Replace the needs for this day",
+      "closed": "Store closed on this day"
+    }
+  }
+}

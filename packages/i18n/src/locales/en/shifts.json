@@ -1,0 +1,96 @@
+{
+  "title": "Shift plan",
+  "violations": {
+    "MAX_DAILY_MINUTES": "The maximum daily working time of {{limit}} is exceeded (planned: {{actual}}).",
+    "REST_PERIOD": "The rest period of at least {{limit}} between two shifts is not met (planned: {{actual}}).",
+    "BREAK_TOO_SHORT": "The break is too short. At least {{limit}} is required, {{actual}} is planned.",
+    "OVERLAP": "The shift overlaps with another shift of this person.",
+    "MINOR_NIGHT": "The shift is outside the working hours allowed for minors (allowed: {{limit}}, planned: {{actual}}).",
+    "MINOR_WEEKLY_MAX": "The maximum weekly working time for minors of {{limit}} is exceeded (planned: {{actual}}).",
+    "MINOR_MAX_DAYS": "Minors may work at most {{limit}} days per week (planned: {{actual}}).",
+    "WEEKLY_AVERAGE": "The weekly working time is above {{limit}} (planned: {{actual}}). It has to be balanced out on average.",
+    "SUNDAYS_FREE": "Only {{actual}} free Sundays per year remain, at least {{limit}} are required."
+  },
+  "severity": {
+    "hard": "Violation",
+    "soft": "Warning"
+  },
+  "grid": {
+    "openShifts": "Open shifts",
+    "weekLabel": "{{from}}–{{to}}",
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "thisWeek": "This week",
+    "dayLocked": "This day is closed.",
+    "addShift": "Add shift",
+    "empty": "No shifts are planned for this week yet.",
+    "draft": "Draft",
+    "published": "Published",
+    "unassigned": "Unassigned",
+    "hoursPerWeek": "Hours per week"
+  },
+  "editor": {
+    "createTitle": "Create shift",
+    "editTitle": "Edit shift",
+    "member": "Team member",
+    "openShift": "Open shift",
+    "date": "Date",
+    "start": "Start",
+    "end": "End",
+    "break": "Break (minutes)",
+    "suggestedBreak": "Suggested break: {{minutes}} minutes",
+    "note": "Note",
+    "delete": "Delete shift",
+    "deleteConfirm": "Do you really want to delete this shift?",
+    "conflict": "This shift was changed by someone else.",
+    "conflicts": "Working time notes"
+  },
+  "publish": {
+    "action": "Publish shift plan",
+    "title": "Publish shift plan?",
+    "summary": "The shift plan for {{weeks}} becomes visible to the team.",
+    "members_one": "{{count}} person will be notified.",
+    "members_other": "{{count}} people will be notified.",
+    "blocked": "The shift plan cannot be published while shifts violate working time rules.",
+    "confirm": "Publish",
+    "success": "The shift plan has been published."
+  },
+  "claims": {
+    "title": "Shift requests",
+    "empty": "No open shift requests.",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "auto": "Taken automatically",
+      "withdrawn": "Withdrawn"
+    },
+    "claim": "Take shift",
+    "request": "Request shift",
+    "withdraw": "Withdraw request",
+    "approve": "Approve",
+    "reject": "Reject",
+    "reason": "Reason (optional)",
+    "claimant": "Requested by {{name}}"
+  },
+  "history": {
+    "title": "History",
+    "empty": "No changes yet."
+  },
+  "myShifts": {
+    "title": "My shifts",
+    "upcoming": "Upcoming shifts",
+    "empty": "No shifts are planned for you.",
+    "today": "Today",
+    "breakMinutes": "{{minutes}} minutes break"
+  },
+  "openShifts": {
+    "title": "Open shifts",
+    "empty": "There are no open shifts right now.",
+    "instantHint": "If you take the shift, it is yours right away.",
+    "approvalHint": "Your request has to be approved by a manager.",
+    "claimed": "The shift is now yours.",
+    "requested": "Your request has been sent.",
+    "pending": "Request pending"
+  }
+}

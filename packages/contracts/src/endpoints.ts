@@ -41,7 +41,7 @@ import {
   putPermissionsRequestSchema,
   staleGrantListSchema,
 } from './permissions.js';
-import { uuidSchema } from './primitives.js';
+import { isoDateSchema, uuidSchema } from './primitives.js';
 import {
   contractSchema,
   createContractRequestSchema,
@@ -56,7 +56,47 @@ import {
   suspendBusinessRequestSchema,
 } from './platform.js';
 import { createStoreRequestSchema, storeSchema, updateStoreRequestSchema } from './stores.js';
+import {
+  claimListQuerySchema,
+  openShiftListSchema,
+  openShiftsQuerySchema,
+  rejectClaimRequestSchema,
+  shiftClaimSchema,
+} from './claims.js';
+import {
+  createShiftRequestSchema,
+  deleteShiftQuerySchema,
+  myShiftSchema,
+  myShiftsQuerySchema,
+  planViewQuerySchema,
+  planViewSchema,
+  publishPlansRequestSchema,
+  publishPlansResponseSchema,
+  publishPreviewSchema,
+  shiftSchema,
+  shiftWriteResultSchema,
+  updateShiftRequestSchema,
+} from './shifts.js';
+import {
+  markNotificationsReadRequestSchema,
+  markNotificationsReadResponseSchema,
+  notificationListQuerySchema,
+  notificationPageSchema,
+  notificationPreferencesSchema,
+  registerPushTokenRequestSchema,
+  unreadCountSchema,
+  unregisterPushTokenRequestSchema,
+} from './notifications.js';
 import { meSchema, updateMeRequestSchema } from './me.js';
+import {
+  dateRangeQuerySchema,
+  putSchedulingSettingsRequestSchema,
+  putStaffingExceptionRequestSchema,
+  replaceStaffingRequirementsRequestSchema,
+  schedulingSettingsSchema,
+  staffingExceptionSchema,
+  staffingRequirementSchema,
+} from './scheduling.js';
 
 const empty = z.object({});
 const businessParams = z.object({ businessId: uuidSchema });
@@ -69,6 +109,14 @@ const memberStoreParams = z.object({
 const invitationParams = z.object({ businessId: uuidSchema, invitationId: uuidSchema });
 const platformBusinessParams = z.object({ businessId: uuidSchema });
 const storeParams = z.object({ businessId: uuidSchema, storeId: uuidSchema });
+const shiftParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, shiftId: uuidSchema });
+const planParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, planId: uuidSchema });
+const claimParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, claimId: uuidSchema });
+const staffingExceptionParams = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema,
+  date: isoDateSchema,
+});
 
 /** All HTTP endpoints of the Gastroflow API, grouped by area. */
 export const endpoints = {
@@ -171,6 +219,14 @@ export const endpoints = {
       params: businessParams,
       body: setPinRequestSchema,
       response: empty,
+    }),
+    shifts: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/me/shifts',
+      auth: 'user',
+      params: businessParams,
+      query: myShiftsQuerySchema,
+      response: z.array(myShiftSchema),
     }),
   },
   businesses: {
@@ -410,6 +466,226 @@ export const endpoints = {
       params: memberStoreParams,
       body: putPayOverrideRequestSchema,
       response: payOverrideSchema,
+    }),
+  },
+  schedulingSettings: {
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/scheduling-settings',
+      auth: 'user',
+      params: storeParams,
+      response: schedulingSettingsSchema,
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/stores/:storeId/scheduling-settings',
+      auth: 'user',
+      params: storeParams,
+      body: putSchedulingSettingsRequestSchema,
+      response: schedulingSettingsSchema,
+    }),
+  },
+  staffingRequirements: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/staffing-requirements',
+      auth: 'user',
+      params: storeParams,
+      response: z.array(staffingRequirementSchema),
+    }),
+    replace: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/stores/:storeId/staffing-requirements',
+      auth: 'user',
+      params: storeParams,
+      body: replaceStaffingRequirementsRequestSchema,
+      response: z.array(staffingRequirementSchema),
+    }),
+  },
+  staffingExceptions: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/staffing-exceptions',
+      auth: 'user',
+      params: storeParams,
+      query: dateRangeQuerySchema(366),
+      response: z.array(staffingExceptionSchema),
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/stores/:storeId/staffing-exceptions/:date',
+      auth: 'user',
+      params: staffingExceptionParams,
+      body: putStaffingExceptionRequestSchema,
+      response: staffingExceptionSchema,
+    }),
+    remove: defineEndpoint({
+      method: 'DELETE',
+      path: '/v1/businesses/:businessId/stores/:storeId/staffing-exceptions/:date',
+      auth: 'user',
+      params: staffingExceptionParams,
+      response: empty,
+    }),
+  },
+  shifts: {
+    range: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts',
+      auth: 'user',
+      params: storeParams,
+      query: planViewQuerySchema,
+      response: planViewSchema,
+    }),
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts/:shiftId',
+      auth: 'user',
+      params: shiftParams,
+      response: shiftSchema,
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts',
+      auth: 'user',
+      params: storeParams,
+      body: createShiftRequestSchema,
+      response: shiftWriteResultSchema,
+    }),
+    update: defineEndpoint({
+      method: 'PATCH',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts/:shiftId',
+      auth: 'user',
+      params: shiftParams,
+      body: updateShiftRequestSchema,
+      response: shiftWriteResultSchema,
+    }),
+    remove: defineEndpoint({
+      method: 'DELETE',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts/:shiftId',
+      auth: 'user',
+      params: shiftParams,
+      query: deleteShiftQuerySchema,
+      response: empty,
+    }),
+  },
+  shiftPlans: {
+    publishPreview: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-plans/:planId/publish-preview',
+      auth: 'user',
+      params: planParams,
+      response: publishPreviewSchema,
+    }),
+    publish: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-plans/publish',
+      auth: 'user',
+      params: storeParams,
+      body: publishPlansRequestSchema,
+      response: publishPlansResponseSchema,
+    }),
+  },
+  openShifts: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/open-shifts',
+      auth: 'user',
+      params: storeParams,
+      query: openShiftsQuerySchema,
+      response: openShiftListSchema,
+    }),
+  },
+  shiftClaims: {
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shifts/:shiftId/claims',
+      auth: 'user',
+      params: shiftParams,
+      response: shiftClaimSchema,
+    }),
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-claims',
+      auth: 'user',
+      params: storeParams,
+      query: claimListQuerySchema,
+      response: z.array(shiftClaimSchema),
+    }),
+    approve: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-claims/:claimId/approve',
+      auth: 'user',
+      params: claimParams,
+      response: shiftClaimSchema,
+    }),
+    reject: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-claims/:claimId/reject',
+      auth: 'user',
+      params: claimParams,
+      body: rejectClaimRequestSchema,
+      response: shiftClaimSchema,
+    }),
+    withdraw: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/shift-claims/:claimId/withdraw',
+      auth: 'user',
+      params: claimParams,
+      response: shiftClaimSchema,
+    }),
+  },
+  notifications: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/me/notifications',
+      auth: 'user',
+      params: businessParams,
+      query: notificationListQuerySchema,
+      response: notificationPageSchema,
+    }),
+    unreadCount: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/me/notifications/unread-count',
+      auth: 'user',
+      params: businessParams,
+      response: unreadCountSchema,
+    }),
+    markRead: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/me/notifications/read',
+      auth: 'user',
+      params: businessParams,
+      body: markNotificationsReadRequestSchema,
+      response: markNotificationsReadResponseSchema,
+    }),
+    getPreferences: defineEndpoint({
+      method: 'GET',
+      path: '/v1/me/notification-preferences',
+      auth: 'user',
+      response: notificationPreferencesSchema,
+    }),
+    putPreferences: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/me/notification-preferences',
+      auth: 'user',
+      body: notificationPreferencesSchema,
+      response: notificationPreferencesSchema,
+    }),
+  },
+  pushTokens: {
+    register: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/me/push-tokens',
+      auth: 'user',
+      body: registerPushTokenRequestSchema,
+      response: empty,
+    }),
+    unregister: defineEndpoint({
+      method: 'POST',
+      path: '/v1/me/push-tokens/unregister',
+      auth: 'user',
+      body: unregisterPushTokenRequestSchema,
+      response: empty,
     }),
   },
   audit: {

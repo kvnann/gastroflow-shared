@@ -28,6 +28,7 @@ export type SectionGrant = z.output<typeof grantSchema>;
 
 /** A level and grant right without the section, e.g. what a member holds on a known section. */
 export const levelGrantSchema = z.object({ level: permissionLevelSchema, canGrant: z.boolean() });
+export type LevelGrant = z.output<typeof levelGrantSchema>;
 
 const uniqueSections = (grants: { section: string }[]): boolean =>
   new Set(grants.map((g) => g.section)).size === grants.length;

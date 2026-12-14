@@ -56,6 +56,31 @@
     },
     "pin": {
       "changed": "PIN geändert"
+    },
+    "scheduling_settings": {
+      "updated": "Planungseinstellungen geändert"
+    },
+    "staffing_requirements": {
+      "replaced": "Personalbedarf geändert"
+    },
+    "staffing_exception": {
+      "set": "Ausnahme beim Personalbedarf gesetzt",
+      "removed": "Ausnahme beim Personalbedarf entfernt"
+    },
+    "shift": {
+      "created": "Schicht angelegt",
+      "updated": "Schicht geändert",
+      "deleted": "Schicht gelöscht",
+      "unassigned_on_leave": "Schicht freigegeben (Person nicht mehr im Standort)"
+    },
+    "shift_plan": {
+      "published": "Dienstplan veröffentlicht"
+    },
+    "shift_claim": {
+      "created": "Schicht angefragt",
+      "approved": "Schichtanfrage genehmigt",
+      "rejected": "Schichtanfrage abgelehnt",
+      "withdrawn": "Schichtanfrage zurückgezogen"
     }
   },
   "loadMore": "Mehr laden"
