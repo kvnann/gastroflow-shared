@@ -1,5 +1,9 @@
 # @kvnann/gastroflow-i18n
 
+## 0.7.0
+
+No changes in this release.
+
 ## 0.6.0
 
 ### Minor Changes

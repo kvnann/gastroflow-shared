@@ -51,6 +51,8 @@ describe('toCssVariables', () => {
     expect(css).toContain('--gf-color-text-muted:#475467;');
     expect(css).toContain('--gf-space-4:16px;');
     expect(css).toContain('--gf-layout-sidebar-collapsed:64px;');
+    expect(css).toContain('--gf-color-text:#000F47;');
+    expect(css).toContain('--gf-radius-button:12px;');
   });
 
   test('keeps font weights unitless and strings as-is', () => {
@@ -58,7 +60,7 @@ describe('toCssVariables', () => {
     expect(css).toContain('--gf-font-weight-medium:500;');
     expect(css).toContain('--gf-font-size-md:16px;');
     expect(css).toContain('--gf-font-family:Inter, system-ui, sans-serif;');
-    expect(css).toContain('--gf-shadow-sm:0 1px 2px rgba(16, 24, 40, 0.05);');
+    expect(css).toContain('--gf-shadow-sm:0 1px 2px rgba(0, 15, 71, 0.05);');
   });
 
   test('is a single :root rule', () => {
