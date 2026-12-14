@@ -1,9 +1,10 @@
 import { z } from 'zod';
-import { emailSchema, localeSchema, uuidSchema } from './primitives.js';
+import { localeSchema, uuidSchema } from './primitives.js';
 
 export const meSchema = z.object({
   id: uuidSchema,
-  email: emailSchema,
+  // A plain string: one stored address the strict email check refuses must not fail the response.
+  email: z.string(),
   firstName: z.string(),
   lastName: z.string(),
   locale: localeSchema,

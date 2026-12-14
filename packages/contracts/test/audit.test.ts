@@ -60,6 +60,8 @@ describe('audit contracts', () => {
       createdAt: '2026-03-01T10:00:00+01:00',
     };
     expect(auditEntrySchema.safeParse(entry).success).toBe(true);
+    expect(auditEntrySchema.parse(entry).redacted).toBe(false);
+    expect(auditEntrySchema.parse({ ...entry, redacted: true }).redacted).toBe(true);
     const missing: Partial<typeof entry> = { ...entry };
     delete missing.after;
     const issue = auditEntrySchema.safeParse(missing).error?.issues[0];

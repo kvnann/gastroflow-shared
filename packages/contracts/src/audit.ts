@@ -49,6 +49,7 @@ export const auditEntrySchema = z.object({
   after: snapshotSchema,
   reason: z.string().nullable(),
   createdAt: instantSchema,
+  redacted: z.boolean().default(false),
 });
 export type AuditEntry = z.output<typeof auditEntrySchema>;
 

@@ -29,6 +29,9 @@ export const errorCodes = [
   'PIN_TOO_SIMPLE',
   'CONTRACT_OVERLAP',
   'VACATION_BELOW_MINIMUM',
+  'ALREADY_MEMBER',
+  'INVITATION_PENDING',
+  'STORE_ARCHIVED',
 ] as const;
 export type ErrorCode = (typeof errorCodes)[number];
 

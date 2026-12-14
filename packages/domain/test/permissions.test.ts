@@ -5,6 +5,7 @@ import {
   findStaleGrants,
   grantRejections,
   noGrant,
+  ownerTwoFactorGraceDays,
   staleGrantReasons,
   storeRoles,
   type GrantRejection,
@@ -178,4 +179,8 @@ test('owner can lower any grant', () => {
       requested: { level: 'none', canGrant: false },
     }),
   ).toEqual({ ok: true });
+});
+
+test('owners get seven days to set up two-factor authentication', () => {
+  expect(ownerTwoFactorGraceDays).toBe(7);
 });

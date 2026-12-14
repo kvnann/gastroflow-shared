@@ -22,5 +22,8 @@
   "GRANT_NOT_ALLOWED": "You aren't allowed to grant this permission.",
   "PIN_TOO_SIMPLE": "This PIN is too simple. Please choose another one.",
   "CONTRACT_OVERLAP": "The contract overlaps with an existing contract.",
-  "VACATION_BELOW_MINIMUM": "The vacation entitlement is below the legal minimum."
+  "VACATION_BELOW_MINIMUM": "The vacation entitlement is below the legal minimum.",
+  "ALREADY_MEMBER": "This person is already a member of the business.",
+  "INVITATION_PENDING": "There is already a pending invitation for this email address.",
+  "STORE_ARCHIVED": "This location is archived and can no longer be changed."
 }

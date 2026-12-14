@@ -22,5 +22,8 @@
   "GRANT_NOT_ALLOWED": "Diese Berechtigung dürfen Sie nicht vergeben.",
   "PIN_TOO_SIMPLE": "Die PIN ist zu einfach. Bitte wählen Sie eine andere.",
   "CONTRACT_OVERLAP": "Der Vertrag überschneidet sich mit einem bestehenden Vertrag.",
-  "VACATION_BELOW_MINIMUM": "Der Urlaubsanspruch liegt unter dem gesetzlichen Minimum."
+  "VACATION_BELOW_MINIMUM": "Der Urlaubsanspruch liegt unter dem gesetzlichen Minimum.",
+  "ALREADY_MEMBER": "Diese Person ist bereits Mitglied des Unternehmens.",
+  "INVITATION_PENDING": "Für diese E-Mail-Adresse liegt bereits eine offene Einladung vor.",
+  "STORE_ARCHIVED": "Dieser Standort ist archiviert und kann nicht mehr geändert werden."
 }
