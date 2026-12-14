@@ -70,8 +70,10 @@ function compareIds(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-function toEntry(shift: LaborShift): Entry {
-  const { start, end, minutes } = shiftInterval(shift, shift.timeZone);
+function toEntry(shift: LaborShift): Entry | null {
+  const interval = shiftInterval(shift, shift.timeZone);
+  if (!interval) return null;
+  const { start, end, minutes } = interval;
   return {
     shift,
     start: start.getTime(),
@@ -89,10 +91,11 @@ class ShiftIndex {
 
   constructor(shifts: readonly LaborShift[]) {
     this.entries = shifts
-      .map((shift) => {
+      .flatMap((shift) => {
         const entry = toEntry(shift);
+        if (!entry) return [];
         this.byShift.set(shift, entry);
-        return entry;
+        return [entry];
       })
       .sort((a, b) =>
         a.shift.date === b.shift.date
@@ -126,7 +129,7 @@ class ShiftIndex {
     return result;
   }
 
-  entryOf(shift: LaborShift): Entry {
+  entryOf(shift: LaborShift): Entry | null {
     return this.byShift.get(shift) ?? toEntry(shift);
   }
 
@@ -290,24 +293,31 @@ function sundaysInYear(year: number): number {
 /**
  * Checks one planned shift against the person's other shifts and returns its violations, hard
  * rules first, then in `laborRuleCodes` order. An entry of `others` with the candidate's id is ignored.
+ * Returns `null` when the candidate has no positive length (see `shiftInterval`); that is invalid
+ * input, not a labor violation. Such shifts in `others` are skipped.
  */
-export function checkShift(candidate: LaborShift, context: LaborContext): LaborViolation[] {
+export function checkShift(candidate: LaborShift, context: LaborContext): LaborViolation[] | null {
   const index = new ShiftIndex([
     candidate,
     ...context.others.filter((other) => other.id !== candidate.id),
   ]);
-  return evaluate(index.entryOf(candidate), index, context.rules, context.birthDate);
+  const entry = index.entryOf(candidate);
+  return entry ? evaluate(entry, index, context.rules, context.birthDate) : null;
 }
 
-/** Checks every shift of one person against the rest; sorts once, so it scales to long plans. */
+/**
+ * Checks every shift of one person against the rest; sorts once, so it scales to long plans.
+ * Shifts without a positive length (see `shiftInterval`) map to `null`.
+ */
 export function checkMemberShifts(
   shifts: readonly LaborShift[],
   context: Omit<LaborContext, 'others'>,
-): Map<string, LaborViolation[]> {
+): Map<string, LaborViolation[] | null> {
   const index = new ShiftIndex(shifts);
-  const result = new Map<string, LaborViolation[]>();
+  const result = new Map<string, LaborViolation[] | null>();
   for (const shift of shifts) {
-    result.set(shift.id, evaluate(index.entryOf(shift), index, context.rules, context.birthDate));
+    const entry = index.entryOf(shift);
+    result.set(shift.id, entry ? evaluate(entry, index, context.rules, context.birthDate) : null);
   }
   return result;
 }

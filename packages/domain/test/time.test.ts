@@ -31,7 +31,7 @@ test.each([
   ['2026-10-24', 540],
   ['2026-12-14', 480],
 ])('night shift from %s lasts %i minutes', (date, minutes) => {
-  expect(shiftInterval({ date, startTime: '22:00', endTime: '06:00' }, tz).minutes).toBe(minutes);
+  expect(shiftInterval({ date, startTime: '22:00', endTime: '06:00' }, tz)?.minutes).toBe(minutes);
 });
 test.each([
   ['2026-03-29', 1380],
@@ -74,4 +74,11 @@ test('bad input', () => {
   expect(() => toInstant('2026-02-30', '09:00', tz)).toThrow(RangeError);
   expect(() => toInstant('2026-02-01', '24:00', tz)).toThrow(RangeError);
   expect(() => canonicalTimeZone('Mars/Olympus')).toThrow(RangeError);
+});
+
+test.each([
+  ['02:30', '03:00'],
+  ['02:00', '03:00'],
+])('shift %s–%s on the spring-forward day has no positive length', (startTime, endTime) => {
+  expect(shiftInterval({ date: '2026-03-29', startTime, endTime }, tz)).toBeNull();
 });

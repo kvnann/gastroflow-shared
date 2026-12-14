@@ -35,14 +35,19 @@ const minor = (birthDate: string, others: LaborShift[] = []): LaborContext => ({
   birthDate,
   others,
 });
+const check = (candidate: LaborShift, context: LaborContext): LaborViolation[] => {
+  const result = checkShift(candidate, context);
+  if (!result) throw new Error('shift has no positive length');
+  return result;
+};
 const codes = (v: LaborViolation[]) => v.map((x) => x.code);
 
 test('10 h of work pass, 10 h 15 do not', () => {
   expect(
-    checkShift(s({ startTime: '08:00', endTime: '18:45', plannedBreakMinutes: 45 }), adult()),
+    check(s({ startTime: '08:00', endTime: '18:45', plannedBreakMinutes: 45 }), adult()),
   ).toEqual([]);
   expect(
-    checkShift(s({ startTime: '08:00', endTime: '19:00', plannedBreakMinutes: 45 }), adult()),
+    check(s({ startTime: '08:00', endTime: '19:00', plannedBreakMinutes: 45 }), adult()),
   ).toContainEqual({
     code: 'MAX_DAILY_MINUTES',
     severity: 'hard',
@@ -61,17 +66,14 @@ test('daily work is summed across stores of the same date', () => {
   });
   expect(
     codes(
-      checkShift(
-        s({ startTime: '15:00', endTime: '21:00', plannedBreakMinutes: 0 }),
-        adult([other]),
-      ),
+      check(s({ startTime: '15:00', endTime: '21:00', plannedBreakMinutes: 0 }), adult([other])),
     ),
   ).toEqual(['MAX_DAILY_MINUTES']);
 });
 test('rest after a shift that ends past midnight', () => {
   const night = s({ id: 'n', startTime: '18:00', endTime: '02:00' });
   expect(
-    checkShift(
+    check(
       s({ date: '2026-12-15', startTime: '12:00', endTime: '16:00', plannedBreakMinutes: 0 }),
       adult([night]),
     ),
@@ -83,7 +85,7 @@ test('rest after a shift that ends past midnight', () => {
     conflictingShiftId: 'n',
   });
   expect(
-    checkShift(
+    check(
       s({ date: '2026-12-15', startTime: '13:00', endTime: '17:00', plannedBreakMinutes: 0 }),
       adult([night]),
     ),
@@ -99,7 +101,7 @@ test('larger rest setting of the two stores applies', () => {
   });
   expect(
     codes(
-      checkShift(
+      check(
         s({
           date: '2026-12-15',
           startTime: '12:00',
@@ -114,7 +116,7 @@ test('larger rest setting of the two stores applies', () => {
 });
 test('split shifts on one date are not a rest violation', () => {
   expect(
-    checkShift(
+    check(
       s({ startTime: '20:00', endTime: '23:00', plannedBreakMinutes: 0 }),
       adult([s({ id: 'm', startTime: '06:00', endTime: '10:00', plannedBreakMinutes: 0 })]),
     ),
@@ -129,7 +131,7 @@ test('rest across the spring-forward night counts real minutes', () => {
     plannedBreakMinutes: 0,
   });
   expect(
-    checkShift(
+    check(
       s({ date: '2026-03-29', startTime: '10:00', endTime: '14:00', plannedBreakMinutes: 0 }),
       adult([evening]),
     ),
@@ -137,7 +139,7 @@ test('rest across the spring-forward night counts real minutes', () => {
 });
 test('overlap in another store, touching is fine', () => {
   expect(
-    checkShift(
+    check(
       s({}),
       adult([
         s({ id: 'b1', storeId: 'B', startTime: '16:00', endTime: '20:00', plannedBreakMinutes: 0 }),
@@ -146,7 +148,7 @@ test('overlap in another store, touching is fine', () => {
   ).toContainEqual(expect.objectContaining({ code: 'OVERLAP', conflictingShiftId: 'b1' }));
   expect(
     codes(
-      checkShift(
+      check(
         s({}),
         adult([
           s({
@@ -169,7 +171,7 @@ test.each([
 ])(
   'adult %s–%s with %i min break → required %s',
   (startTime, endTime, plannedBreakMinutes, limit) => {
-    const v = checkShift(s({ startTime, endTime, plannedBreakMinutes }), adult()).find(
+    const v = check(s({ startTime, endTime, plannedBreakMinutes }), adult()).find(
       (x) => x.code === 'BREAK_TOO_SHORT',
     );
     expect(v?.limit ?? null).toBe(limit);
@@ -187,14 +189,14 @@ test.each([
 });
 test('minor: 8 h per day and longer rest', () => {
   expect(
-    checkShift(
+    check(
       s({ startTime: '09:00', endTime: '18:15', plannedBreakMinutes: 60 }),
       minor('2009-06-01'),
     ),
   ).toContainEqual(expect.objectContaining({ code: 'MAX_DAILY_MINUTES', limit: 480, actual: 495 }));
   const late = s({ id: 'l', startTime: '14:00', endTime: '22:00', plannedBreakMinutes: 60 });
   expect(
-    checkShift(
+    check(
       s({ date: '2026-12-15', startTime: '09:00', endTime: '13:00', plannedBreakMinutes: 0 }),
       minor('2009-06-01', [late]),
     ),
@@ -202,21 +204,18 @@ test('minor: 8 h per day and longer rest', () => {
 });
 test('minor night window depends on age 16 on the shift date', () => {
   const evening = { startTime: '16:00', endTime: '22:00', plannedBreakMinutes: 30 };
-  expect(checkShift(s({ ...evening }), minor('2010-12-15'))).toContainEqual(
+  expect(check(s({ ...evening }), minor('2010-12-15'))).toContainEqual(
     expect.objectContaining({ code: 'MINOR_NIGHT', limit: 1200, actual: 1320 }),
   );
-  expect(checkShift(s({ ...evening, date: '2026-12-15' }), minor('2010-12-15'))).toEqual([]);
+  expect(check(s({ ...evening, date: '2026-12-15' }), minor('2010-12-15'))).toEqual([]);
   expect(
-    checkShift(
+    check(
       s({ startTime: '16:15', endTime: '22:15', plannedBreakMinutes: 30 }),
       minor('2009-06-01'),
     ),
   ).toContainEqual(expect.objectContaining({ code: 'MINOR_NIGHT', limit: 1320, actual: 1335 }));
   expect(
-    checkShift(
-      s({ startTime: '05:30', endTime: '10:00', plannedBreakMinutes: 0 }),
-      minor('2009-06-01'),
-    ),
+    check(s({ startTime: '05:30', endTime: '10:00', plannedBreakMinutes: 0 }), minor('2009-06-01')),
   ).toContainEqual(expect.objectContaining({ code: 'MINOR_NIGHT', limit: 360, actual: 330 }));
 });
 test('minor week: 5 days and 40 h', () => {
@@ -232,7 +231,7 @@ test('minor week: 5 days and 40 h', () => {
   );
   expect(
     codes(
-      checkShift(
+      check(
         s({ date: '2026-12-19', startTime: '10:00', endTime: '12:00', plannedBreakMinutes: 0 }),
         minor('2009-06-01', week),
       ),
@@ -241,7 +240,7 @@ test('minor week: 5 days and 40 h', () => {
 });
 test('turning 18 lifts the minor rules', () => {
   expect(
-    checkShift(
+    check(
       s({ date: '2026-12-15', startTime: '08:00', endTime: '18:45', plannedBreakMinutes: 45 }),
       minor('2008-12-15'),
     ),
@@ -259,7 +258,7 @@ test('soft: more than 48 h planned in a week', () => {
       }),
   );
   expect(
-    checkShift(
+    check(
       s({ date: '2026-12-19', startTime: '09:00', endTime: '11:00', plannedBreakMinutes: 0 }),
       adult(week),
     ),
@@ -290,10 +289,10 @@ test('soft: fewer than 15 free Sundays projected', () => {
     endTime: '14:00',
     plannedBreakMinutes: 0,
   });
-  expect(checkShift(candidate, adult(sundays(37)))).toContainEqual(
+  expect(check(candidate, adult(sundays(37)))).toContainEqual(
     expect.objectContaining({ code: 'SUNDAYS_FREE', severity: 'soft', limit: 15, actual: 14 }),
   );
-  expect(codes(checkShift(candidate, adult(sundays(36))))).not.toContain('SUNDAYS_FREE');
+  expect(codes(check(candidate, adult(sundays(36))))).not.toContain('SUNDAYS_FREE');
 });
 test('rule set lookup', () => {
   expect(rules.id).toBe('DE-2026-01');
@@ -306,7 +305,7 @@ test('rule codes: nine, hard ones first', () => {
   expect(hardLaborRuleCodes).toEqual(laborRuleCodes.slice(0, 7));
 });
 test('a candidate listed among the others is ignored', () => {
-  expect(checkShift(s({}), adult([s({})]))).toEqual([]);
+  expect(check(s({}), adult([s({})]))).toEqual([]);
 });
 test('context window covers the week and one day either side', () => {
   expect(laborContextWindow('2026-12-17')).toEqual({ from: '2026-12-13', to: '2026-12-21' });
@@ -333,15 +332,13 @@ test('checkMemberShifts agrees with checkShift and scales to a long plan', () =>
   expect(result.size).toBe(300);
   for (const shift of [shifts[7], shifts[150]]) {
     if (!shift) throw new Error('missing');
-    expect(result.get(shift.id)).toEqual(
-      checkShift(shift, { rules, birthDate: null, others: shifts }),
-    );
+    expect(result.get(shift.id)).toEqual(check(shift, { rules, birthDate: null, others: shifts }));
   }
 });
 
 test('minor break thresholds are exclusive at 270 and 360 work minutes', () => {
   const brk = (startTime: string, endTime: string, plannedBreakMinutes: number) =>
-    checkShift(s({ startTime, endTime, plannedBreakMinutes }), minor('2009-06-01')).find(
+    check(s({ startTime, endTime, plannedBreakMinutes }), minor('2009-06-01')).find(
       (x) => x.code === 'BREAK_TOO_SHORT',
     );
   expect(brk('09:00', '13:30', 0)).toBeUndefined();
@@ -350,16 +347,13 @@ test('minor break thresholds are exclusive at 270 and 360 work minutes', () => {
   expect(brk('09:00', '15:31', 30)?.limit).toBe(60);
 });
 test('adult 540 work minutes still need only 30', () => {
-  const v = checkShift(
-    s({ startTime: '08:00', endTime: '17:30', plannedBreakMinutes: 30 }),
-    adult(),
-  );
+  const v = check(s({ startTime: '08:00', endTime: '17:30', plannedBreakMinutes: 30 }), adult());
   expect(codes(v)).not.toContain('BREAK_TOO_SHORT');
 });
 test('minor rest of exactly 720 passes', () => {
   const late = s({ id: 'l', startTime: '14:00', endTime: '20:00', plannedBreakMinutes: 30 });
   expect(
-    checkShift(
+    check(
       s({ date: '2026-12-15', startTime: '08:00', endTime: '12:00', plannedBreakMinutes: 0 }),
       minor('2009-06-01', [late]),
     ),
@@ -375,13 +369,13 @@ test('rest across the autumn change day counts the extra hour', () => {
   });
   // 23:00 CEST to 09:00 CET is 11 real hours.
   expect(
-    checkShift(
+    check(
       s({ date: '2026-10-25', startTime: '09:00', endTime: '13:00', plannedBreakMinutes: 0 }),
       adult([evening]),
     ),
   ).toEqual([]);
   expect(
-    checkShift(
+    check(
       s({ date: '2026-10-25', startTime: '08:59', endTime: '13:00', plannedBreakMinutes: 0 }),
       adult([evening]),
     ),
@@ -389,7 +383,7 @@ test('rest across the autumn change day counts the extra hour', () => {
 });
 test('an overnight shift of a minor is past the allowed window', () => {
   expect(
-    checkShift(
+    check(
       s({ startTime: '18:00', endTime: '02:00', plannedBreakMinutes: 60 }),
       minor('2009-06-01'),
     ),
@@ -399,8 +393,8 @@ test('ties are ordered by shift id regardless of input order', () => {
   const a = s({ id: 'a', storeId: 'B', plannedBreakMinutes: 0 });
   const b = s({ id: 'b', storeId: 'C', plannedBreakMinutes: 0 });
   const cand = s({ id: 'z' });
-  const first = checkShift(cand, adult([a, b]));
-  expect(checkShift(cand, adult([b, a]))).toEqual(first);
+  const first = check(cand, adult([a, b]));
+  expect(check(cand, adult([b, a]))).toEqual(first);
   expect(first.filter((v) => v.code === 'OVERLAP').map((v) => v.conflictingShiftId)).toEqual([
     'a',
     'b',
@@ -409,4 +403,16 @@ test('ties are ordered by shift id regardless of input order', () => {
 test('rule code lists are frozen', () => {
   expect(Object.isFrozen(laborRuleCodes)).toBe(true);
   expect(Object.isFrozen(hardLaborRuleCodes)).toBe(true);
+});
+
+test.each([
+  ['02:30', '03:00'],
+  ['02:00', '03:00'],
+])('a shift %s–%s inside the spring-forward gap is invalid input, not a violation', (a, b) => {
+  const gap = s({ date: '2026-03-29', startTime: a, endTime: b });
+  expect(checkShift(gap, adult())).toBeNull();
+  expect(
+    checkMemberShifts([gap, s({ id: 'ok', date: '2026-03-30' })], adult()).get('c'),
+  ).toBeNull();
+  expect(checkShift(s({ date: '2026-03-30' }), adult([gap]))).toEqual([]);
 });

@@ -112,18 +112,22 @@ export function localDateTime(instant: Date, timeZone: string): { date: string; 
 /**
  * Real interval of a shift in the store's zone. A shift whose end is not after its start ends
  * on the next day; `minutes` is the elapsed time, so DST change days differ from wall-clock math.
+ * Returns `null` when the times give no positive length, which happens when the start or end
+ * falls into the spring-forward gap (for example 02:30 to 03:00 on 2026-03-29 in Europe/Berlin).
+ * Such a shift is invalid input; callers reject it instead of treating it as a rule violation.
  */
 export function shiftInterval(
   shift: { date: string; startTime: string; endTime: string },
   timeZone: string,
-): { start: Date; end: Date; minutes: number } {
+): { start: Date; end: Date; minutes: number } | null {
   const endDate =
     minutesOfDay(shift.endTime) <= minutesOfDay(shift.startTime)
       ? addDays(shift.date, 1)
       : shift.date;
   const start = toInstant(shift.date, shift.startTime, timeZone);
   const end = toInstant(endDate, shift.endTime, timeZone);
-  return { start, end, minutes: Math.round((end.getTime() - start.getTime()) / minuteMs) };
+  const minutes = Math.round((end.getTime() - start.getTime()) / minuteMs);
+  return minutes > 0 ? { start, end, minutes } : null;
 }
 
 /** Real interval of a local calendar day in the zone (1380, 1440 or 1500 minutes in Berlin). */
