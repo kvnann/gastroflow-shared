@@ -41,7 +41,7 @@ import {
   putPermissionsRequestSchema,
   staleGrantListSchema,
 } from './permissions.js';
-import { uuidSchema } from './primitives.js';
+import { isoDateSchema, uuidSchema } from './primitives.js';
 import {
   contractSchema,
   createContractRequestSchema,
@@ -57,6 +57,15 @@ import {
 } from './platform.js';
 import { createStoreRequestSchema, storeSchema, updateStoreRequestSchema } from './stores.js';
 import { meSchema, updateMeRequestSchema } from './me.js';
+import {
+  dateRangeQuerySchema,
+  putSchedulingSettingsRequestSchema,
+  putStaffingExceptionRequestSchema,
+  replaceStaffingRequirementsRequestSchema,
+  schedulingSettingsSchema,
+  staffingExceptionSchema,
+  staffingRequirementSchema,
+} from './scheduling.js';
 
 const empty = z.object({});
 const businessParams = z.object({ businessId: uuidSchema });
@@ -69,6 +78,11 @@ const memberStoreParams = z.object({
 const invitationParams = z.object({ businessId: uuidSchema, invitationId: uuidSchema });
 const platformBusinessParams = z.object({ businessId: uuidSchema });
 const storeParams = z.object({ businessId: uuidSchema, storeId: uuidSchema });
+const staffingExceptionParams = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema,
+  date: isoDateSchema,
+});
 
 /** All HTTP endpoints of the Gastroflow API, grouped by area. */
 export const endpoints = {
@@ -410,6 +424,65 @@ export const endpoints = {
       params: memberStoreParams,
       body: putPayOverrideRequestSchema,
       response: payOverrideSchema,
+    }),
+  },
+  schedulingSettings: {
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/scheduling-settings',
+      auth: 'user',
+      params: storeParams,
+      response: schedulingSettingsSchema,
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/stores/:storeId/scheduling-settings',
+      auth: 'user',
+      params: storeParams,
+      body: putSchedulingSettingsRequestSchema,
+      response: schedulingSettingsSchema,
+    }),
+  },
+  staffingRequirements: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/staffing-requirements',
+      auth: 'user',
+      params: storeParams,
+      response: z.array(staffingRequirementSchema),
+    }),
+    replace: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/stores/:storeId/staffing-requirements',
+      auth: 'user',
+      params: storeParams,
+      body: replaceStaffingRequirementsRequestSchema,
+      response: z.array(staffingRequirementSchema),
+    }),
+  },
+  staffingExceptions: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/staffing-exceptions',
+      auth: 'user',
+      params: storeParams,
+      query: dateRangeQuerySchema(366),
+      response: z.array(staffingExceptionSchema),
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/stores/:storeId/staffing-exceptions/:date',
+      auth: 'user',
+      params: staffingExceptionParams,
+      body: putStaffingExceptionRequestSchema,
+      response: staffingExceptionSchema,
+    }),
+    remove: defineEndpoint({
+      method: 'DELETE',
+      path: '/v1/businesses/:businessId/stores/:storeId/staffing-exceptions/:date',
+      auth: 'user',
+      params: staffingExceptionParams,
+      response: empty,
     }),
   },
   audit: {
