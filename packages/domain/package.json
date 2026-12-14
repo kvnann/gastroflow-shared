@@ -39,7 +39,8 @@
     "build": "tsdown",
     "lint": "eslint . && prettier --check .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run && pnpm test:tz",
+    "test:tz": "TZ=America/New_York vitest run"
   },
   "devDependencies": {
     "@kvnann/gastroflow-config": "workspace:*",

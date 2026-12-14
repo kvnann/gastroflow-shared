@@ -12,6 +12,8 @@ export interface LaborRuleSet {
   readonly country: string;
   /** First calendar day (`YYYY-MM-DD`) on which this set applies. */
   readonly validFrom: string;
+  /** Age of majority: younger people fall under the minor rules (JArbSchG §2). */
+  readonly adultFromAge: number;
   readonly adult: {
     readonly maxDailyMinutes: number;
     readonly breaks: readonly BreakStep[];
@@ -47,6 +49,7 @@ const de2026: LaborRuleSet = {
   id: 'DE-2026-01',
   country: 'DE',
   validFrom: '2026-01-01',
+  adultFromAge: 18,
   adult: {
     maxDailyMinutes: 600,
     breaks: [

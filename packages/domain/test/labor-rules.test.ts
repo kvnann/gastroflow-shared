@@ -338,3 +338,75 @@ test('checkMemberShifts agrees with checkShift and scales to a long plan', () =>
     );
   }
 });
+
+test('minor break thresholds are exclusive at 270 and 360 work minutes', () => {
+  const brk = (startTime: string, endTime: string, plannedBreakMinutes: number) =>
+    checkShift(s({ startTime, endTime, plannedBreakMinutes }), minor('2009-06-01')).find(
+      (x) => x.code === 'BREAK_TOO_SHORT',
+    );
+  expect(brk('09:00', '13:30', 0)).toBeUndefined();
+  expect(brk('09:00', '13:31', 0)?.limit).toBe(30);
+  expect(brk('09:00', '15:30', 30)).toBeUndefined();
+  expect(brk('09:00', '15:31', 30)?.limit).toBe(60);
+});
+test('adult 540 work minutes still need only 30', () => {
+  const v = checkShift(
+    s({ startTime: '08:00', endTime: '17:30', plannedBreakMinutes: 30 }),
+    adult(),
+  );
+  expect(codes(v)).not.toContain('BREAK_TOO_SHORT');
+});
+test('minor rest of exactly 720 passes', () => {
+  const late = s({ id: 'l', startTime: '14:00', endTime: '20:00', plannedBreakMinutes: 30 });
+  expect(
+    checkShift(
+      s({ date: '2026-12-15', startTime: '08:00', endTime: '12:00', plannedBreakMinutes: 0 }),
+      minor('2009-06-01', [late]),
+    ),
+  ).toEqual([]);
+});
+test('rest across the autumn change day counts the extra hour', () => {
+  const evening = s({
+    id: 'e',
+    date: '2026-10-24',
+    startTime: '18:00',
+    endTime: '23:00',
+    plannedBreakMinutes: 0,
+  });
+  // 23:00 CEST to 09:00 CET is 11 real hours.
+  expect(
+    checkShift(
+      s({ date: '2026-10-25', startTime: '09:00', endTime: '13:00', plannedBreakMinutes: 0 }),
+      adult([evening]),
+    ),
+  ).toEqual([]);
+  expect(
+    checkShift(
+      s({ date: '2026-10-25', startTime: '08:59', endTime: '13:00', plannedBreakMinutes: 0 }),
+      adult([evening]),
+    ),
+  ).toContainEqual(expect.objectContaining({ code: 'REST_PERIOD', actual: 659 }));
+});
+test('an overnight shift of a minor is past the allowed window', () => {
+  expect(
+    checkShift(
+      s({ startTime: '18:00', endTime: '02:00', plannedBreakMinutes: 60 }),
+      minor('2009-06-01'),
+    ),
+  ).toContainEqual(expect.objectContaining({ code: 'MINOR_NIGHT', limit: 1320, actual: 1560 }));
+});
+test('ties are ordered by shift id regardless of input order', () => {
+  const a = s({ id: 'a', storeId: 'B', plannedBreakMinutes: 0 });
+  const b = s({ id: 'b', storeId: 'C', plannedBreakMinutes: 0 });
+  const cand = s({ id: 'z' });
+  const first = checkShift(cand, adult([a, b]));
+  expect(checkShift(cand, adult([b, a]))).toEqual(first);
+  expect(first.filter((v) => v.code === 'OVERLAP').map((v) => v.conflictingShiftId)).toEqual([
+    'a',
+    'b',
+  ]);
+});
+test('rule code lists are frozen', () => {
+  expect(Object.isFrozen(laborRuleCodes)).toBe(true);
+  expect(Object.isFrozen(hardLaborRuleCodes)).toBe(true);
+});

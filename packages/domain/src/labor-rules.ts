@@ -3,7 +3,7 @@ import type { BreakStep, LaborRuleSet } from './labor-rule-sets.js';
 import { addDays, isoWeekday, isoWeekStart, minutesOfDay, shiftInterval } from './time.js';
 
 /** Labor rule codes in report order: hard rules first, then soft warnings. */
-export const laborRuleCodes = [
+export const laborRuleCodes = Object.freeze([
   'MAX_DAILY_MINUTES',
   'REST_PERIOD',
   'BREAK_TOO_SHORT',
@@ -13,11 +13,19 @@ export const laborRuleCodes = [
   'MINOR_MAX_DAYS',
   'WEEKLY_AVERAGE',
   'SUNDAYS_FREE',
-] as const;
+] as const);
 export type LaborRuleCode = (typeof laborRuleCodes)[number];
 
 /** Codes that must block a shift; the remaining codes are warnings. */
-export const hardLaborRuleCodes: readonly LaborRuleCode[] = laborRuleCodes.slice(0, 7);
+export const hardLaborRuleCodes: readonly LaborRuleCode[] = Object.freeze([
+  'MAX_DAILY_MINUTES',
+  'REST_PERIOD',
+  'BREAK_TOO_SHORT',
+  'OVERLAP',
+  'MINOR_NIGHT',
+  'MINOR_WEEKLY_MAX',
+  'MINOR_MAX_DAYS',
+] as const);
 
 /** A planned shift as the labor rules see it; `date` is the start date in the store's zone. */
 export interface LaborShift {
@@ -58,6 +66,10 @@ interface Entry {
 
 const minuteMs = 60_000;
 
+function compareIds(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 function toEntry(shift: LaborShift): Entry {
   const { start, end, minutes } = shiftInterval(shift, shift.timeZone);
   return {
@@ -83,7 +95,9 @@ class ShiftIndex {
         return entry;
       })
       .sort((a, b) =>
-        a.shift.date === b.shift.date ? a.start - b.start : a.shift.date < b.shift.date ? -1 : 1,
+        a.shift.date === b.shift.date
+          ? a.start - b.start || compareIds(a.shift.id, b.shift.id)
+          : compareIds(a.shift.date, b.shift.date),
       );
     for (const { shift } of this.entries) {
       if (isoWeekday(shift.date) !== 7) continue;
@@ -179,8 +193,8 @@ function evaluate(
 ): LaborViolation[] {
   const { shift } = candidate;
   // An unknown birth date counts as an adult.
-  const age = birthDate === null ? 18 : ageOn(birthDate, shift.date);
-  const minor = age < 18;
+  const age = birthDate === null ? rules.adultFromAge : ageOn(birthDate, shift.date);
+  const minor = age < rules.adultFromAge;
   const found: LaborViolation[] = [];
   const isOther = (e: Entry): boolean => e.shift.id !== shift.id;
 
@@ -209,7 +223,10 @@ function evaluate(
     if (gap < limit)
       restViolations.push({ gap, v: violation('REST_PERIOD', limit, gap, other.shift.id) });
   }
-  restViolations.sort((a, b) => a.gap - b.gap);
+  restViolations.sort(
+    (a, b) =>
+      a.gap - b.gap || compareIds(a.v.conflictingShiftId ?? '', b.v.conflictingShiftId ?? ''),
+  );
   found.push(...restViolations.map((r) => r.v));
 
   const required = requiredBreakMinutes(candidate.work, minor, rules);
