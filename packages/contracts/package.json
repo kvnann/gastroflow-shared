@@ -25,21 +25,25 @@
           "default": "./dist/index.cjs"
         }
       },
-      "./package.json": "./package.json"
+      "./package.json": "./package.json",
+      "./schemas/*": "./schemas/*"
     }
   },
   "exports": {
     ".": "./src/index.ts",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./schemas/*": "./schemas/*"
   },
   "files": [
-    "dist"
+    "dist",
+    "schemas"
   ],
   "scripts": {
     "build": "tsdown",
     "lint": "eslint . && prettier --check .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "schemas:write": "WRITE_SCHEMAS=1 vitest run test/json-schema.test.ts"
   },
   "dependencies": {
     "@kvnann/gastroflow-domain": "workspace:*"

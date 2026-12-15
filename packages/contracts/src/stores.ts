@@ -21,7 +21,7 @@ const timezoneShape = /^(UTC|[A-Za-z][A-Za-z0-9_+-]*(\/[A-Za-z0-9_+-]+){1,2})$/;
  * Shape-only check of an IANA zone name. Responses use it because the set of known zones
  * differs between runtimes (ICU versions, Hermes), so a stored zone must not fail parsing on a client.
  */
-const timezoneFormatSchema = z.string().regex(timezoneShape);
+export const timezoneFormatSchema = z.string().regex(timezoneShape);
 
 /** Accepts aliases such as `UTC` and `Europe/Kiev`, unlike the runtime's canonical zone list. */
 function isKnownToRuntime(value: string): boolean {

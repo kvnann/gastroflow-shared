@@ -13,7 +13,7 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, test } from 'vitest';
-import { packFileList, packManifest } from './check-pack.ts';
+import { packFileList, packFileText, packManifest } from './check-pack.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const pkgDir = (pkg: string): string => resolve(root, 'packages', pkg);
@@ -44,6 +44,7 @@ describe.each(all)('%s tarball', (pkg) => {
           f.startsWith('dist/') ||
           f.startsWith('tsconfig/') ||
           f.startsWith('rules/') ||
+          (pkg === 'contracts' && /^schemas\/[a-z0-9.-]+\.json$/.test(f)) ||
           f.endsWith('.js') ||
           f.endsWith('.d.ts'),
       ),
@@ -119,6 +120,34 @@ describe.each(Object.keys(built))('%s published entry points', (pkg) => {
     const cjs = createRequire(import.meta.url)(cjsPath) as Record<string, unknown>;
     expect(esm[exportName]).toBeDefined();
     expect(cjs[exportName]).toBeDefined();
+  });
+});
+
+describe('contracts json schema files', () => {
+  const schemaFiles = [
+    'schemas/schedule-request.v1.json',
+    'schemas/schedule-result.v1.json',
+    'schemas/schedule-progress.v1.json',
+    'schemas/labor-rule-vectors.v1.json',
+  ];
+
+  test('the contracts tarball contains the four files and they parse as JSON', () => {
+    const files = packFileList(pkgDir('contracts'));
+    expect(files.filter((f) => f.startsWith('schemas/')).sort()).toEqual([...schemaFiles].sort());
+    for (const file of schemaFiles) {
+      expect(() => JSON.parse(packFileText(pkgDir('contracts'), file))).not.toThrow();
+    }
+  });
+
+  test('the published exports expose the schema files', () => {
+    const manifest = packManifest(pkgDir('contracts'));
+    expect(manifest.exports?.['./schemas/*']).toBe('./schemas/*');
+  });
+
+  test('no other package ships schemas', () => {
+    for (const pkg of all.filter((name) => name !== 'contracts')) {
+      expect(packFileList(pkgDir(pkg)).filter((f) => f.startsWith('schemas/'))).toEqual([]);
+    }
   });
 });
 

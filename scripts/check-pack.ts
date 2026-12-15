@@ -47,4 +47,10 @@ export const packManifest = (dir: string): PackedManifest =>
       ) as PackedManifest,
   );
 
+/** Reads one file of the tarball `pnpm pack` produces, path relative to the package root. */
+export const packFileText = (dir: string, path: string): string =>
+  withPackedTarball(dir, (tarball) =>
+    execFileSync('tar', ['-xzOf', tarball, `package/${path}`], { encoding: 'utf8' }),
+  );
+
 export const readText = (path: string): string => readFileSync(path, 'utf8');

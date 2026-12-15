@@ -19,6 +19,7 @@ export * from './platform.js';
 export * from './primitives.js';
 export * from './realtime.js';
 export * from './schedule-runs.js';
+export * from './schedule.js';
 export * from './scheduling.js';
 export * from './shifts.js';
 export * from './stores.js';

@@ -1,0 +1,48 @@
+# @kvnann/gastroflow-contracts
+
+Zod contracts shared by the Gastroflow backend, web dashboard and mobile app.
+
+## Scheduler job contract
+
+The backend and the Python solver exchange BullMQ jobs on the queues `schedule.generate` (request)
+and `schedule.result` (result); the job id is the run id. The payloads are defined in
+`src/schedule.ts` and published as JSON Schema (draft 2020-12) next to the compiled code:
+
+| File                                 | Describes                                                      |
+| ------------------------------------ | -------------------------------------------------------------- |
+| `schemas/schedule-request.v1.json`   | `schedule.generate` payload, input side (unknown keys allowed) |
+| `schemas/schedule-result.v1.json`    | `schedule.result` payload, output side                         |
+| `schemas/schedule-progress.v1.json`  | progress messages                                              |
+| `schemas/labor-rule-vectors.v1.json` | labor-rule test vectors                                        |
+
+The files are importable as `@kvnann/gastroflow-contracts/schemas/<name>.json`.
+
+### Regenerating the files
+
+The files are generated and committed. A drift test fails when a Zod schema, the vector case list
+or the domain package version (`generatedFrom`) changes without regenerating them:
+
+```sh
+pnpm --filter @kvnann/gastroflow-contracts schemas:write
+```
+
+Additive optional fields keep `schemaVersion: 1`; any other change is version 2 with new
+`*.v2.json` files next to the old ones.
+
+### How the solver consumes them
+
+The solver validates every `schedule.generate` payload against `schedule-request.v1.json` and
+rejects a payload with another `schemaVersion` using the error code `UNSUPPORTED_VERSION`. It
+validates its own result against `schedule-result.v1.json` before sending it.
+
+`labor-rule-vectors.v1.json` holds cases the solver's port of the labor rules must reproduce:
+
+- `instants`: wall-clock date, time and IANA zone to the expected UTC instant (a time in a
+  spring-forward gap moves forward by the gap, an ambiguous time takes the earlier instant).
+- `breaks`: the expected suggested break for a shift span, for adults and minors.
+- `cases`: a candidate shift and the person's other shifts against the given rule set, with the
+  expected violations in report order (`null` when the candidate has no positive length). A
+  worker counts as a minor on dates before `adultFrom` and may work the relaxed hours from
+  `relaxedFrom`; `null` means adult.
+
+The expected values come from the TypeScript implementation in `@kvnann/gastroflow-domain`.
