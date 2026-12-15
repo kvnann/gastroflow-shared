@@ -10,6 +10,7 @@ import {
   toHalfDays,
   vacationDates,
   vacationEntitlement,
+  vacationYearBalance,
   vacationRulesFor,
   vacationRuleSets,
   type ContractPeriod,
@@ -213,4 +214,62 @@ test('no employment in the year gives zeros', () => {
     proRata: false,
   });
   expect(entitlement({ employmentEnd: '2025-12-31' }).halfDays).toBe(0);
+});
+
+test('full statutory minimum across a contract change never rounds below the law', () => {
+  const result = entitlement({
+    contracts: [
+      contract({ validTo: '2026-07-31', vacationDaysPerYear: 20 }),
+      contract({ validFrom: '2026-08-01', vacationDaysPerYear: 12, workingDaysPerWeek: 3 }),
+    ],
+  });
+  // (7 x 40 + 5 x 24) / 12 = 33.33 half-days, which is 16.67 days and rounds up to 17.
+  expect(result.statutoryHalfDays).toBe(34);
+});
+
+test('joiner on 31 january counts clamped month ends', () => {
+  expect(
+    entitlement({
+      employmentStart: '2026-01-31',
+      contracts: [contract({ validFrom: '2026-01-31' })],
+    }),
+  ).toMatchObject({ fullMonths: 11, contractualHalfDays: 46, halfDays: 46 });
+});
+
+test('vacation across the year boundary ends in the plan balances', () => {
+  const holidays = new Set([...berlin2026, ...holidaySet('DE-BE', 2027)]);
+  const dates = vacationDates({
+    from: '2026-12-21',
+    to: '2027-01-08',
+    workingWeekdays: monToFri,
+    holidays,
+  });
+  const august = Array.from({ length: 15 }, (_, i) => ({
+    date: `2026-08-${String(3 + i).padStart(2, '0')}`,
+    status: 'approved' as const,
+  }));
+  const asDays = (year: string): { date: string; status: 'approved' }[] =>
+    dates.filter((d) => d.startsWith(year)).map((date) => ({ date, status: 'approved' }));
+  const common = { carryOverUntil: '03-31', adjustmentHalfDays: 0 };
+  const y2026 = vacationYearBalance({
+    ...common,
+    year: 2026,
+    allowanceHalfDays: 50,
+    carriedOverHalfDays: 0,
+    days: [...august, ...asDays('2026')],
+    asOf: '2026-12-31',
+  });
+  expect(asDays('2026')).toHaveLength(8);
+  expect(y2026.carryForward).toBe(4);
+  const y2027 = vacationYearBalance({
+    ...common,
+    year: 2027,
+    allowanceHalfDays: 50,
+    carriedOverHalfDays: y2026.carryForward,
+    days: asDays('2027'),
+    asOf: '2027-01-31',
+  });
+  expect(asDays('2027')).toHaveLength(5);
+  expect(y2027.carryOverUsed).toBe(4);
+  expect(y2027.remaining).toBe(44);
 });

@@ -1,3 +1,4 @@
+import { deepFreeze } from './deep-freeze.js';
 import { parts } from './date-parts.js';
 import { addDays, daysBetween, isoWeekday } from './time.js';
 
@@ -62,14 +63,6 @@ export interface HolidayRule {
   readonly fromYear?: number;
   /** First year per state, for states that introduced the holiday later than the others. */
   readonly regionsFrom?: Readonly<Partial<Record<HolidayRegion, number>>>;
-}
-
-function deepFreeze<T>(value: T): T {
-  if (typeof value === 'object' && value !== null) {
-    for (const child of Object.values(value)) deepFreeze(child);
-    Object.freeze(value);
-  }
-  return value;
 }
 
 const firstYear = 2020;
@@ -178,7 +171,7 @@ export function publicHolidays(
       `Holidays are supported for ${String(firstYear)}–${String(lastYear)}, got ${String(year)}`,
     );
   }
-  return rulesDE
+  return (holidayRules.DE ?? [])
     .filter((rule) => appliesTo(rule, region, year))
     .map((rule) => ({ date: dateOf(rule, year), key: rule.key }))
     .sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0));

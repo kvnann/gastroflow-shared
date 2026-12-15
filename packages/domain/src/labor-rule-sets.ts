@@ -1,3 +1,4 @@
+import { deepFreeze } from './deep-freeze.js';
 import { parts } from './date-parts.js';
 
 /** Minimum break once working time exceeds `afterMinutes`. */
@@ -35,14 +36,6 @@ export interface LaborRuleSet {
       readonly relaxedEndMinutes: number;
     };
   };
-}
-
-function deepFreeze<T>(value: T): T {
-  if (typeof value === 'object' && value !== null) {
-    for (const child of Object.values(value)) deepFreeze(child);
-    Object.freeze(value);
-  }
-  return value;
 }
 
 const de2026: LaborRuleSet = {

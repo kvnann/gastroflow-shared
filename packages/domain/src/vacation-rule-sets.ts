@@ -1,3 +1,4 @@
+import { deepFreeze } from './deep-freeze.js';
 import { parts } from './date-parts.js';
 
 /** Versioned vacation law values (BUrlG, JArbSchG §19) of one country. */
@@ -15,14 +16,6 @@ export interface VacationRuleSet {
   readonly waitingPeriodMonths: number;
   /** Default carry-over deadline as `MM-DD` of the following year. */
   readonly defaultCarryOverUntil: string;
-}
-
-function deepFreeze<T>(value: T): T {
-  if (typeof value === 'object' && value !== null) {
-    for (const child of Object.values(value)) deepFreeze(child);
-    Object.freeze(value);
-  }
-  return value;
 }
 
 const de2026: VacationRuleSet = {

@@ -221,7 +221,7 @@ export function vacationEntitlement(input: {
       const contract = contractFor(addMonths(yearStart, month));
       if (contract) full += statutoryOf(contract);
     }
-    statutoryHalfDays = Math.round(full / 12);
+    statutoryHalfDays = roundTwelfths(full);
   }
   return {
     halfDays: Math.max(contractualHalfDays, statutoryHalfDays),
