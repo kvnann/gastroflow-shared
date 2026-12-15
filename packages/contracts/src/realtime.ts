@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { notificationSchema } from './notifications.js';
+import { scheduleRunSchema } from './schedule-runs.js';
 import { isoDateSchema, uuidSchema } from './primitives.js';
 
 /** Path of the WebSocket endpoint. */
@@ -8,6 +9,7 @@ export const realtimePath = '/v1/socket';
 export const realtimeEvents = {
   notificationCreated: 'notification.created',
   shiftsChanged: 'shifts.changed',
+  scheduleRunUpdated: 'schedule.run',
   subscribeStore: 'store.subscribe',
   unsubscribeStore: 'store.unsubscribe',
 } as const;
@@ -33,3 +35,18 @@ export type ShiftsChangedEvent = z.output<typeof shiftsChangedEventSchema>;
 /** Body of `store.subscribe` and `store.unsubscribe`. */
 export const storeSubscriptionSchema = z.object({ businessId: uuidSchema, storeId: uuidSchema });
 export type StoreSubscription = z.output<typeof storeSubscriptionSchema>;
+
+/** Sent to subscribers of a store whenever a schedule run changes status or progress. */
+export const scheduleRunUpdatedEventSchema = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema,
+  run: scheduleRunSchema.pick({
+    id: true,
+    status: true,
+    progress: true,
+    from: true,
+    to: true,
+    errorCode: true,
+  }),
+});
+export type ScheduleRunUpdatedEvent = z.output<typeof scheduleRunUpdatedEventSchema>;

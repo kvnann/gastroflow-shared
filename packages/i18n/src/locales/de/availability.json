@@ -1,0 +1,49 @@
+{
+  "title": "Verfügbarkeit",
+  "requests": {
+    "title": "Verfügbarkeitsabfragen",
+    "empty": "Es gibt noch keine Verfügbarkeitsabfrage.",
+    "create": "Abfrage erstellen",
+    "period": "Zeitraum {{from}} bis {{to}}",
+    "deadline": "Frist: {{deadline}}",
+    "noOpen": "Aktuell ist keine Verfügbarkeitsabfrage offen.",
+    "close": "Abfrage schließen",
+    "reminder": "Erinnerung senden"
+  },
+  "status": {
+    "open": "Offen",
+    "closed": "Geschlossen"
+  },
+  "form": {
+    "title": "Ihre Verfügbarkeit",
+    "kind": {
+      "available": "Verfügbar",
+      "unavailable": "Nicht verfügbar",
+      "vacation": "Urlaub"
+    },
+    "wholeDay": "Ganztägig",
+    "addRange": "Zeitraum hinzufügen",
+    "removeRange": "Zeitraum entfernen",
+    "copyPreviousWeek": "Vorwoche übernehmen",
+    "submit": "Verfügbarkeit abschicken",
+    "submitted": "Abgeschickt am {{time}}",
+    "readOnly": "Die Frist ist abgelaufen. Ihre Angaben können nicht mehr geändert werden.",
+    "saved": "Ihre Verfügbarkeit wurde gespeichert.",
+    "from": "Von",
+    "to": "Bis"
+  },
+  "overview": {
+    "title": "Rückmeldungen",
+    "nonResponders": "Noch keine Rückmeldung",
+    "allResponded": "Alle haben zurückgemeldet.",
+    "legend": {
+      "title": "Legende",
+      "available": "Verfügbar",
+      "unavailable": "Nicht verfügbar",
+      "vacation": "Urlaub",
+      "noResponse": "Keine Rückmeldung"
+    },
+    "responded_one": "Zurückgemeldet: {{count}}/{{total}}",
+    "responded_other": "Zurückgemeldet: {{count}}/{{total}}"
+  }
+}

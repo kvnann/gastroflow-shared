@@ -12,6 +12,10 @@
     "pendingClaims": "Offene Schichtanfragen",
     "noShiftsToday": "Heute sind keine Schichten geplant.",
     "noOpenShifts": "Es gibt keine offenen Schichten.",
-    "noPendingClaims": "Es gibt keine offenen Schichtanfragen."
+    "noPendingClaims": "Es gibt keine offenen Schichtanfragen.",
+    "pendingAbsences": "Offene Abwesenheitsanträge",
+    "openAvailabilityRequest": "Offene Verfügbarkeitsabfrage",
+    "noPendingAbsences": "Es gibt keine offenen Abwesenheitsanträge.",
+    "noOpenAvailabilityRequest": "Es ist keine Verfügbarkeitsabfrage offen."
   }
 }

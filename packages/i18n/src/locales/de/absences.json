@@ -1,0 +1,84 @@
+{
+  "title": "Abwesenheiten",
+  "type": {
+    "vacation": "Urlaub",
+    "sick": "Krank gemeldet",
+    "unpaid": "Unbezahlte Abwesenheit",
+    "other": "Sonstige Abwesenheit",
+    "hidden": "Abwesend"
+  },
+  "status": {
+    "requested": "Beantragt",
+    "approved": "Genehmigt",
+    "rejected": "Abgelehnt",
+    "withdrawn": "Zurückgezogen",
+    "cancelled": "Storniert"
+  },
+  "source": {
+    "availability_form": "Verfügbarkeitsabfrage",
+    "worker_request": "Antrag der Person",
+    "manager": "Von Führungskraft erfasst"
+  },
+  "calendar": {
+    "title": "Abwesenheitskalender",
+    "empty": "In diesem Zeitraum gibt es keine Abwesenheiten.",
+    "previous": "Zurück",
+    "next": "Weiter"
+  },
+  "queue": {
+    "title": "Offene Anträge",
+    "empty": "Es gibt keine offenen Anträge.",
+    "approve": "Genehmigen",
+    "reject": "Ablehnen",
+    "rejectReason": "Grund der Ablehnung (optional)"
+  },
+  "dialog": {
+    "title": "Abwesenheit erfassen",
+    "member": "Person",
+    "type": "Art",
+    "from": "Von",
+    "to": "Bis",
+    "note": "Notiz (optional)",
+    "countedDays_one": "{{count}} Tag wird angerechnet",
+    "countedDays_other": "{{count}} Tage werden angerechnet",
+    "holidaysInside": "Enthaltene Feiertage: {{holidays}}",
+    "submit": "Erfassen",
+    "request": "Urlaub beantragen",
+    "withdraw": "Antrag zurückziehen",
+    "cancel": "Abwesenheit stornieren"
+  },
+  "balance": {
+    "title": "Urlaubskonto",
+    "allowance": "Anspruch",
+    "carriedOver": "Übertrag",
+    "carryOverExpires": "Übertrag verfällt am {{date}}",
+    "taken": "Genommen",
+    "planned": "Geplant",
+    "requested": "Beantragt",
+    "remaining": "Verbleibend",
+    "year": "Jahr {{year}}"
+  },
+  "adjustments": {
+    "title": "Korrekturen",
+    "add": "Korrektur hinzufügen",
+    "days": "Tage",
+    "reason": "Grund",
+    "empty": "Es gibt keine Korrekturen."
+  },
+  "settings": {
+    "title": "Urlaubseinstellungen",
+    "carryOverDeadline": "Frist für den Resturlaub",
+    "neverExpires": "Verfällt nie",
+    "saved": "Die Urlaubseinstellungen wurden gespeichert."
+  },
+  "warnings": {
+    "BALANCE_NEGATIVE": "Das Urlaubskonto wird negativ.",
+    "SHIFTS_RELEASED": "Schichten in diesem Zeitraum wurden freigegeben."
+  },
+  "reportSick": {
+    "title": "Krank melden",
+    "action": "Krank melden",
+    "confirm": "Möchten Sie sich für den gewählten Zeitraum krank melden?",
+    "done": "Sie sind krank gemeldet."
+  }
+}

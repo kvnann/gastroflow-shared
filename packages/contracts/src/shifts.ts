@@ -2,6 +2,7 @@ import { laborRuleCodes, minutesOfDay } from '@kvnann/gastroflow-domain';
 import { z } from 'zod';
 import { droppingUnknown } from './forward-compatible.js';
 import { instantSchema, isoDateSchema, uuidSchema } from './primitives.js';
+import { scheduleRunSchema } from './schedule-runs.js';
 import { dateRangeQuerySchema, shiftTimeSchema } from './scheduling.js';
 
 export const laborViolationSchema = z.object({
@@ -109,7 +110,7 @@ export const rosterEntrySchema = z.object({
   memberId: uuidSchema,
   firstName: z.string(),
   lastName: z.string(),
-  role: z.enum(['owner', 'manager', 'worker']),
+  role: z.enum(['owner', 'manager', 'worker']).catch('worker'),
   active: z.boolean(),
   birthDate: isoDateSchema.nullable(),
 });
@@ -144,6 +145,9 @@ export const planViewSchema = z.object({
   shifts: z.array(shiftSchema),
   roster: z.array(rosterEntrySchema),
   externalShifts: z.array(externalShiftSchema),
+  activeRun: scheduleRunSchema
+    .pick({ id: true, status: true, progress: true, from: true, to: true })
+    .nullable(),
 });
 export type PlanView = z.output<typeof planViewSchema>;
 

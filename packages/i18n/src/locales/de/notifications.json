@@ -41,6 +41,47 @@
         "body_manager": "Ihre Anfrage für die Schicht am {{date}} ({{time}}) in {{storeName}} wurde abgelehnt.",
         "body_managerWithReason": "Ihre Anfrage für die Schicht am {{date}} ({{time}}) in {{storeName}} wurde abgelehnt. Grund: {{reason}}"
       }
+    },
+    "availability_request": {
+      "opened": {
+        "title": "Neue Verfügbarkeitsabfrage in {{storeName}}",
+        "body": "Bitte tragen Sie Ihre Verfügbarkeit für {{from}} bis {{to}} bis {{deadline}} ein."
+      },
+      "reminder": {
+        "title": "Erinnerung: Verfügbarkeit in {{storeName}}",
+        "body": "Ihre Verfügbarkeit für {{from}} bis {{to}} fehlt noch. Frist: {{deadline}}."
+      }
+    },
+    "absence": {
+      "requested": {
+        "title": "Neuer Abwesenheitsantrag in {{storeName}}",
+        "body": "Neuer Antrag von {{memberName}}: {{type}}, {{from}} bis {{to}}."
+      },
+      "approved": {
+        "title": "Abwesenheit genehmigt",
+        "body": "Ihre Abwesenheit ({{type}}) von {{from}} bis {{to}} wurde genehmigt."
+      },
+      "rejected": {
+        "title": "Abwesenheit abgelehnt",
+        "body": "Ihre Abwesenheit ({{type}}) von {{from}} bis {{to}} wurde abgelehnt.",
+        "body_withReason": "Ihre Abwesenheit ({{type}}) von {{from}} bis {{to}} wurde abgelehnt: {{reason}}"
+      },
+      "recorded": {
+        "title": "Abwesenheit erfasst",
+        "body": "Für Sie wurde eine Abwesenheit erfasst ({{type}}, {{from}} bis {{to}})."
+      },
+      "cancelled": {
+        "title": "Abwesenheit storniert",
+        "body": "Ihre Abwesenheit ({{type}}) von {{from}} bis {{to}} wurde storniert.",
+        "body_withReason": "Ihre Abwesenheit ({{type}}) von {{from}} bis {{to}} wurde storniert: {{reason}}"
+      }
+    },
+    "schedule_run": {
+      "finished": {
+        "title": "Dienstplan für {{storeName}} erstellt",
+        "body": "Die Dienstplanerstellung für {{from}} bis {{to}} ist abgeschlossen. Abdeckung: {{percent}} %, offene Schichten: {{openShifts}}.",
+        "body_failed": "Die Dienstplanerstellung für {{from}} bis {{to}} ist fehlgeschlagen."
+      }
     }
   },
   "inbox": {

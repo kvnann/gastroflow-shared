@@ -1,0 +1,56 @@
+{
+  "title": "Dienstplan erstellen",
+  "generate": {
+    "title": "Dienstplan erstellen",
+    "availabilityRequest": "Verfügbarkeitsabfrage",
+    "replaceDrafts": "Vorhandene Entwürfe ersetzen",
+    "overtimePerWeek": "Mehrarbeit pro Woche (Minuten)",
+    "submit": "Dienstplan erstellen"
+  },
+  "phases": {
+    "preparing": "Daten werden vorbereitet",
+    "solving": "Dienstplan wird berechnet",
+    "checking": "Ergebnis wird geprüft"
+  },
+  "progress": {
+    "percent": "{{percent}} %"
+  },
+  "status": {
+    "queued": "In Warteschlange",
+    "running": "Läuft",
+    "succeeded": "Abgeschlossen",
+    "failed": "Fehlgeschlagen",
+    "cancelled": "Abgebrochen",
+    "expired": "Abgelaufen"
+  },
+  "result": {
+    "title": "Ergebnis",
+    "coverage": "Abdeckung: {{percent}} %",
+    "openShifts": "Offene Schichten",
+    "unfilled": "Nicht besetzte Zeiten",
+    "hoursTable": "Stunden im Vergleich zum Soll",
+    "worker": "Person",
+    "planned": "Geplant",
+    "target": "Soll",
+    "max": "Höchstens",
+    "nonResponders": "Ohne Rückmeldung",
+    "pendingAbsences": "Offene Abwesenheitsanträge",
+    "droppedAssignments": "Verworfene Zuweisungen",
+    "apply": "Übernehmen",
+    "discard": "Verwerfen",
+    "missing_one": "{{count}} fehlt",
+    "missing_other": "{{count}} fehlt"
+  },
+  "errors": {
+    "INVALID_REQUEST": "Die Anfrage an die Dienstplanung war ungültig.",
+    "UNSUPPORTED_VERSION": "Die Dienstplanung unterstützt diese Version nicht.",
+    "SOLVER_ERROR": "Bei der Berechnung ist ein Fehler aufgetreten.",
+    "EXPIRED": "Die Berechnung ist abgelaufen. Bitte starten Sie sie erneut.",
+    "ENQUEUE_FAILED": "Die Berechnung konnte nicht gestartet werden.",
+    "APPLY_FAILED": "Das Ergebnis konnte nicht übernommen werden."
+  },
+  "activeRun": {
+    "banner": "Für diesen Standort läuft bereits eine Dienstplanerstellung.",
+    "startedBy": "Gestartet von {{name}}"
+  }
+}

@@ -1,0 +1,4973 @@
+{
+  "version": 1,
+  "generatedFrom": "0.9.0",
+  "instants": [
+    {
+      "date": "2026-07-01",
+      "time": "09:00",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-07-01T07:00:00.000Z"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "09:00",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-12-14T08:00:00.000Z"
+    },
+    {
+      "date": "2026-03-29",
+      "time": "01:59",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-03-29T00:59:00.000Z"
+    },
+    {
+      "date": "2026-03-29",
+      "time": "02:00",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-03-29T01:00:00.000Z"
+    },
+    {
+      "date": "2026-03-29",
+      "time": "02:30",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-03-29T01:30:00.000Z"
+    },
+    {
+      "date": "2026-03-29",
+      "time": "03:00",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-03-29T01:00:00.000Z"
+    },
+    {
+      "date": "2026-10-25",
+      "time": "01:59",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-10-24T23:59:00.000Z"
+    },
+    {
+      "date": "2026-10-25",
+      "time": "02:00",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-10-25T00:00:00.000Z"
+    },
+    {
+      "date": "2026-10-25",
+      "time": "02:30",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-10-25T00:30:00.000Z"
+    },
+    {
+      "date": "2026-10-25",
+      "time": "03:00",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-10-25T02:00:00.000Z"
+    },
+    {
+      "date": "2026-03-28",
+      "time": "00:00",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-03-27T23:00:00.000Z"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "23:59",
+      "timeZone": "Europe/Berlin",
+      "expected": "2026-12-31T22:59:00.000Z"
+    },
+    {
+      "date": "2026-12-14",
+      "time": "12:00",
+      "timeZone": "Europe/London",
+      "expected": "2026-12-14T12:00:00.000Z"
+    },
+    {
+      "date": "2026-07-01",
+      "time": "12:00",
+      "timeZone": "Europe/London",
+      "expected": "2026-07-01T11:00:00.000Z"
+    },
+    {
+      "date": "2026-03-08",
+      "time": "02:30",
+      "timeZone": "America/New_York",
+      "expected": "2026-03-08T07:30:00.000Z"
+    },
+    {
+      "date": "2026-11-01",
+      "time": "01:30",
+      "timeZone": "America/New_York",
+      "expected": "2026-11-01T05:30:00.000Z"
+    },
+    {
+      "date": "2026-06-15",
+      "time": "08:00",
+      "timeZone": "UTC",
+      "expected": "2026-06-15T08:00:00.000Z"
+    }
+  ],
+  "breaks": [
+    {
+      "spanMinutes": 0,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 0
+    },
+    {
+      "spanMinutes": 240,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 0
+    },
+    {
+      "spanMinutes": 270,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 0
+    },
+    {
+      "spanMinutes": 271,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 0
+    },
+    {
+      "spanMinutes": 300,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 0
+    },
+    {
+      "spanMinutes": 330,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 0
+    },
+    {
+      "spanMinutes": 360,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 0
+    },
+    {
+      "spanMinutes": 361,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 390,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 420,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 450,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 480,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 510,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 540,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 541,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 570,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 585,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 45
+    },
+    {
+      "spanMinutes": 600,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 45
+    },
+    {
+      "spanMinutes": 630,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 45
+    },
+    {
+      "spanMinutes": 660,
+      "minor": false,
+      "ruleSetId": "DE-2026-01",
+      "expected": 45
+    },
+    {
+      "spanMinutes": 0,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 0
+    },
+    {
+      "spanMinutes": 240,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 0
+    },
+    {
+      "spanMinutes": 270,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 0
+    },
+    {
+      "spanMinutes": 271,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 300,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 330,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 360,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 361,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 390,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 30
+    },
+    {
+      "spanMinutes": 420,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    },
+    {
+      "spanMinutes": 450,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    },
+    {
+      "spanMinutes": 480,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    },
+    {
+      "spanMinutes": 510,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    },
+    {
+      "spanMinutes": 540,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    },
+    {
+      "spanMinutes": 541,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    },
+    {
+      "spanMinutes": 570,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    },
+    {
+      "spanMinutes": 585,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    },
+    {
+      "spanMinutes": 600,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    },
+    {
+      "spanMinutes": 630,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    },
+    {
+      "spanMinutes": 660,
+      "minor": true,
+      "ruleSetId": "DE-2026-01",
+      "expected": 60
+    }
+  ],
+  "cases": [
+    {
+      "name": "daily: 10 h of work pass",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "08:00",
+        "endTime": "18:45",
+        "plannedBreakMinutes": 45,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    },
+    {
+      "name": "daily: 10 h 15 fail",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "08:00",
+        "endTime": "19:00",
+        "plannedBreakMinutes": 45,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "MAX_DAILY_MINUTES",
+          "severity": "hard",
+          "limit": 600,
+          "actual": 615,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "daily: work is summed across stores of one date",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "15:00",
+        "endTime": "21:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "b1",
+          "storeId": "B",
+          "date": "2026-12-14",
+          "startTime": "06:00",
+          "endTime": "11:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "MAX_DAILY_MINUTES",
+          "severity": "hard",
+          "limit": 600,
+          "actual": 660,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "daily: split shifts on one date are summed",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "17:00",
+        "endTime": "23:00",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "m",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "06:00",
+          "endTime": "11:30",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "MAX_DAILY_MINUTES",
+          "severity": "hard",
+          "limit": 600,
+          "actual": 660,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "rest: after a shift ending past midnight, 600 min",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "12:00",
+        "endTime": "16:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "n",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "18:00",
+          "endTime": "02:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "REST_PERIOD",
+          "severity": "hard",
+          "limit": 660,
+          "actual": 600,
+          "conflictingShiftId": "n"
+        }
+      ]
+    },
+    {
+      "name": "rest: after a shift ending past midnight, 660 min",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "13:00",
+        "endTime": "17:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "n",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "18:00",
+          "endTime": "02:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "rest: the larger rest setting of two stores applies",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "12:00",
+        "endTime": "16:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 600
+      },
+      "others": [
+        {
+          "id": "n",
+          "storeId": "B",
+          "date": "2026-12-14",
+          "startTime": "18:00",
+          "endTime": "02:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "REST_PERIOD",
+          "severity": "hard",
+          "limit": 660,
+          "actual": 600,
+          "conflictingShiftId": "n"
+        }
+      ]
+    },
+    {
+      "name": "rest: both stores at the legal minimum of 600",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "12:00",
+        "endTime": "16:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 600
+      },
+      "others": [
+        {
+          "id": "n",
+          "storeId": "B",
+          "date": "2026-12-14",
+          "startTime": "18:00",
+          "endTime": "02:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 600
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "rest: a store setting below the legal minimum is raised to 600",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "11:59",
+        "endTime": "16:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 300
+      },
+      "others": [
+        {
+          "id": "n",
+          "storeId": "B",
+          "date": "2026-12-14",
+          "startTime": "18:00",
+          "endTime": "02:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 300
+        }
+      ],
+      "expected": [
+        {
+          "code": "REST_PERIOD",
+          "severity": "hard",
+          "limit": 600,
+          "actual": 599,
+          "conflictingShiftId": "n"
+        }
+      ]
+    },
+    {
+      "name": "rest: split shifts on one date never violate rest",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "20:00",
+        "endTime": "23:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "m",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "06:00",
+          "endTime": "10:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "rest: spring-forward night counts real minutes",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-03-29",
+        "startTime": "10:00",
+        "endTime": "14:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "e",
+          "storeId": "A",
+          "date": "2026-03-28",
+          "startTime": "18:00",
+          "endTime": "23:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "REST_PERIOD",
+          "severity": "hard",
+          "limit": 660,
+          "actual": 600,
+          "conflictingShiftId": "e"
+        }
+      ]
+    },
+    {
+      "name": "rest: autumn change day, exactly 660 real minutes",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-10-25",
+        "startTime": "09:00",
+        "endTime": "13:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "e",
+          "storeId": "A",
+          "date": "2026-10-24",
+          "startTime": "18:00",
+          "endTime": "23:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "rest: autumn change day, 659 real minutes",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-10-25",
+        "startTime": "08:59",
+        "endTime": "13:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "e",
+          "storeId": "A",
+          "date": "2026-10-24",
+          "startTime": "18:00",
+          "endTime": "23:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "REST_PERIOD",
+          "severity": "hard",
+          "limit": 660,
+          "actual": 659,
+          "conflictingShiftId": "e"
+        }
+      ]
+    },
+    {
+      "name": "rest: other store in another time zone",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "09:00",
+        "endTime": "13:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "l",
+          "storeId": "L",
+          "date": "2026-12-14",
+          "startTime": "18:00",
+          "endTime": "23:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/London",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "REST_PERIOD",
+          "severity": "hard",
+          "limit": 660,
+          "actual": 540,
+          "conflictingShiftId": "l"
+        }
+      ]
+    },
+    {
+      "name": "overlap: another store",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "17:00",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "b1",
+          "storeId": "B",
+          "date": "2026-12-14",
+          "startTime": "16:00",
+          "endTime": "18:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "OVERLAP",
+          "severity": "hard",
+          "limit": null,
+          "actual": null,
+          "conflictingShiftId": "b1"
+        }
+      ]
+    },
+    {
+      "name": "overlap: touching shifts do not overlap",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "17:00",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "b2",
+          "storeId": "B",
+          "date": "2026-12-14",
+          "startTime": "17:00",
+          "endTime": "18:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "overlap: across midnight",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "01:00",
+        "endTime": "05:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "n",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "22:00",
+          "endTime": "02:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "OVERLAP",
+          "severity": "hard",
+          "limit": null,
+          "actual": null,
+          "conflictingShiftId": "n"
+        }
+      ]
+    },
+    {
+      "name": "overlap: touching across midnight",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "02:00",
+        "endTime": "06:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "n",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "22:00",
+          "endTime": "02:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "REST_PERIOD",
+          "severity": "hard",
+          "limit": 660,
+          "actual": 0,
+          "conflictingShiftId": "n"
+        }
+      ]
+    },
+    {
+      "name": "overlap: ties are ordered by shift id",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "z",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "17:00",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "b",
+          "storeId": "C",
+          "date": "2026-12-14",
+          "startTime": "10:00",
+          "endTime": "11:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "a",
+          "storeId": "B",
+          "date": "2026-12-14",
+          "startTime": "10:00",
+          "endTime": "11:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "OVERLAP",
+          "severity": "hard",
+          "limit": null,
+          "actual": null,
+          "conflictingShiftId": "a"
+        },
+        {
+          "code": "OVERLAP",
+          "severity": "hard",
+          "limit": null,
+          "actual": null,
+          "conflictingShiftId": "b"
+        }
+      ]
+    },
+    {
+      "name": "others: the candidate listed among the others is ignored",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "17:00",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "c",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "09:00",
+          "endTime": "17:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "others: a zero-length shift in the spring gap is skipped",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "17:00",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "gap",
+          "storeId": "A",
+          "date": "2026-03-29",
+          "startTime": "02:30",
+          "endTime": "03:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "break: adult 09:00-15:30 with 30 passes",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "15:30",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    },
+    {
+      "name": "break: adult 09:00-15:30 without break needs 30",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "15:30",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "BREAK_TOO_SHORT",
+          "severity": "hard",
+          "limit": 30,
+          "actual": 0,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "break: adult 09:00-16:00 with 15 needs 30",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "16:00",
+        "plannedBreakMinutes": 15,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "BREAK_TOO_SHORT",
+          "severity": "hard",
+          "limit": 30,
+          "actual": 15,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "break: adult 08:00-18:30 with 30 needs 45",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "08:00",
+        "endTime": "18:30",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "BREAK_TOO_SHORT",
+          "severity": "hard",
+          "limit": 45,
+          "actual": 30,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "break: adult 540 work minutes need only 30",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "08:00",
+        "endTime": "17:30",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    },
+    {
+      "name": "break: minor 270 work minutes need none",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "13:30",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    },
+    {
+      "name": "break: minor 271 work minutes need 30",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "13:31",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "BREAK_TOO_SHORT",
+          "severity": "hard",
+          "limit": 30,
+          "actual": 0,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "break: minor 360 work minutes with 30 pass",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "15:30",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    },
+    {
+      "name": "break: minor 361 work minutes need 60",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "15:31",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "BREAK_TOO_SHORT",
+          "severity": "hard",
+          "limit": 60,
+          "actual": 30,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "minor: 8 h per day",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "18:15",
+        "plannedBreakMinutes": 60,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "MAX_DAILY_MINUTES",
+          "severity": "hard",
+          "limit": 480,
+          "actual": 495,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "minor: rest of 660 is too short",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "09:00",
+        "endTime": "13:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "l",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "14:00",
+          "endTime": "22:00",
+          "plannedBreakMinutes": 60,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "REST_PERIOD",
+          "severity": "hard",
+          "limit": 720,
+          "actual": 660,
+          "conflictingShiftId": "l"
+        }
+      ]
+    },
+    {
+      "name": "minor: rest of exactly 720 passes",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "08:00",
+        "endTime": "12:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "l",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "14:00",
+          "endTime": "20:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "minor: age 15 on the date, evening shift past 20:00",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2028-12-15",
+      "relaxedFrom": "2026-12-15",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "16:00",
+        "endTime": "22:00",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "MINOR_NIGHT",
+          "severity": "hard",
+          "limit": 1200,
+          "actual": 1320,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "minor: age 16 on the date, evening shift until 22:00",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2028-12-15",
+      "relaxedFrom": "2026-12-15",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "16:00",
+        "endTime": "22:00",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    },
+    {
+      "name": "minor: age 15, shift ending exactly 20:00",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2028-12-15",
+      "relaxedFrom": "2026-12-15",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "12:00",
+        "endTime": "20:00",
+        "plannedBreakMinutes": 60,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    },
+    {
+      "name": "minor: age 17, shift ending 22:15",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "16:15",
+        "endTime": "22:15",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "MINOR_NIGHT",
+          "severity": "hard",
+          "limit": 1320,
+          "actual": 1335,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "minor: age 17, start before 06:00",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "05:30",
+        "endTime": "10:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "MINOR_NIGHT",
+          "severity": "hard",
+          "limit": 360,
+          "actual": 330,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "minor: overnight shift is past the window",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "18:00",
+        "endTime": "02:00",
+        "plannedBreakMinutes": 60,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "MINOR_NIGHT",
+          "severity": "hard",
+          "limit": 1320,
+          "actual": 1560,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "minor: 40 h and 5 days per week",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2027-06-01",
+      "relaxedFrom": "2025-06-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-19",
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "w0",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "09:00",
+          "endTime": "18:00",
+          "plannedBreakMinutes": 60,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w1",
+          "storeId": "A",
+          "date": "2026-12-15",
+          "startTime": "09:00",
+          "endTime": "18:00",
+          "plannedBreakMinutes": 60,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w2",
+          "storeId": "A",
+          "date": "2026-12-16",
+          "startTime": "09:00",
+          "endTime": "18:00",
+          "plannedBreakMinutes": 60,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w3",
+          "storeId": "A",
+          "date": "2026-12-17",
+          "startTime": "09:00",
+          "endTime": "18:00",
+          "plannedBreakMinutes": 60,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w4",
+          "storeId": "A",
+          "date": "2026-12-18",
+          "startTime": "09:00",
+          "endTime": "18:00",
+          "plannedBreakMinutes": 60,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "MINOR_WEEKLY_MAX",
+          "severity": "hard",
+          "limit": 2400,
+          "actual": 2520,
+          "conflictingShiftId": null
+        },
+        {
+          "code": "MINOR_MAX_DAYS",
+          "severity": "hard",
+          "limit": 5,
+          "actual": 6,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "minor: turning 18 on the shift date lifts the minor rules",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2026-12-15",
+      "relaxedFrom": "2024-12-15",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-15",
+        "startTime": "08:00",
+        "endTime": "18:45",
+        "plannedBreakMinutes": 45,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    },
+    {
+      "name": "minor: the day before turning 18 the minor rules apply",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2026-12-15",
+      "relaxedFrom": "2024-12-15",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-14",
+        "startTime": "08:00",
+        "endTime": "18:45",
+        "plannedBreakMinutes": 45,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": [
+        {
+          "code": "MAX_DAILY_MINUTES",
+          "severity": "hard",
+          "limit": 480,
+          "actual": 600,
+          "conflictingShiftId": null
+        },
+        {
+          "code": "BREAK_TOO_SHORT",
+          "severity": "hard",
+          "limit": 60,
+          "actual": 45,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "weekly: more than 48 h in a week is a soft warning",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-19",
+        "startTime": "09:00",
+        "endTime": "11:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "w0",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "08:00",
+          "endTime": "18:45",
+          "plannedBreakMinutes": 45,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w1",
+          "storeId": "A",
+          "date": "2026-12-15",
+          "startTime": "08:00",
+          "endTime": "18:45",
+          "plannedBreakMinutes": 45,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w2",
+          "storeId": "A",
+          "date": "2026-12-16",
+          "startTime": "08:00",
+          "endTime": "18:45",
+          "plannedBreakMinutes": 45,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w3",
+          "storeId": "A",
+          "date": "2026-12-17",
+          "startTime": "08:00",
+          "endTime": "18:45",
+          "plannedBreakMinutes": 45,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w4",
+          "storeId": "A",
+          "date": "2026-12-18",
+          "startTime": "08:00",
+          "endTime": "18:45",
+          "plannedBreakMinutes": 45,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "WEEKLY_AVERAGE",
+          "severity": "soft",
+          "limit": 2880,
+          "actual": 3120,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "weekly: shifts of the next ISO week are not counted",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-20",
+        "startTime": "09:00",
+        "endTime": "11:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "w0",
+          "storeId": "A",
+          "date": "2026-12-14",
+          "startTime": "08:00",
+          "endTime": "18:45",
+          "plannedBreakMinutes": 45,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w1",
+          "storeId": "A",
+          "date": "2026-12-15",
+          "startTime": "08:00",
+          "endTime": "18:45",
+          "plannedBreakMinutes": 45,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w2",
+          "storeId": "A",
+          "date": "2026-12-16",
+          "startTime": "08:00",
+          "endTime": "18:45",
+          "plannedBreakMinutes": 45,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "w3",
+          "storeId": "A",
+          "date": "2026-12-17",
+          "startTime": "08:00",
+          "endTime": "18:45",
+          "plannedBreakMinutes": 45,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "mon",
+          "storeId": "A",
+          "date": "2026-12-21",
+          "startTime": "08:00",
+          "endTime": "18:45",
+          "plannedBreakMinutes": 45,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "sundays: 14 free Sundays projected",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-20",
+        "startTime": "10:00",
+        "endTime": "14:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "su0",
+          "storeId": "A",
+          "date": "2026-01-04",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su1",
+          "storeId": "A",
+          "date": "2026-01-11",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su2",
+          "storeId": "A",
+          "date": "2026-01-18",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su3",
+          "storeId": "A",
+          "date": "2026-01-25",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su4",
+          "storeId": "A",
+          "date": "2026-02-01",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su5",
+          "storeId": "A",
+          "date": "2026-02-08",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su6",
+          "storeId": "A",
+          "date": "2026-02-15",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su7",
+          "storeId": "A",
+          "date": "2026-02-22",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su8",
+          "storeId": "A",
+          "date": "2026-03-01",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su9",
+          "storeId": "A",
+          "date": "2026-03-08",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su10",
+          "storeId": "A",
+          "date": "2026-03-15",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su11",
+          "storeId": "A",
+          "date": "2026-03-22",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su12",
+          "storeId": "A",
+          "date": "2026-03-29",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su13",
+          "storeId": "A",
+          "date": "2026-04-05",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su14",
+          "storeId": "A",
+          "date": "2026-04-12",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su15",
+          "storeId": "A",
+          "date": "2026-04-19",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su16",
+          "storeId": "A",
+          "date": "2026-04-26",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su17",
+          "storeId": "A",
+          "date": "2026-05-03",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su18",
+          "storeId": "A",
+          "date": "2026-05-10",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su19",
+          "storeId": "A",
+          "date": "2026-05-17",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su20",
+          "storeId": "A",
+          "date": "2026-05-24",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su21",
+          "storeId": "A",
+          "date": "2026-05-31",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su22",
+          "storeId": "A",
+          "date": "2026-06-07",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su23",
+          "storeId": "A",
+          "date": "2026-06-14",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su24",
+          "storeId": "A",
+          "date": "2026-06-21",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su25",
+          "storeId": "A",
+          "date": "2026-06-28",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su26",
+          "storeId": "A",
+          "date": "2026-07-05",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su27",
+          "storeId": "A",
+          "date": "2026-07-12",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su28",
+          "storeId": "A",
+          "date": "2026-07-19",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su29",
+          "storeId": "A",
+          "date": "2026-07-26",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su30",
+          "storeId": "A",
+          "date": "2026-08-02",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su31",
+          "storeId": "A",
+          "date": "2026-08-09",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su32",
+          "storeId": "A",
+          "date": "2026-08-16",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su33",
+          "storeId": "A",
+          "date": "2026-08-23",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su34",
+          "storeId": "A",
+          "date": "2026-08-30",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su35",
+          "storeId": "A",
+          "date": "2026-09-06",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su36",
+          "storeId": "A",
+          "date": "2026-09-13",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": [
+        {
+          "code": "SUNDAYS_FREE",
+          "severity": "soft",
+          "limit": 15,
+          "actual": 14,
+          "conflictingShiftId": null
+        }
+      ]
+    },
+    {
+      "name": "sundays: 15 free Sundays projected",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-12-20",
+        "startTime": "10:00",
+        "endTime": "14:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [
+        {
+          "id": "su0",
+          "storeId": "A",
+          "date": "2026-01-04",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su1",
+          "storeId": "A",
+          "date": "2026-01-11",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su2",
+          "storeId": "A",
+          "date": "2026-01-18",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su3",
+          "storeId": "A",
+          "date": "2026-01-25",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su4",
+          "storeId": "A",
+          "date": "2026-02-01",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su5",
+          "storeId": "A",
+          "date": "2026-02-08",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su6",
+          "storeId": "A",
+          "date": "2026-02-15",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su7",
+          "storeId": "A",
+          "date": "2026-02-22",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su8",
+          "storeId": "A",
+          "date": "2026-03-01",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su9",
+          "storeId": "A",
+          "date": "2026-03-08",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su10",
+          "storeId": "A",
+          "date": "2026-03-15",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su11",
+          "storeId": "A",
+          "date": "2026-03-22",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su12",
+          "storeId": "A",
+          "date": "2026-03-29",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su13",
+          "storeId": "A",
+          "date": "2026-04-05",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su14",
+          "storeId": "A",
+          "date": "2026-04-12",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su15",
+          "storeId": "A",
+          "date": "2026-04-19",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su16",
+          "storeId": "A",
+          "date": "2026-04-26",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su17",
+          "storeId": "A",
+          "date": "2026-05-03",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su18",
+          "storeId": "A",
+          "date": "2026-05-10",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su19",
+          "storeId": "A",
+          "date": "2026-05-17",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su20",
+          "storeId": "A",
+          "date": "2026-05-24",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su21",
+          "storeId": "A",
+          "date": "2026-05-31",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su22",
+          "storeId": "A",
+          "date": "2026-06-07",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su23",
+          "storeId": "A",
+          "date": "2026-06-14",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su24",
+          "storeId": "A",
+          "date": "2026-06-21",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su25",
+          "storeId": "A",
+          "date": "2026-06-28",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su26",
+          "storeId": "A",
+          "date": "2026-07-05",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su27",
+          "storeId": "A",
+          "date": "2026-07-12",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su28",
+          "storeId": "A",
+          "date": "2026-07-19",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su29",
+          "storeId": "A",
+          "date": "2026-07-26",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su30",
+          "storeId": "A",
+          "date": "2026-08-02",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su31",
+          "storeId": "A",
+          "date": "2026-08-09",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su32",
+          "storeId": "A",
+          "date": "2026-08-16",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su33",
+          "storeId": "A",
+          "date": "2026-08-23",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su34",
+          "storeId": "A",
+          "date": "2026-08-30",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        },
+        {
+          "id": "su35",
+          "storeId": "A",
+          "date": "2026-09-06",
+          "startTime": "10:00",
+          "endTime": "14:00",
+          "plannedBreakMinutes": 0,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "dst: spring-forward gap shift has no length",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-03-29",
+        "startTime": "02:30",
+        "endTime": "03:00",
+        "plannedBreakMinutes": 0,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": null
+    },
+    {
+      "name": "dst: night shift on the spring change lasts 420 minutes",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-03-28",
+        "startTime": "22:00",
+        "endTime": "06:00",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    },
+    {
+      "name": "dst: night shift on the autumn change lasts 540 minutes",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-10-24",
+        "startTime": "22:00",
+        "endTime": "06:00",
+        "plannedBreakMinutes": 30,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    },
+    {
+      "name": "dst: autumn night shift with 45 minute break",
+      "rules": {
+        "id": "DE-2026-01",
+        "country": "DE",
+        "validFrom": "2026-01-01",
+        "adultFromAge": 18,
+        "adult": {
+          "maxDailyMinutes": 600,
+          "breaks": [
+            {
+              "afterMinutes": 360,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 540,
+              "minBreak": 45
+            }
+          ],
+          "restMinutes": {
+            "min": 600,
+            "max": 660,
+            "default": 660
+          },
+          "softWeeklyMinutes": 2880,
+          "freeSundaysPerYear": 15
+        },
+        "minor": {
+          "maxDailyMinutes": 480,
+          "maxWeeklyMinutes": 2400,
+          "maxDaysPerWeek": 5,
+          "restMinutes": 720,
+          "breaks": [
+            {
+              "afterMinutes": 270,
+              "minBreak": 30
+            },
+            {
+              "afterMinutes": 360,
+              "minBreak": 60
+            }
+          ],
+          "window": {
+            "startMinutes": 360,
+            "endMinutes": 1200,
+            "relaxedFromAge": 16,
+            "relaxedEndMinutes": 1320
+          }
+        }
+      },
+      "adultFrom": "2008-05-01",
+      "relaxedFrom": "2006-05-01",
+      "candidate": {
+        "id": "c",
+        "storeId": "A",
+        "date": "2026-10-24",
+        "startTime": "22:00",
+        "endTime": "06:00",
+        "plannedBreakMinutes": 45,
+        "timeZone": "Europe/Berlin",
+        "restMinutes": 660
+      },
+      "others": [],
+      "expected": []
+    }
+  ]
+}

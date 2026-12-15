@@ -1,6 +1,7 @@
 import { daysBetween, laborRulesFor, minutesOfDay } from '@kvnann/gastroflow-domain';
 import { z } from 'zod';
 import { isoDateSchema, localTimeSchema, uuidSchema } from './primitives.js';
+import { timeSpansOverlap as overlaps } from './time-spans.js';
 
 const { adult: adultRules } = laborRulesFor('DE', '2026-01-01');
 const lastBreak = adultRules.breaks[adultRules.breaks.length - 1];
@@ -72,30 +73,6 @@ export const staffingWindowSchema = staffingWindowObject.refine(endsAfterStart.c
 });
 export type StaffingWindow = z.output<typeof staffingWindowSchema>;
 
-interface Span {
-  startTime: string;
-  endTime: string;
-}
-
-function span(window: Span): [number, number] {
-  const start = minutesOfDay(window.startTime);
-  const end = minutesOfDay(window.endTime);
-  return [start, end <= start ? end + 1440 : end];
-}
-
-// Windows touching end to start are fine. The day is treated as a circle so a window running past
-// midnight also blocks the early hours of the same weekday, as the planning grid shows them.
-function overlaps(windows: readonly Span[]): boolean {
-  const spans = windows.map(span);
-  return spans.some(([start, end], i) =>
-    spans
-      .slice(i + 1)
-      .some(([otherStart, otherEnd]) =>
-        [-1440, 0, 1440].some((shift) => start < otherEnd + shift && otherStart + shift < end),
-      ),
-  );
-}
-
 export const staffingRequirementSchema = staffingWindowObject
   .extend({ id: uuidSchema, weekday: weekdaySchema })
   .refine(endsAfterStart.check, { error: endsAfterStart.error, path: endsAfterStart.path });
@@ -127,7 +104,7 @@ export const staffingExceptionModeSchema = z.enum(['replace', 'closed']);
 const staffingExceptionBody = z.object({
   mode: staffingExceptionModeSchema,
   items: z.array(staffingWindowSchema).max(20),
-  note: z.string().max(200).nullable(),
+  note: z.string().min(1).max(200).nullable(),
 });
 
 function validException(exception: z.output<typeof staffingExceptionBody>): boolean {

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "runId": "0192f3a0-7b1c-7a00-8000-000000000001",
+  "businessId": "0192f3a0-7b1c-7a00-8000-000000000002",
+  "storeId": "0192f3a0-7b1c-7a00-8000-000000000003",
+  "timezone": "Europe/Berlin",
+  "period": { "from": "2026-12-14", "to": "2026-12-20" },
+  "slotMinutes": 15,
+  "rules": {
+    "id": "DE-2026-01",
+    "country": "DE",
+    "validFrom": "2026-01-01",
+    "adultFromAge": 18,
+    "adult": {
+      "maxDailyMinutes": 600,
+      "breaks": [
+        { "afterMinutes": 360, "minBreak": 30 },
+        { "afterMinutes": 540, "minBreak": 45 }
+      ],
+      "restMinutes": { "min": 600, "max": 660, "default": 660 },
+      "softWeeklyMinutes": 2880,
+      "freeSundaysPerYear": 15
+    },
+    "minor": {
+      "maxDailyMinutes": 480,
+      "maxWeeklyMinutes": 2400,
+      "maxDaysPerWeek": 5,
+      "restMinutes": 720,
+      "breaks": [
+        { "afterMinutes": 270, "minBreak": 30 },
+        { "afterMinutes": 360, "minBreak": 60 }
+      ],
+      "window": {
+        "startMinutes": 360,
+        "endMinutes": 1200,
+        "relaxedFromAge": 16,
+        "relaxedEndMinutes": 1320
+      }
+    }
+  },
+  "store": { "minShiftMinutes": 240, "maxShiftMinutes": 630, "restMinutes": 660 },
+  "demand": [
+    {
+      "date": "2026-12-14",
+      "windows": [{ "startTime": "11:00", "endTime": "22:00", "headcount": 2 }]
+    },
+    {
+      "date": "2026-12-15",
+      "windows": [{ "startTime": "11:00", "endTime": "22:00", "headcount": 2 }]
+    },
+    { "date": "2026-12-16", "windows": [] },
+    {
+      "date": "2026-12-17",
+      "windows": [{ "startTime": "11:00", "endTime": "22:00", "headcount": 2 }]
+    },
+    {
+      "date": "2026-12-18",
+      "windows": [{ "startTime": "11:00", "endTime": "23:30", "headcount": 3 }]
+    },
+    {
+      "date": "2026-12-19",
+      "windows": [{ "startTime": "11:00", "endTime": "23:30", "headcount": 3 }]
+    },
+    {
+      "date": "2026-12-20",
+      "windows": [{ "startTime": "12:00", "endTime": "21:00", "headcount": 2 }]
+    }
+  ],
+  "existingOpenShifts": [
+    { "date": "2026-12-19", "startTime": "17:00", "endTime": "23:30", "plannedBreakMinutes": 30 }
+  ],
+  "workers": [
+    {
+      "memberId": "0192f3a0-7b1c-7a00-8000-000000000011",
+      "adultFrom": null,
+      "relaxedFrom": null,
+      "employmentType": "full_time",
+      "weeks": [{ "weekStart": "2026-12-14", "targetMinutes": 2400, "maxMinutes": 2880 }],
+      "months": [{ "month": "2026-12", "maxMinutes": null }],
+      "availability": [
+        { "date": "2026-12-14", "ranges": [{ "startTime": "00:00", "endTime": "00:00" }] },
+        { "date": "2026-12-15", "ranges": [{ "startTime": "10:00", "endTime": "23:00" }] },
+        { "date": "2026-12-18", "ranges": [{ "startTime": "10:00", "endTime": "23:30" }] }
+      ],
+      "fixedShifts": [],
+      "previousShifts": [{ "date": "2026-12-13", "startTime": "12:00", "endTime": "20:00" }]
+    },
+    {
+      "memberId": "0192f3a0-7b1c-7a00-8000-000000000012",
+      "adultFrom": "2027-03-02",
+      "relaxedFrom": "2025-03-02",
+      "employmentType": "minijob",
+      "weeks": [{ "weekStart": "2026-12-14", "targetMinutes": 600, "maxMinutes": 780 }],
+      "months": [{ "month": "2026-12", "maxMinutes": 2400 }],
+      "availability": [
+        { "date": "2026-12-17", "ranges": [{ "startTime": "14:00", "endTime": "21:00" }] },
+        { "date": "2026-12-19", "ranges": [{ "startTime": "14:00", "endTime": "22:00" }] }
+      ],
+      "fixedShifts": [
+        {
+          "id": "0192f3a0-7b1c-7a00-8000-000000000021",
+          "storeId": "0192f3a0-7b1c-7a00-8000-000000000004",
+          "date": "2026-12-18",
+          "startTime": "12:00",
+          "endTime": "18:00",
+          "plannedBreakMinutes": 30,
+          "timeZone": "Europe/Berlin",
+          "restMinutes": 660
+        }
+      ],
+      "previousShifts": []
+    }
+  ],
+  "options": { "timeLimitSeconds": 20, "randomSeed": 42 }
+}

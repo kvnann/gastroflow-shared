@@ -1,5 +1,16 @@
 # @kvnann/gastroflow-ui-tokens
 
+## 0.9.0
+
+### Minor Changes
+
+- Availability, absences and scheduler groundwork for Phase 3.
+
+  - domain: German public holidays per state (`publicHolidays`, `holidayRegions`, `publicHolidayKeys`), vacation rule set `DE-2026-01` (`vacationRulesFor`) and half-day based vacation entitlement, day counting and yearly balance with carry-over. `minimumVacationDays` is deprecated in favour of `statutoryMinimumHalfDays`.
+  - contracts: availability requests and responses, absences, vacation balances and adjustments, public holidays, schedule runs; additive `workingWeekdays` on contracts, `activeRun` on plans and `date` in push data; eight new notification types.
+  - contracts: versioned job contract between backend and solver (`schedule.generate`, `schedule.result`) published as JSON Schema files under `schemas/` together with labor-rule test vectors.
+  - i18n: availability, absences, scheduler and holiday names in German and English, plus the new errors, audit actions and notifications.
+
 ## 0.8.0
 
 ### Minor Changes

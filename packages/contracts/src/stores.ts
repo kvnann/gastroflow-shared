@@ -1,3 +1,4 @@
+import { holidayRegions } from '@kvnann/gastroflow-domain';
 import { z } from 'zod';
 import { uuidSchema } from './primitives.js';
 
@@ -10,24 +11,7 @@ export const addressSchema = z.object({
 export type Address = z.output<typeof addressSchema>;
 
 /** The 16 German states as ISO 3166-2 codes; they select public-holiday calendars. */
-export const regions = [
-  'DE-BW',
-  'DE-BY',
-  'DE-BE',
-  'DE-BB',
-  'DE-HB',
-  'DE-HH',
-  'DE-HE',
-  'DE-MV',
-  'DE-NI',
-  'DE-NW',
-  'DE-RP',
-  'DE-SL',
-  'DE-SN',
-  'DE-ST',
-  'DE-SH',
-  'DE-TH',
-] as const;
+export const regions = holidayRegions;
 export const regionSchema = z.enum(regions);
 export type Region = z.output<typeof regionSchema>;
 
@@ -37,7 +21,7 @@ const timezoneShape = /^(UTC|[A-Za-z][A-Za-z0-9_+-]*(\/[A-Za-z0-9_+-]+){1,2})$/;
  * Shape-only check of an IANA zone name. Responses use it because the set of known zones
  * differs between runtimes (ICU versions, Hermes), so a stored zone must not fail parsing on a client.
  */
-const timezoneFormatSchema = z.string().regex(timezoneShape);
+export const timezoneFormatSchema = z.string().regex(timezoneShape);
 
 /** Accepts aliases such as `UTC` and `Europe/Kiev`, unlike the runtime's canonical zone list. */
 function isKnownToRuntime(value: string): boolean {

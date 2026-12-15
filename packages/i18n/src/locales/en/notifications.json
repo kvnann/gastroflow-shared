@@ -41,6 +41,47 @@
         "body_manager": "Your request for the shift on {{date}} ({{time}}) at {{storeName}} was rejected.",
         "body_managerWithReason": "Your request for the shift on {{date}} ({{time}}) at {{storeName}} was rejected. Reason: {{reason}}"
       }
+    },
+    "availability_request": {
+      "opened": {
+        "title": "New availability request in {{storeName}}",
+        "body": "Please enter your availability for {{from}} to {{to}} by {{deadline}}."
+      },
+      "reminder": {
+        "title": "Reminder: availability in {{storeName}}",
+        "body": "Your availability for {{from}} to {{to}} is still missing. Deadline: {{deadline}}."
+      }
+    },
+    "absence": {
+      "requested": {
+        "title": "New absence request in {{storeName}}",
+        "body": "New request from {{memberName}}: {{type}}, {{from}} to {{to}}."
+      },
+      "approved": {
+        "title": "Absence approved",
+        "body": "Your absence ({{type}}) from {{from}} to {{to}} was approved."
+      },
+      "rejected": {
+        "title": "Absence rejected",
+        "body": "Your absence ({{type}}) from {{from}} to {{to}} was rejected.",
+        "body_withReason": "Your absence ({{type}}) from {{from}} to {{to}} was rejected: {{reason}}"
+      },
+      "recorded": {
+        "title": "Absence recorded",
+        "body": "{{type}} from {{from}} to {{to}} was recorded for you."
+      },
+      "cancelled": {
+        "title": "Absence cancelled",
+        "body": "Your absence ({{type}}) from {{from}} to {{to}} was cancelled.",
+        "body_withReason": "Your absence ({{type}}) from {{from}} to {{to}} was cancelled: {{reason}}"
+      }
+    },
+    "schedule_run": {
+      "finished": {
+        "title": "Shift plan for {{storeName}} generated",
+        "body": "Shift plan generation for {{from}} to {{to}} is finished. Coverage: {{percent}}%, open shifts: {{openShifts}}.",
+        "body_failed": "Shift plan generation for {{from}} to {{to}} failed."
+      }
     }
   },
   "inbox": {

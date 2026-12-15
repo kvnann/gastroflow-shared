@@ -1,0 +1,49 @@
+{
+  "title": "Availability",
+  "requests": {
+    "title": "Availability requests",
+    "empty": "There is no availability request yet.",
+    "create": "Create request",
+    "period": "Period {{from}} to {{to}}",
+    "deadline": "Deadline: {{deadline}}",
+    "noOpen": "No availability request is open right now.",
+    "close": "Close request",
+    "reminder": "Send reminder"
+  },
+  "status": {
+    "open": "Open",
+    "closed": "Closed"
+  },
+  "form": {
+    "title": "Your availability",
+    "kind": {
+      "available": "Available",
+      "unavailable": "Unavailable",
+      "vacation": "Vacation"
+    },
+    "wholeDay": "Whole day",
+    "addRange": "Add time range",
+    "removeRange": "Remove time range",
+    "copyPreviousWeek": "Copy previous week",
+    "submit": "Submit availability",
+    "submitted": "Submitted on {{time}}",
+    "readOnly": "The deadline has passed. Your entries can no longer be changed.",
+    "saved": "Your availability was saved.",
+    "from": "From",
+    "to": "To"
+  },
+  "overview": {
+    "title": "Responses",
+    "nonResponders": "No response yet",
+    "allResponded": "Everyone has responded.",
+    "legend": {
+      "title": "Legend",
+      "available": "Available",
+      "unavailable": "Unavailable",
+      "vacation": "Vacation",
+      "noResponse": "No response"
+    },
+    "responded_one": "Responded: {{count}}/{{total}}",
+    "responded_other": "Responded: {{count}}/{{total}}"
+  }
+}

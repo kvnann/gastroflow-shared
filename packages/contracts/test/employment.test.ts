@@ -262,3 +262,17 @@ describe('audit and platform', () => {
     expect(endpoints.payOverrides.put.method).toBe('PUT');
   });
 });
+
+describe('workingWeekdays', () => {
+  const three = { ...hourly, workingDaysPerWeek: 3 };
+  test('defaults to null', () => {
+    expect(createContractRequestSchema.parse(hourly).workingWeekdays).toBeNull();
+  });
+  test('must be unique and match workingDaysPerWeek', () => {
+    const ok = (workingWeekdays: number[]) =>
+      createContractRequestSchema.safeParse({ ...three, workingWeekdays }).success;
+    expect(ok([5, 6, 7])).toBe(true);
+    expect(ok([5, 5, 6])).toBe(false);
+    expect(ok([1, 2])).toBe(false);
+  });
+});

@@ -1,0 +1,56 @@
+{
+  "title": "Generate shift plan",
+  "generate": {
+    "title": "Generate shift plan",
+    "availabilityRequest": "Availability request",
+    "replaceDrafts": "Replace existing drafts",
+    "overtimePerWeek": "Overtime per week (minutes)",
+    "submit": "Generate shift plan"
+  },
+  "phases": {
+    "preparing": "Preparing data",
+    "solving": "Calculating the plan",
+    "checking": "Checking the result"
+  },
+  "progress": {
+    "percent": "{{percent}}%"
+  },
+  "status": {
+    "queued": "Queued",
+    "running": "Running",
+    "succeeded": "Finished",
+    "failed": "Failed",
+    "cancelled": "Cancelled",
+    "expired": "Expired"
+  },
+  "result": {
+    "title": "Result",
+    "coverage": "Coverage: {{percent}}%",
+    "openShifts": "Open shifts",
+    "unfilled": "Unfilled slots",
+    "hoursTable": "Hours compared to target",
+    "worker": "Person",
+    "planned": "Planned",
+    "target": "Target",
+    "max": "Maximum",
+    "nonResponders": "No response",
+    "pendingAbsences": "Pending absence requests",
+    "droppedAssignments": "Dropped assignments",
+    "apply": "Apply",
+    "discard": "Discard",
+    "missing_one": "{{count}} missing",
+    "missing_other": "{{count}} missing"
+  },
+  "errors": {
+    "INVALID_REQUEST": "The request to the scheduler was invalid.",
+    "UNSUPPORTED_VERSION": "The scheduler does not support this version.",
+    "SOLVER_ERROR": "An error occurred during the calculation.",
+    "EXPIRED": "The calculation expired. Please start it again.",
+    "ENQUEUE_FAILED": "The calculation could not be started.",
+    "APPLY_FAILED": "The result could not be applied."
+  },
+  "activeRun": {
+    "banner": "A shift plan is already being generated for this location.",
+    "startedBy": "Started by {{name}}"
+  }
+}
