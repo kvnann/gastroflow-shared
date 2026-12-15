@@ -89,6 +89,11 @@ import {
 } from './notifications.js';
 import { meSchema, updateMeRequestSchema } from './me.js';
 import {
+  createScheduleRunRequestSchema,
+  scheduleRunListQuerySchema,
+  scheduleRunSchema,
+} from './schedule-runs.js';
+import {
   dateRangeQuerySchema,
   putSchedulingSettingsRequestSchema,
   putStaffingExceptionRequestSchema,
@@ -153,6 +158,7 @@ const absenceParams = z.object({
   absenceId: uuidSchema,
 });
 const myAbsenceParams = z.object({ businessId: uuidSchema, absenceId: uuidSchema });
+const runParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, runId: uuidSchema });
 const claimParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, claimId: uuidSchema });
 const staffingExceptionParams = z.object({
   businessId: uuidSchema,
@@ -857,6 +863,38 @@ export const endpoints = {
       auth: 'user',
       query: publicHolidayQuerySchema,
       response: publicHolidayListSchema,
+    }),
+  },
+  scheduleRuns: {
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/schedule-runs',
+      auth: 'user',
+      params: storeParams,
+      body: createScheduleRunRequestSchema,
+      response: scheduleRunSchema,
+    }),
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/schedule-runs',
+      auth: 'user',
+      params: storeParams,
+      query: scheduleRunListQuerySchema,
+      response: z.array(scheduleRunSchema),
+    }),
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/schedule-runs/:runId',
+      auth: 'user',
+      params: runParams,
+      response: scheduleRunSchema,
+    }),
+    cancel: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/schedule-runs/:runId/cancel',
+      auth: 'user',
+      params: runParams,
+      response: scheduleRunSchema,
     }),
   },
   notifications: {

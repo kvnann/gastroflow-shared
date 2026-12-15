@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { droppingUnknown } from './forward-compatible.js';
 import { cursorPageSchema, pageLimitSchema } from './pagination.js';
 import { instantSchema, isoDateSchema, uuidSchema } from './primitives.js';
+import { absenceTypeSchema } from './absences.js';
 import { shiftTimeSchema } from './scheduling.js';
 
 export const notificationTypes = [
@@ -13,6 +14,14 @@ export const notificationTypes = [
   'shift_claim.created',
   'shift_claim.approved',
   'shift_claim.rejected',
+  'availability_request.opened',
+  'availability_request.reminder',
+  'absence.requested',
+  'absence.approved',
+  'absence.rejected',
+  'absence.recorded',
+  'absence.cancelled',
+  'schedule_run.finished',
 ] as const;
 export type NotificationType = (typeof notificationTypes)[number];
 
@@ -51,6 +60,32 @@ const claimRejectedPayload = claimDecidedPayload.extend({
   reason: z.string().nullable(),
 });
 
+const availabilityRequestPayload = z.object({
+  ...storeRef,
+  requestId: uuidSchema,
+  from: isoDateSchema,
+  to: isoDateSchema,
+  deadline: instantSchema,
+});
+const absenceRef = {
+  ...storeRef,
+  absenceId: uuidSchema,
+  type: absenceTypeSchema,
+  from: isoDateSchema,
+  to: isoDateSchema,
+};
+const absenceRequestedPayload = z.object({ ...absenceRef, memberName: z.string() });
+const absenceDecidedPayload = z.object({ ...absenceRef, reason: z.string().nullable() });
+const scheduleRunFinishedPayload = z.object({
+  ...storeRef,
+  runId: uuidSchema,
+  status: z.enum(['succeeded', 'failed']),
+  from: isoDateSchema,
+  to: isoDateSchema,
+  coveragePermille: z.number().int().min(0).max(1000).nullable(),
+  openShiftCount: z.number().int().min(0).nullable(),
+});
+
 function notificationOf<T extends NotificationType, P extends z.ZodType>(type: T, payload: P) {
   return z.object({
     id: uuidSchema,
@@ -71,6 +106,14 @@ export const notificationSchema = z.discriminatedUnion('type', [
   notificationOf('shift_claim.created', claimCreatedPayload),
   notificationOf('shift_claim.approved', claimDecidedPayload),
   notificationOf('shift_claim.rejected', claimRejectedPayload),
+  notificationOf('availability_request.opened', availabilityRequestPayload),
+  notificationOf('availability_request.reminder', availabilityRequestPayload),
+  notificationOf('absence.requested', absenceRequestedPayload),
+  notificationOf('absence.approved', absenceDecidedPayload),
+  notificationOf('absence.rejected', absenceDecidedPayload),
+  notificationOf('absence.recorded', absenceDecidedPayload),
+  notificationOf('absence.cancelled', absenceDecidedPayload),
+  notificationOf('schedule_run.finished', scheduleRunFinishedPayload),
 ]);
 export type Notification = z.output<typeof notificationSchema>;
 
@@ -90,6 +133,8 @@ export const pushDataSchema = z.object({
   type: z.string(),
   shiftId: uuidSchema.nullable(),
   notificationId: uuidSchema,
+  /** Plan week a tap should open, when the notification concerns one. */
+  date: isoDateSchema.nullable().optional(),
 });
 export type PushData = z.output<typeof pushDataSchema>;
 

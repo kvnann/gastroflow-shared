@@ -33,7 +33,7 @@ const assigned = {
 };
 
 describe('notifications', () => {
-  test('eight types', () => {
+  test('sixteen types', () => {
     expect(notificationTypes).toEqual([
       'shift_plan.published',
       'shift.assigned',
@@ -43,6 +43,14 @@ describe('notifications', () => {
       'shift_claim.created',
       'shift_claim.approved',
       'shift_claim.rejected',
+      'availability_request.opened',
+      'availability_request.reminder',
+      'absence.requested',
+      'absence.approved',
+      'absence.rejected',
+      'absence.recorded',
+      'absence.cancelled',
+      'schedule_run.finished',
     ]);
   });
   test('unknown notification types are dropped from a page', () => {
@@ -196,5 +204,93 @@ describe('realtime', () => {
     );
     expect(endpoints.pushTokens.unregister.method).toBe('POST');
     expect(endpoints.pushTokens.register.method).toBe('PUT');
+  });
+
+  describe('phase 3 types', () => {
+    const slot3 = { storeId: id, storeName: 'Cafe Nord' };
+    const finished = {
+      ...slot3,
+      runId: id,
+      status: 'succeeded',
+      from: '2027-01-04',
+      to: '2027-01-10',
+      coveragePermille: 950,
+      openShiftCount: 2,
+    };
+    test('schedule_run.finished parses; a wrong payload fails', () => {
+      const n = { ...base, type: 'schedule_run.finished', payload: finished };
+      expect(notificationSchema.safeParse(n).success).toBe(true);
+      expect(
+        notificationSchema.safeParse({ ...n, payload: { ...finished, status: 'queued' } }).success,
+      ).toBe(false);
+      expect(notificationSchema.safeParse({ ...n, payload: assigned.payload }).success).toBe(false);
+      expect(
+        notificationSchema.safeParse({
+          ...n,
+          payload: { ...finished, coveragePermille: null, openShiftCount: null, status: 'failed' },
+        }).success,
+      ).toBe(true);
+    });
+    test('absence and availability payloads', () => {
+      const decided = {
+        ...slot3,
+        absenceId: id,
+        type: 'vacation',
+        from: '2027-01-04',
+        to: '2027-01-08',
+        reason: null,
+      };
+      for (const type of [
+        'absence.approved',
+        'absence.rejected',
+        'absence.recorded',
+        'absence.cancelled',
+      ]) {
+        expect(notificationSchema.safeParse({ ...base, type, payload: decided }).success).toBe(
+          true,
+        );
+      }
+      const requestedBase = { ...decided, reason: undefined };
+      expect(
+        notificationSchema.safeParse({
+          ...base,
+          type: 'absence.requested',
+          payload: { ...requestedBase, memberName: 'Mia Schneider' },
+        }).success,
+      ).toBe(true);
+      const opened = {
+        ...slot3,
+        requestId: id,
+        from: '2027-01-04',
+        to: '2027-01-31',
+        deadline: '2026-12-20T18:00:00Z',
+      };
+      for (const type of ['availability_request.opened', 'availability_request.reminder']) {
+        expect(notificationSchema.safeParse({ ...base, type, payload: opened }).success).toBe(true);
+      }
+    });
+    test('a page keeps the new types and still drops unknown ones', () => {
+      const page = notificationPageSchema.parse({
+        items: [
+          assigned,
+          { ...base, type: 'schedule_run.finished', payload: finished },
+          { ...base, type: 'future.type', payload: {} },
+        ],
+        nextCursor: null,
+      });
+      expect(page.items).toHaveLength(2);
+    });
+    test('push data takes an optional plan date', () => {
+      const data = {
+        businessId: id,
+        storeId: null,
+        type: 'schedule_run.finished',
+        shiftId: null,
+        notificationId: id,
+      };
+      expect(pushDataSchema.safeParse(data).success).toBe(true);
+      expect(pushDataSchema.parse({ ...data, date: '2027-01-04' }).date).toBe('2027-01-04');
+      expect(pushDataSchema.safeParse({ ...data, date: null }).success).toBe(true);
+    });
   });
 });
