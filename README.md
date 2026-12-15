@@ -59,6 +59,10 @@ bumps all of them to the same version.
 - Later releases need a changeset: run `pnpm changeset` in a pull request, pick
   the bump type and describe the change. After merge, the workflow opens a
   "version packages" pull request; merging it publishes the new version.
+- The action runs `pnpm version-packages` (`changeset version`, then regeneration of the
+  contracts JSON Schema files, whose `generatedFrom` field embeds the domain version). Run the
+  same script locally when a release commit carries the version bump itself, and commit the
+  changed `package.json`, `CHANGELOG.md` and `schemas/` files.
 - The repository setting "Allow GitHub Actions to create and approve pull
   requests" (Settings, Actions, General) must be enabled, otherwise the version
   pull request cannot be created.

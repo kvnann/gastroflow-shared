@@ -26,6 +26,9 @@ or the domain package version (`generatedFrom`) changes without regenerating the
 pnpm --filter @kvnann/gastroflow-contracts schemas:write
 ```
 
+A version bump changes `generatedFrom`, so the root script `pnpm version-packages` bumps the
+versions and regenerates the files in one step.
+
 Additive optional fields keep `schemaVersion: 1`; any other change is version 2 with new
 `*.v2.json` files next to the old ones.
 
@@ -46,3 +49,10 @@ validates its own result against `schedule-result.v1.json` before sending it.
   `relaxedFrom`; `null` means adult.
 
 The expected values come from the TypeScript implementation in `@kvnann/gastroflow-domain`.
+
+## Notes on validation
+
+- Staffing windows are checked for overlap within one weekday only; a window that ends after
+  midnight is not compared with the next day's windows.
+- `dateRangeQuerySchema(366)` allows at most 366 days, so a full year needs
+  `to = addDays(from, 365)`.
