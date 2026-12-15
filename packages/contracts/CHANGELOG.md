@@ -1,5 +1,11 @@
 # @kvnann/gastroflow-contracts
 
+## 0.8.0
+
+### Patch Changes
+
+- @kvnann/gastroflow-domain@0.8.0
+
 ## 0.7.0
 
 ### Patch Changes

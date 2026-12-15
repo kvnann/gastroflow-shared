@@ -1,5 +1,11 @@
 # @kvnann/gastroflow-i18n
 
+## 0.8.0
+
+### Minor Changes
+
+- Brand navy moves from text to the primary colour, with person, own-shift and page background tokens and a card radius for the mobile redesign; adds the overview navigation label.
+
 ## 0.7.0
 
 No changes in this release.
