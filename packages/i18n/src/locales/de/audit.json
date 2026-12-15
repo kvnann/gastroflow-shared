@@ -71,7 +71,8 @@
       "created": "Schicht angelegt",
       "updated": "Schicht geändert",
       "deleted": "Schicht gelöscht",
-      "unassigned_on_leave": "Schicht freigegeben (Person nicht mehr im Standort)"
+      "unassigned_on_leave": "Schicht freigegeben (Person nicht mehr im Standort)",
+      "unassigned_on_absence": "Schicht freigegeben (Person abwesend)"
     },
     "shift_plan": {
       "published": "Dienstplan veröffentlicht"
@@ -81,6 +82,30 @@
       "approved": "Schichtanfrage genehmigt",
       "rejected": "Schichtanfrage abgelehnt",
       "withdrawn": "Schichtanfrage zurückgezogen"
+    },
+    "availability_request": {
+      "created": "Verfügbarkeitsabfrage erstellt",
+      "updated": "Verfügbarkeitsabfrage geändert",
+      "closed": "Verfügbarkeitsabfrage geschlossen"
+    },
+    "absence": {
+      "requested": "Abwesenheit beantragt",
+      "created": "Abwesenheit erfasst",
+      "approved": "Abwesenheit genehmigt",
+      "rejected": "Abwesenheit abgelehnt",
+      "withdrawn": "Abwesenheitsantrag zurückgezogen",
+      "cancelled": "Abwesenheit storniert"
+    },
+    "vacation_adjustment": {
+      "created": "Urlaubskorrektur erfasst"
+    },
+    "vacation_settings": {
+      "updated": "Urlaubseinstellungen geändert"
+    },
+    "schedule_run": {
+      "started": "Dienstplanerstellung gestartet",
+      "applied": "Dienstplan übernommen",
+      "cancelled": "Dienstplanerstellung abgebrochen"
     }
   },
   "loadMore": "Mehr laden"

@@ -29,5 +29,15 @@
   "planPublished": {
     "subject": "New shift plan for {{storeName}}",
     "body": "The shift plan for {{weeks}} at {{storeName}} is published. You can see your shifts here: {{link}}"
+  },
+  "availabilityRequested": {
+    "subject": "New availability request for {{storeName}}",
+    "greeting": "Hello {{firstName}},",
+    "body": "An availability request for {{from}} to {{to}} is open at {{storeName}}. Please enter your availability by {{deadline}}: {{link}}"
+  },
+  "availabilityReminder": {
+    "subject": "Reminder: availability for {{storeName}}",
+    "greeting": "Hello {{firstName}},",
+    "body": "You have not entered your availability for {{from}} to {{to}} at {{storeName}} yet. The deadline is {{deadline}}: {{link}}"
   }
 }

@@ -9,7 +9,8 @@
     "MINOR_WEEKLY_MAX": "The maximum weekly working time for minors of {{limit}} is exceeded (planned: {{actual}}).",
     "MINOR_MAX_DAYS": "Minors may work at most {{limit}} days per week (planned: {{actual}}).",
     "WEEKLY_AVERAGE": "The weekly working time is above {{limit}} (planned: {{actual}}). It has to be balanced out on average.",
-    "SUNDAYS_FREE": "Only {{actual}} free Sundays per year remain, at least {{limit}} are required."
+    "SUNDAYS_FREE": "Only {{actual}} free Sundays per year remain, at least {{limit}} are required.",
+    "OVERLAP_store": "The shift overlaps with a shift of this person at {{storeName}}."
   },
   "severity": {
     "hard": "Violation",

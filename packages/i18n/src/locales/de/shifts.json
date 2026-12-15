@@ -9,7 +9,8 @@
     "MINOR_WEEKLY_MAX": "Die wöchentliche Höchstarbeitszeit für Jugendliche von {{limit}} wird überschritten (geplant: {{actual}}).",
     "MINOR_MAX_DAYS": "Jugendliche dürfen höchstens {{limit}} Tage pro Woche arbeiten (geplant: {{actual}}).",
     "WEEKLY_AVERAGE": "Die Wochenarbeitszeit liegt über {{limit}} (geplant: {{actual}}). Diese muss im Durchschnitt ausgeglichen werden.",
-    "SUNDAYS_FREE": "Es bleiben nur {{actual}} freie Sonntage im Jahr, vorgesehen sind mindestens {{limit}}."
+    "SUNDAYS_FREE": "Es bleiben nur {{actual}} freie Sonntage im Jahr, vorgesehen sind mindestens {{limit}}.",
+    "OVERLAP_store": "Die Schicht überschneidet sich mit einer Schicht dieser Person am Standort {{storeName}}."
   },
   "severity": {
     "hard": "Verstoß",

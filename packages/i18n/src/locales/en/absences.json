@@ -1,0 +1,84 @@
+{
+  "title": "Absences",
+  "type": {
+    "vacation": "Vacation",
+    "sick": "Sick",
+    "unpaid": "Unpaid leave",
+    "other": "Other absence",
+    "hidden": "Absent"
+  },
+  "status": {
+    "requested": "Requested",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "withdrawn": "Withdrawn",
+    "cancelled": "Cancelled"
+  },
+  "source": {
+    "availability_form": "Availability request",
+    "worker_request": "Requested by the person",
+    "manager": "Recorded by a manager"
+  },
+  "calendar": {
+    "title": "Absence calendar",
+    "empty": "There are no absences in this period.",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "queue": {
+    "title": "Open requests",
+    "empty": "There are no open requests.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "rejectReason": "Reason for rejection (optional)"
+  },
+  "dialog": {
+    "title": "Record absence",
+    "member": "Person",
+    "type": "Type",
+    "from": "From",
+    "to": "To",
+    "note": "Note (optional)",
+    "countedDays_one": "{{count}} day is counted",
+    "countedDays_other": "{{count}} days are counted",
+    "holidaysInside": "Public holidays included: {{holidays}}",
+    "submit": "Record",
+    "request": "Request vacation",
+    "withdraw": "Withdraw request",
+    "cancel": "Cancel absence"
+  },
+  "balance": {
+    "title": "Vacation balance",
+    "allowance": "Allowance",
+    "carriedOver": "Carried over",
+    "carryOverExpires": "Carry-over expires on {{date}}",
+    "taken": "Taken",
+    "planned": "Planned",
+    "requested": "Requested",
+    "remaining": "Remaining",
+    "year": "Year {{year}}"
+  },
+  "adjustments": {
+    "title": "Adjustments",
+    "add": "Add adjustment",
+    "days": "Days",
+    "reason": "Reason",
+    "empty": "There are no adjustments."
+  },
+  "settings": {
+    "title": "Vacation settings",
+    "carryOverDeadline": "Carry-over deadline",
+    "neverExpires": "Never expires",
+    "saved": "The vacation settings were saved."
+  },
+  "warnings": {
+    "BALANCE_NEGATIVE": "The vacation balance will be negative.",
+    "SHIFTS_RELEASED": "Shifts in this period were released."
+  },
+  "reportSick": {
+    "title": "Report sick",
+    "action": "Report sick",
+    "confirm": "Do you want to report sick for the selected period?",
+    "done": "You are reported sick."
+  }
+}

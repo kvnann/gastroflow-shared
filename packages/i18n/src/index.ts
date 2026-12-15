@@ -16,6 +16,10 @@ import deInvitations from './locales/de/invitations.json' with { type: 'json' };
 import deShifts from './locales/de/shifts.json' with { type: 'json' };
 import deScheduling from './locales/de/scheduling.json' with { type: 'json' };
 import deNotifications from './locales/de/notifications.json' with { type: 'json' };
+import deAvailability from './locales/de/availability.json' with { type: 'json' };
+import deAbsences from './locales/de/absences.json' with { type: 'json' };
+import deScheduler from './locales/de/scheduler.json' with { type: 'json' };
+import deHolidays from './locales/de/holidays.json' with { type: 'json' };
 import enAccount from './locales/en/account.json' with { type: 'json' };
 import enAuth from './locales/en/auth.json' with { type: 'json' };
 import enCommon from './locales/en/common.json' with { type: 'json' };
@@ -34,6 +38,10 @@ import enInvitations from './locales/en/invitations.json' with { type: 'json' };
 import enShifts from './locales/en/shifts.json' with { type: 'json' };
 import enScheduling from './locales/en/scheduling.json' with { type: 'json' };
 import enNotifications from './locales/en/notifications.json' with { type: 'json' };
+import enAvailability from './locales/en/availability.json' with { type: 'json' };
+import enAbsences from './locales/en/absences.json' with { type: 'json' };
+import enScheduler from './locales/en/scheduler.json' with { type: 'json' };
+import enHolidays from './locales/en/holidays.json' with { type: 'json' };
 
 /** Languages the product is translated into. */
 export const supportedLocales = ['de', 'en'] as const;
@@ -61,6 +69,10 @@ export const namespaces = [
   'shifts',
   'scheduling',
   'notifications',
+  'availability',
+  'absences',
+  'scheduler',
+  'holidays',
 ] as const;
 export type Namespace = (typeof namespaces)[number];
 
@@ -88,6 +100,10 @@ export const resources = {
     shifts: deShifts,
     scheduling: deScheduling,
     notifications: deNotifications,
+    availability: deAvailability,
+    absences: deAbsences,
+    scheduler: deScheduler,
+    holidays: deHolidays,
   },
   en: {
     common: enCommon,
@@ -108,6 +124,10 @@ export const resources = {
     shifts: enShifts,
     scheduling: enScheduling,
     notifications: enNotifications,
+    availability: enAvailability,
+    absences: enAbsences,
+    scheduler: enScheduler,
+    holidays: enHolidays,
   },
 } satisfies Record<Locale, Record<Namespace, object>>;
 

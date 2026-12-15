@@ -41,5 +41,11 @@
   },
   "vacationMinimum": "Gesetzliches Minimum: {{days}} Tage pro Jahr",
   "perHour": "{{amount}} pro Stunde",
-  "perMonth": "{{amount}} pro Monat"
+  "perMonth": "{{amount}} pro Monat",
+  "workingWeekdays": {
+    "label": "Arbeitstage",
+    "hint": "Wählen Sie genau so viele Wochentage, wie Arbeitstage pro Woche vereinbart sind.",
+    "default": "Standard: die ersten Wochentage ab Montag",
+    "mismatch": "Die Anzahl der Wochentage muss den Arbeitstagen pro Woche entsprechen."
+  }
 }

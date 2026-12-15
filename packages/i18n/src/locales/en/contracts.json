@@ -41,5 +41,11 @@
   },
   "vacationMinimum": "Statutory minimum: {{days}} days per year",
   "perHour": "{{amount}} per hour",
-  "perMonth": "{{amount}} per month"
+  "perMonth": "{{amount}} per month",
+  "workingWeekdays": {
+    "label": "Working days",
+    "hint": "Select exactly as many weekdays as there are working days per week.",
+    "default": "Default: the first weekdays starting Monday",
+    "mismatch": "The number of weekdays must match the working days per week."
+  }
 }

@@ -29,5 +29,15 @@
   "planPublished": {
     "subject": "Neuer Dienstplan für {{storeName}}",
     "body": "Der Dienstplan für {{weeks}} bei {{storeName}} ist veröffentlicht. Ihre Schichten sehen Sie hier: {{link}}"
+  },
+  "availabilityRequested": {
+    "subject": "Neue Verfügbarkeitsabfrage für {{storeName}}",
+    "greeting": "Hallo {{firstName}},",
+    "body": "für {{storeName}} ist eine Verfügbarkeitsabfrage für {{from}} bis {{to}} offen. Bitte tragen Sie Ihre Verfügbarkeit bis {{deadline}} ein: {{link}}"
+  },
+  "availabilityReminder": {
+    "subject": "Erinnerung: Verfügbarkeit für {{storeName}}",
+    "greeting": "Hallo {{firstName}},",
+    "body": "Sie haben Ihre Verfügbarkeit für {{from}} bis {{to}} bei {{storeName}} noch nicht eingetragen. Die Frist endet am {{deadline}}: {{link}}"
   }
 }

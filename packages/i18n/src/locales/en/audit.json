@@ -71,7 +71,8 @@
       "created": "Shift created",
       "updated": "Shift changed",
       "deleted": "Shift deleted",
-      "unassigned_on_leave": "Shift released (person no longer at the store)"
+      "unassigned_on_leave": "Shift released (person no longer at the store)",
+      "unassigned_on_absence": "Shift released (person absent)"
     },
     "shift_plan": {
       "published": "Shift plan published"
@@ -81,6 +82,30 @@
       "approved": "Shift request approved",
       "rejected": "Shift request rejected",
       "withdrawn": "Shift request withdrawn"
+    },
+    "availability_request": {
+      "created": "Availability request created",
+      "updated": "Availability request changed",
+      "closed": "Availability request closed"
+    },
+    "absence": {
+      "requested": "Absence requested",
+      "created": "Absence recorded",
+      "approved": "Absence approved",
+      "rejected": "Absence rejected",
+      "withdrawn": "Absence request withdrawn",
+      "cancelled": "Absence cancelled"
+    },
+    "vacation_adjustment": {
+      "created": "Vacation adjustment recorded"
+    },
+    "vacation_settings": {
+      "updated": "Vacation settings changed"
+    },
+    "schedule_run": {
+      "started": "Shift plan generation started",
+      "applied": "Shift plan applied",
+      "cancelled": "Shift plan generation cancelled"
     }
   },
   "loadMore": "Load more"

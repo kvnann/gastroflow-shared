@@ -12,6 +12,10 @@
     "pendingClaims": "Pending shift requests",
     "noShiftsToday": "No shifts are planned for today.",
     "noOpenShifts": "There are no open shifts.",
-    "noPendingClaims": "There are no pending shift requests."
+    "noPendingClaims": "There are no pending shift requests.",
+    "pendingAbsences": "Pending absence requests",
+    "openAvailabilityRequest": "Open availability request",
+    "noPendingAbsences": "There are no pending absence requests.",
+    "noOpenAvailabilityRequest": "No availability request is open."
   }
 }

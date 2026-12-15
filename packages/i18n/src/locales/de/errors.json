@@ -33,5 +33,16 @@
   "SHIFT_ALREADY_TAKEN": "Diese Schicht wurde bereits vergeben.",
   "CLAIM_NOT_PENDING": "Die Anfrage wurde bereits bearbeitet.",
   "PLAN_HAS_VIOLATIONS": "Der Dienstplan enthält Schichten, die gegen Arbeitszeitvorschriften verstoßen.",
-  "ASSIGNEE_NOT_IN_STORE": "Diese Person gehört nicht zu diesem Standort."
+  "ASSIGNEE_NOT_IN_STORE": "Diese Person gehört nicht zu diesem Standort.",
+  "AVAILABILITY_REQUEST_CLOSED": "Die Verfügbarkeitsabfrage ist geschlossen.",
+  "AVAILABILITY_REQUEST_OPEN": "Für diesen Zeitraum ist bereits eine Verfügbarkeitsabfrage offen.",
+  "AVAILABILITY_PERIOD_OVERLAP": "Der Zeitraum überschneidet sich mit einer anderen Verfügbarkeitsabfrage.",
+  "ABSENCE_OVERLAP": "In diesem Zeitraum besteht bereits eine Abwesenheit.",
+  "ABSENCE_NOT_PENDING": "Der Antrag wurde bereits bearbeitet.",
+  "ABSENCE_EMPTY": "Im gewählten Zeitraum liegen keine anrechenbaren Tage.",
+  "VACATION_BALANCE_EXCEEDED": "Der Urlaubsanspruch reicht für diesen Zeitraum nicht aus.",
+  "MEMBER_ABSENT": "Diese Person ist an diesem Tag abwesend.",
+  "SCHEDULE_RUN_ACTIVE": "Für diesen Standort läuft bereits eine Dienstplanerstellung.",
+  "PLAN_ALREADY_PUBLISHED": "Der Dienstplan für diesen Zeitraum ist bereits veröffentlicht.",
+  "SCHEDULER_UNAVAILABLE": "Die Dienstplanerstellung ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut."
 }
