@@ -114,7 +114,11 @@ export type CancelAbsenceRequest = z.input<typeof cancelAbsenceRequestSchema>;
 
 export const withdrawAbsenceRequestSchema = z.object({ version: z.number().int().min(1) });
 
-export const absenceWarningSchema = z.enum(['BALANCE_NEGATIVE', 'SHIFTS_RELEASED']);
+export const absenceWarningSchema = z.enum([
+  'BALANCE_NEGATIVE',
+  'SHIFTS_RELEASED',
+  'VACATION_RECOUNTED',
+]);
 export type AbsenceWarning = z.output<typeof absenceWarningSchema>;
 
 export const absenceWriteResultSchema = z.object({

@@ -73,7 +73,8 @@
   },
   "warnings": {
     "BALANCE_NEGATIVE": "The vacation balance will be negative.",
-    "SHIFTS_RELEASED": "Shifts in this period were released."
+    "SHIFTS_RELEASED": "Shifts in this period were released.",
+    "VACATION_RECOUNTED": "Approved vacation was recounted because of sick days."
   },
   "reportSick": {
     "title": "Report sick",

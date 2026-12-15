@@ -1,5 +1,14 @@
 # @kvnann/gastroflow-i18n
 
+## 0.9.1
+
+### Patch Changes
+
+- Additions found while building the Phase 3 API.
+
+  - contracts: audit actions `absence.vacation_recounted`, `schedule_run.failed`, `schedule_run.expired`; absence warning `VACATION_RECOUNTED`; optional `version` when submitting an availability response.
+  - i18n: German and English texts for the new audit actions and warning.
+
 ## 0.9.0
 
 ### Minor Changes

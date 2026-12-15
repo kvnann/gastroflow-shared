@@ -73,7 +73,8 @@
   },
   "warnings": {
     "BALANCE_NEGATIVE": "Das Urlaubskonto wird negativ.",
-    "SHIFTS_RELEASED": "Schichten in diesem Zeitraum wurden freigegeben."
+    "SHIFTS_RELEASED": "Schichten in diesem Zeitraum wurden freigegeben.",
+    "VACATION_RECOUNTED": "Genehmigter Urlaub wurde wegen Krankheitstagen neu berechnet."
   },
   "reportSick": {
     "title": "Krank melden",
