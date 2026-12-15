@@ -94,7 +94,8 @@
       "approved": "Absence approved",
       "rejected": "Absence rejected",
       "withdrawn": "Absence request withdrawn",
-      "cancelled": "Absence cancelled"
+      "cancelled": "Absence cancelled",
+      "vacation_recounted": "Vacation recounted after sick days"
     },
     "vacation_adjustment": {
       "created": "Vacation adjustment recorded"
@@ -105,7 +106,9 @@
     "schedule_run": {
       "started": "Shift plan generation started",
       "applied": "Shift plan applied",
-      "cancelled": "Shift plan generation cancelled"
+      "cancelled": "Shift plan generation cancelled",
+      "failed": "Shift plan generation failed",
+      "expired": "Shift plan generation timed out"
     }
   },
   "loadMore": "Load more"

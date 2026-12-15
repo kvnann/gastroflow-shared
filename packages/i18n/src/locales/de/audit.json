@@ -94,7 +94,8 @@
       "approved": "Abwesenheit genehmigt",
       "rejected": "Abwesenheit abgelehnt",
       "withdrawn": "Abwesenheitsantrag zurückgezogen",
-      "cancelled": "Abwesenheit storniert"
+      "cancelled": "Abwesenheit storniert",
+      "vacation_recounted": "Urlaub wegen Krankheitstagen neu berechnet"
     },
     "vacation_adjustment": {
       "created": "Urlaubskorrektur erfasst"
@@ -105,7 +106,9 @@
     "schedule_run": {
       "started": "Dienstplanerstellung gestartet",
       "applied": "Dienstplan übernommen",
-      "cancelled": "Dienstplanerstellung abgebrochen"
+      "cancelled": "Dienstplanerstellung abgebrochen",
+      "failed": "Dienstplanerstellung fehlgeschlagen",
+      "expired": "Dienstplanerstellung abgebrochen (Zeitüberschreitung)"
     }
   },
   "loadMore": "Mehr laden"

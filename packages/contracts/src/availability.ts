@@ -99,6 +99,7 @@ export const submitAvailabilityRequestSchema = z.object({
       error: 'each date may appear once',
     }),
   note: noteSchema.nullable(),
+  version: z.number().int().min(1).optional(),
 });
 export type SubmitAvailabilityRequest = z.input<typeof submitAvailabilityRequestSchema>;
 

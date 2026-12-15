@@ -128,3 +128,10 @@ describe('regions and errors', () => {
     expect(endpoints.me.submitAvailability.method).toBe('PUT');
   });
 });
+
+test('submitting availability accepts an optional version', () => {
+  const base = { days: [], note: null };
+  expect(submitAvailabilityRequestSchema.safeParse(base).success).toBe(true);
+  expect(submitAvailabilityRequestSchema.safeParse({ ...base, version: 3 }).success).toBe(true);
+  expect(submitAvailabilityRequestSchema.safeParse({ ...base, version: 0 }).success).toBe(false);
+});
