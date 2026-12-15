@@ -12,8 +12,20 @@ describe('color contrast', () => {
     ['success', 'bg'],
     ['text', 'openShift'],
     ['textMuted', 'surface'],
+    ['ownShiftText', 'ownShift'],
   ])('%s on %s meets WCAG AA', (fg, bg) => {
     expect(contrastRatio(tokens.color[fg], tokens.color[bg])).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe('page background contrast', () => {
+  test.each([
+    ['header text on the glow', tokens.page.onGlow, tokens.page.glow],
+    ['header text on the gradient top', tokens.page.onGlow, tokens.page.gradientTop],
+    ['muted text on the base', tokens.color.textMuted, tokens.page.base],
+    ['muted text on the soft gradient', tokens.color.textMuted, tokens.page.soft],
+  ])('%s meets WCAG AA', (_, fg, bg) => {
+    expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });
 });
 
@@ -47,11 +59,11 @@ describe('contrastRatio', () => {
 describe('toCssVariables', () => {
   test('emits colors, spacing and layout as custom properties', () => {
     const css = toCssVariables();
-    expect(css).toContain('--gf-color-primary:#1F6F5C;');
+    expect(css).toContain('--gf-color-primary:#000F47;');
     expect(css).toContain('--gf-color-text-muted:#475467;');
     expect(css).toContain('--gf-space-4:16px;');
     expect(css).toContain('--gf-layout-sidebar-collapsed:64px;');
-    expect(css).toContain('--gf-color-text:#000F47;');
+    expect(css).toContain('--gf-color-text:#101828;');
     expect(css).toContain('--gf-radius-button:12px;');
   });
 
@@ -60,7 +72,7 @@ describe('toCssVariables', () => {
     expect(css).toContain('--gf-font-weight-medium:500;');
     expect(css).toContain('--gf-font-size-md:16px;');
     expect(css).toContain('--gf-font-family:Inter, system-ui, sans-serif;');
-    expect(css).toContain('--gf-shadow-sm:0 1px 2px rgba(0, 15, 71, 0.05);');
+    expect(css).toContain('--gf-shadow-sm:0 1px 2px rgba(16, 24, 40, 0.05);');
   });
 
   test('is a single :root rule', () => {
