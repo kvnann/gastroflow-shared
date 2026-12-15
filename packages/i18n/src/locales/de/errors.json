@@ -35,7 +35,7 @@
   "PLAN_HAS_VIOLATIONS": "Der Dienstplan enthält Schichten, die gegen Arbeitszeitvorschriften verstoßen.",
   "ASSIGNEE_NOT_IN_STORE": "Diese Person gehört nicht zu diesem Standort.",
   "AVAILABILITY_REQUEST_CLOSED": "Die Verfügbarkeitsabfrage ist geschlossen.",
-  "AVAILABILITY_REQUEST_OPEN": "Für diesen Zeitraum ist bereits eine Verfügbarkeitsabfrage offen.",
+  "AVAILABILITY_REQUEST_OPEN": "Die Verfügbarkeitsabfrage ist noch offen. Schließen Sie sie, bevor Sie den Dienstplan erstellen.",
   "AVAILABILITY_PERIOD_OVERLAP": "Der Zeitraum überschneidet sich mit einer anderen Verfügbarkeitsabfrage.",
   "ABSENCE_OVERLAP": "In diesem Zeitraum besteht bereits eine Abwesenheit.",
   "ABSENCE_NOT_PENDING": "Der Antrag wurde bereits bearbeitet.",

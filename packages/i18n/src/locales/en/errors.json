@@ -35,7 +35,7 @@
   "PLAN_HAS_VIOLATIONS": "The shift plan contains shifts that break working time rules.",
   "ASSIGNEE_NOT_IN_STORE": "This person does not belong to this location.",
   "AVAILABILITY_REQUEST_CLOSED": "The availability request is closed.",
-  "AVAILABILITY_REQUEST_OPEN": "An availability request is already open for this period.",
+  "AVAILABILITY_REQUEST_OPEN": "The availability request is still open. Close it before generating the shift plan.",
   "AVAILABILITY_PERIOD_OVERLAP": "The period overlaps with another availability request.",
   "ABSENCE_OVERLAP": "There is already an absence in this period.",
   "ABSENCE_NOT_PENDING": "This request has already been decided.",

@@ -55,7 +55,7 @@
     "absence": {
       "requested": {
         "title": "New absence request in {{storeName}}",
-        "body": "{{memberName}} requested {{type}} from {{from}} to {{to}}."
+        "body": "New request from {{memberName}}: {{type}}, {{from}} to {{to}}."
       },
       "approved": {
         "title": "Absence approved",

@@ -55,7 +55,7 @@
     "absence": {
       "requested": {
         "title": "Neuer Abwesenheitsantrag in {{storeName}}",
-        "body": "{{memberName}} hat {{type}} von {{from}} bis {{to}} beantragt."
+        "body": "Neuer Antrag von {{memberName}}: {{type}}, {{from}} bis {{to}}."
       },
       "approved": {
         "title": "Abwesenheit genehmigt",
@@ -68,7 +68,7 @@
       },
       "recorded": {
         "title": "Abwesenheit erfasst",
-        "body": "Für Sie wurde {{type}} von {{from}} bis {{to}} erfasst."
+        "body": "Für Sie wurde eine Abwesenheit erfasst ({{type}}, {{from}} bis {{to}})."
       },
       "cancelled": {
         "title": "Abwesenheit storniert",

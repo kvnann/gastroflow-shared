@@ -38,8 +38,8 @@
     "droppedAssignments": "Verworfene Zuweisungen",
     "apply": "Übernehmen",
     "discard": "Verwerfen",
-    "missing_one": "{{count}} fehlen",
-    "missing_other": "{{count}} fehlen"
+    "missing_one": "{{count}} fehlt",
+    "missing_other": "{{count}} fehlt"
   },
   "errors": {
     "INVALID_REQUEST": "Die Anfrage an die Dienstplanung war ungültig.",
