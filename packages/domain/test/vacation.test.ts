@@ -179,6 +179,12 @@ test('leaver in the first half is pro-rated', () => {
   expect(entitlement({ employmentEnd: '2026-06-30' }).halfDays).toBe(25);
 });
 
+test('statutory pro-rata of a minor rounds an exact half day up', () => {
+  expect(entitlement({ employmentEnd: '2026-06-30', birthDate: '2010-06-01' })).toMatchObject({
+    statutoryHalfDays: 26,
+  });
+});
+
 test('leaver in the second half keeps the full minimum', () => {
   expect(entitlement({ employmentEnd: '2026-07-31' }).halfDays).toBe(40);
 });

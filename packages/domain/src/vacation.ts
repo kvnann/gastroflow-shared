@@ -139,9 +139,12 @@ function contractOn(
  * Rounds a sum of twelfths (half-days times months) to half-days: a fraction of a day of at least
  * 0.5 rounds up to a whole day (BUrlG §5(2)), a smaller one up to the next half-day.
  */
-function roundTwelfths(twelfthsOfHalfDays: number): number {
+function roundTwelfths(twelfthsOfHalfDays: number, exactHalfRoundsUp = false): number {
   const halfDays = twelfthsOfHalfDays / 12;
-  if (Number.isInteger(halfDays)) return halfDays;
+  if (Number.isInteger(halfDays)) {
+    // An exact half day is only kept for contractual days; BUrlG §5(2) rounds the statutory part up.
+    return exactHalfRoundsUp && halfDays % 2 === 1 ? halfDays + 1 : halfDays;
+  }
   const days = halfDays / 2;
   const fraction = days - Math.floor(days);
   return fraction > 0.5 ? 2 * Math.ceil(days) : 2 * Math.floor(days) + 1;
@@ -205,7 +208,7 @@ export function vacationEntitlement(input: {
     }
   }
   const contractualHalfDays = roundTwelfths(contractualTwelfths);
-  const proRataStatutory = roundTwelfths(statutoryTwelfths);
+  const proRataStatutory = roundTwelfths(statutoryTwelfths, true);
 
   const waitingEnd = addDays(addMonths(employmentStart, rules.waitingPeriodMonths), -1);
   const leavesInYear = employmentEnd !== null && employmentEnd < yearEnd;
