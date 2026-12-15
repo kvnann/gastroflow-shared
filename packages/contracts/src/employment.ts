@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { droppingUnknown } from './forward-compatible.js';
 import { isoDateSchema, moneyCentsSchema, uuidSchema } from './primitives.js';
+import { weekdaySchema } from './scheduling.js';
 
 export const employmentTypeSchema = z.enum([
   'full_time',
@@ -22,6 +23,8 @@ const contractFieldsSchema = z.object({
   validFrom: isoDateSchema,
   weeklyMinutes: z.number().int().min(0).max(3600),
   workingDaysPerWeek: z.number().int().min(1).max(6),
+  /** ISO weekdays the worker is contracted for; `null` means the first `workingDaysPerWeek` weekdays. */
+  workingWeekdays: z.array(weekdaySchema).min(1).max(6).nullable().default(null),
   payType: payTypeSchema,
   hourlyRateCents: moneyCentsSchema.nullable(),
   monthlySalaryCents: moneyCentsSchema.nullable(),
@@ -43,6 +46,14 @@ export const createContractRequestSchema = contractFieldsSchema.superRefine((c, 
   const need = (ok: boolean, path: keyof typeof c, message: string): void => {
     if (!ok) ctx.addIssue({ code: 'custom', path: [path], message });
   };
+  if (c.workingWeekdays !== null) {
+    need(
+      new Set(c.workingWeekdays).size === c.workingWeekdays.length &&
+        c.workingWeekdays.length === c.workingDaysPerWeek,
+      'workingWeekdays',
+      'must be unique and as many as workingDaysPerWeek',
+    );
+  }
   if (c.payType === 'hourly') {
     need(c.hourlyRateCents !== null, 'hourlyRateCents', 'required for hourly pay');
     need(c.monthlySalaryCents === null, 'monthlySalaryCents', 'not allowed for hourly pay');

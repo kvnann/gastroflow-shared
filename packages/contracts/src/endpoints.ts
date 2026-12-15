@@ -98,6 +98,37 @@ import {
   staffingRequirementSchema,
 } from './scheduling.js';
 
+import {
+  absenceListQuerySchema,
+  absenceListSchema,
+  absenceWriteResultSchema,
+  approveAbsenceRequestSchema,
+  cancelAbsenceRequestSchema,
+  createAbsenceRequestSchema,
+  createVacationAdjustmentRequestSchema,
+  publicHolidayListSchema,
+  publicHolidayQuerySchema,
+  rejectAbsenceRequestSchema,
+  requestAbsenceSchema,
+  vacationAdjustmentSchema,
+  vacationBalanceSchema,
+  vacationSettingsSchema,
+  withdrawAbsenceRequestSchema,
+  yearQuerySchema,
+  absenceSchema,
+} from './absences.js';
+import {
+  availabilityOverviewSchema,
+  availabilityRequestListQuerySchema,
+  availabilityRequestSchema,
+  availabilityResponseSchema,
+  closeAvailabilityRequestSchema,
+  createAvailabilityRequestSchema,
+  myAvailabilityRequestSchema,
+  submitAvailabilityRequestSchema,
+  updateAvailabilityRequestSchema,
+} from './availability.js';
+
 const empty = z.object({});
 const businessParams = z.object({ businessId: uuidSchema });
 const memberParams = z.object({ businessId: uuidSchema, memberId: uuidSchema });
@@ -111,6 +142,17 @@ const platformBusinessParams = z.object({ businessId: uuidSchema });
 const storeParams = z.object({ businessId: uuidSchema, storeId: uuidSchema });
 const shiftParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, shiftId: uuidSchema });
 const planParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, planId: uuidSchema });
+const availabilityRequestParams = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema,
+  requestId: uuidSchema,
+});
+const absenceParams = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema,
+  absenceId: uuidSchema,
+});
+const myAbsenceParams = z.object({ businessId: uuidSchema, absenceId: uuidSchema });
 const claimParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, claimId: uuidSchema });
 const staffingExceptionParams = z.object({
   businessId: uuidSchema,
@@ -227,6 +269,53 @@ export const endpoints = {
       params: businessParams,
       query: myShiftsQuerySchema,
       response: z.array(myShiftSchema),
+    }),
+    availabilityRequests: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/me/availability-requests',
+      auth: 'user',
+      params: businessParams,
+      response: z.array(myAvailabilityRequestSchema),
+    }),
+    submitAvailability: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/stores/:storeId/availability-requests/:requestId/my-response',
+      auth: 'user',
+      params: availabilityRequestParams,
+      body: submitAvailabilityRequestSchema,
+      response: availabilityResponseSchema,
+    }),
+    absences: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/me/absences',
+      auth: 'user',
+      params: businessParams,
+      query: yearQuerySchema,
+      response: absenceListSchema,
+    }),
+    requestAbsence: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/me/absences',
+      auth: 'user',
+      params: businessParams,
+      body: requestAbsenceSchema,
+      response: absenceSchema,
+    }),
+    withdrawAbsence: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/me/absences/:absenceId/withdraw',
+      auth: 'user',
+      params: myAbsenceParams,
+      body: withdrawAbsenceRequestSchema,
+      response: absenceSchema,
+    }),
+    vacationBalance: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/me/vacation-balance',
+      auth: 'user',
+      params: businessParams,
+      query: yearQuerySchema,
+      response: vacationBalanceSchema,
     }),
   },
   businesses: {
@@ -632,6 +721,142 @@ export const endpoints = {
       auth: 'user',
       params: claimParams,
       response: shiftClaimSchema,
+    }),
+  },
+  availabilityRequests: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/availability-requests',
+      auth: 'user',
+      params: storeParams,
+      query: availabilityRequestListQuerySchema,
+      response: z.array(availabilityRequestSchema),
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/availability-requests',
+      auth: 'user',
+      params: storeParams,
+      body: createAvailabilityRequestSchema,
+      response: availabilityRequestSchema,
+    }),
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/availability-requests/:requestId',
+      auth: 'user',
+      params: availabilityRequestParams,
+      response: availabilityOverviewSchema,
+    }),
+    update: defineEndpoint({
+      method: 'PATCH',
+      path: '/v1/businesses/:businessId/stores/:storeId/availability-requests/:requestId',
+      auth: 'user',
+      params: availabilityRequestParams,
+      body: updateAvailabilityRequestSchema,
+      response: availabilityRequestSchema,
+    }),
+    close: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/availability-requests/:requestId/close',
+      auth: 'user',
+      params: availabilityRequestParams,
+      body: closeAvailabilityRequestSchema,
+      response: availabilityRequestSchema,
+    }),
+  },
+  absences: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/absences',
+      auth: 'user',
+      params: storeParams,
+      query: absenceListQuerySchema,
+      response: absenceListSchema,
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/absences',
+      auth: 'user',
+      params: storeParams,
+      body: createAbsenceRequestSchema,
+      response: absenceWriteResultSchema,
+    }),
+    approve: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/absences/:absenceId/approve',
+      auth: 'user',
+      params: absenceParams,
+      body: approveAbsenceRequestSchema,
+      response: absenceWriteResultSchema,
+    }),
+    reject: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/absences/:absenceId/reject',
+      auth: 'user',
+      params: absenceParams,
+      body: rejectAbsenceRequestSchema,
+      response: absenceWriteResultSchema,
+    }),
+    cancel: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/absences/:absenceId/cancel',
+      auth: 'user',
+      params: absenceParams,
+      body: cancelAbsenceRequestSchema,
+      response: absenceWriteResultSchema,
+    }),
+  },
+  vacationBalances: {
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/members/:memberId/vacation-balance',
+      auth: 'user',
+      params: memberStoreParams,
+      query: yearQuerySchema,
+      response: vacationBalanceSchema,
+    }),
+  },
+  vacationAdjustments: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/members/:memberId/vacation-adjustments',
+      auth: 'user',
+      params: memberStoreParams,
+      response: z.array(vacationAdjustmentSchema),
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/members/:memberId/vacation-adjustments',
+      auth: 'user',
+      params: memberStoreParams,
+      body: createVacationAdjustmentRequestSchema,
+      response: vacationAdjustmentSchema,
+    }),
+  },
+  vacationSettings: {
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/vacation-settings',
+      auth: 'user',
+      params: businessParams,
+      response: vacationSettingsSchema,
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/vacation-settings',
+      auth: 'user',
+      params: businessParams,
+      body: vacationSettingsSchema,
+      response: vacationSettingsSchema,
+    }),
+  },
+  publicHolidays: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/public-holidays',
+      auth: 'user',
+      query: publicHolidayQuerySchema,
+      response: publicHolidayListSchema,
     }),
   },
   notifications: {

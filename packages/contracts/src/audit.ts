@@ -39,6 +39,21 @@ export const auditActions = [
   'shift_claim.rejected',
   'shift_claim.withdrawn',
   'shift.unassigned_on_leave',
+  'availability_request.created',
+  'availability_request.updated',
+  'availability_request.closed',
+  'absence.requested',
+  'absence.created',
+  'absence.approved',
+  'absence.rejected',
+  'absence.withdrawn',
+  'absence.cancelled',
+  'vacation_adjustment.created',
+  'vacation_settings.updated',
+  'schedule_run.started',
+  'schedule_run.applied',
+  'schedule_run.cancelled',
+  'shift.unassigned_on_absence',
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 

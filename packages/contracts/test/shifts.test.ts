@@ -140,7 +140,7 @@ describe('violations and errors', () => {
       expect(apiErrorSchema.parse({ code, message: '' }).code).toBe(code);
   });
   test('new audit actions are listed', () => {
-    expect(auditActions.slice(-13)).toEqual([
+    expect(auditActions.slice(-28, -15)).toEqual([
       'scheduling_settings.updated',
       'staffing_requirements.replaced',
       'staffing_exception.set',
