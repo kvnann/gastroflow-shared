@@ -165,7 +165,8 @@ export const scheduleRequestSchema = z.object({
   workers: z.array(workerSchema).max(200),
   options: z.object({
     timeLimitSeconds: z.number().int().min(5).max(60),
-    randomSeed: minutes,
+    // OR-Tools takes a 32-bit seed.
+    randomSeed: minutes.max(2147483647),
   }),
 });
 export type ScheduleRequest = z.output<typeof scheduleRequestSchema>;

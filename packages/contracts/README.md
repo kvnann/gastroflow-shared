@@ -50,6 +50,16 @@ validates its own result against `schedule-result.v1.json` before sending it.
 
 The expected values come from the TypeScript implementation in `@kvnann/gastroflow-domain`.
 
+## Rules the JSON Schema files cannot express
+
+`z.toJSONSchema` drops refinements, so the published schema files only check shapes and patterns.
+The solver must enforce these rules itself (the Zod contract does, in the backend):
+
+- `period.from` is a Monday, `period.to` a Sunday, and the period spans 7 to 42 days (1 to 6 weeks).
+- `demand` has exactly one entry per date of the period, in ascending date order.
+- `months` lists every calendar month the period touches.
+- A result with `status: 'error'` carries a non-null `error`; any other status carries `error: null`.
+
 ## Notes on validation
 
 - Staffing windows are checked for overlap within one weekday only; a window that ends after

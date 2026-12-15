@@ -69,7 +69,7 @@ jobs:
       - uses: changesets/action@v2.1.2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          version: pnpm version-packages
+          version-script: pnpm version-packages
           publish-script: pnpm release
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

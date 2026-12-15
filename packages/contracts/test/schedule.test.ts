@@ -104,6 +104,15 @@ describe('scheduleRequestSchema', () => {
       ).toBe(false);
     }
   });
+  test('randomSeed is capped at the 32-bit maximum', () => {
+    const withSeed = (randomSeed: number): boolean =>
+      scheduleRequestSchema.safeParse({
+        ...request(),
+        options: { timeLimitSeconds: 30, randomSeed },
+      }).success;
+    expect(withSeed(2147483647)).toBe(true);
+    expect(withSeed(2147483648)).toBe(false);
+  });
   test('headcount is bounded to 1-50', () => {
     const bad = request();
     bad.demand = [
