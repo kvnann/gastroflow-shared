@@ -1,0 +1,94 @@
+{
+  "title": "Payroll",
+  "run": "Payroll run",
+  "status": {
+    "draft": "Draft",
+    "finalized": "Finalized",
+    "exported": "Exported",
+    "superseded": "Superseded",
+    "discarded": "Discarded"
+  },
+  "components": {
+    "base": "Base pay",
+    "salary": "Salary",
+    "extra_hours": "Extra hours",
+    "vacation_credit": "Vacation",
+    "sick_credit": "Sick leave",
+    "holiday_credit": "Public holiday",
+    "other_paid_credit": "Other paid absence",
+    "surcharge": "Surcharge"
+  },
+  "surchargeKinds": {
+    "night": "Night surcharge",
+    "sunday": "Sunday surcharge",
+    "holiday": "Public holiday surcharge",
+    "special_day": "Special day"
+  },
+  "credits": {
+    "vacation": "Vacation",
+    "sick": "Sick leave",
+    "holiday": "Public holiday",
+    "other_paid": "Other paid absence"
+  },
+  "creditSource": {
+    "shift": "from shift",
+    "average": "from daily average"
+  },
+  "warnings": {
+    "UNPLANNED_PENDING": "{{minutes}} unplanned minutes are still undecided and are not paid.",
+    "OPEN_ENTRY": "Clock-out missing on these days: {{dates}}. The time is not paid.",
+    "MISSING_BREAK": "Break missing on these days: {{dates}}.",
+    "ENTRY_AFTER_LOCK": "Recorded after the month was closed on these days: {{dates}}.",
+    "NO_CONTRACT": "No contract on these days: {{dates}}. The time is not paid.",
+    "BELOW_MINIMUM_WAGE": "The hourly wage of {{rate}} is below the minimum wage of {{minimum}}.",
+    "MINIJOB_CAP_EXCEEDED": "The mini-job limit is exceeded.",
+    "CONTRACT_HOURS_NOT_MET": "The contract hours are missed by {{difference}}.",
+    "SICK_PAY_LIMIT_REACHED": "Continued pay ends after {{date}}.",
+    "SICK_IN_WAITING_PERIOD": "Sick in the first four weeks of employment on these days: {{dates}}.",
+    "WORKED_DURING_ABSENCE": "Worked despite an absence on these days: {{dates}}.",
+    "VACATION_DAYS_ADJUSTED": "The vacation days of this absence were recounted.",
+    "NO_SURCHARGE_BASE": "The hourly wage for surcharges is missing; surcharges are set to 0.",
+    "OTHER_STORE_MONTH_OPEN": "The month is not closed yet in another store."
+  },
+  "formats": {
+    "csv": "CSV",
+    "pdf": "PDF",
+    "datev": "DATEV"
+  },
+  "columns": {
+    "planned": "Planned",
+    "worked": "Worked",
+    "paid": "Paid",
+    "unplannedApproved": "Unplanned approved",
+    "unplannedPending": "Unplanned pending",
+    "surcharges": "Surcharges",
+    "credits": "Credits",
+    "target": "Target",
+    "difference": "Difference",
+    "gross": "Gross",
+    "taxFree": "tax-free (info)"
+  },
+  "actions": {
+    "calculate": "Calculate",
+    "recalculate": "Recalculate",
+    "finalize": "Finalize",
+    "correction": "Create correction run"
+  },
+  "finalizeConfirm": "After finalizing, the numbers of this run no longer change. Later corrections need a correction run.",
+  "stale": "The inputs changed after the calculation.",
+  "monthNotLocked": "The month is not closed yet. A payroll run is possible from {{date}}.",
+  "noRules": "No surcharges are set up for this store.",
+  "surcharges": {
+    "title": "Surcharges",
+    "applyPreset": "Apply German template (§ 3b EStG)",
+    "presetNote": "Percentages are contractual; the template matches the tax-free maximum rates."
+  },
+  "datev": {
+    "consultantNumber": "Consultant number",
+    "clientNumber": "Client number",
+    "wageType": "Wage type",
+    "transfer": "Transfer as hours/amount",
+    "personnelNumber": "Personnel number",
+    "notice": "The DATEV file is generated according to the publicly described LODAS ASCII import interface. It has not yet been confirmed by a test import by your tax advisor and is not DATEV-certified."
+  }
+}

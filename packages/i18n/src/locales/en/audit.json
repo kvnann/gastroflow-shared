@@ -124,6 +124,23 @@
     },
     "time_tracking_settings": {
       "updated": "Time tracking settings changed"
+    },
+    "surcharge_rules": {
+      "replaced": "Surcharges changed"
+    },
+    "payroll_settings": {
+      "updated": "Payroll settings changed"
+    },
+    "payroll_personnel_numbers": {
+      "updated": "Personnel numbers changed"
+    },
+    "payroll_run": {
+      "calculated": "Payroll run calculated",
+      "finalized": "Payroll run finalized"
+    },
+    "payroll_export": {
+      "created": "Payroll export created",
+      "downloaded": "Payroll export downloaded"
     }
   },
   "loadMore": "Load more"

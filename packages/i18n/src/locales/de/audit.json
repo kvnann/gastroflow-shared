@@ -124,6 +124,23 @@
     },
     "time_tracking_settings": {
       "updated": "Einstellungen der Zeiterfassung geändert"
+    },
+    "surcharge_rules": {
+      "replaced": "Zuschläge geändert"
+    },
+    "payroll_settings": {
+      "updated": "Lohneinstellungen geändert"
+    },
+    "payroll_personnel_numbers": {
+      "updated": "Personalnummern geändert"
+    },
+    "payroll_run": {
+      "calculated": "Lohnlauf berechnet",
+      "finalized": "Lohnlauf abgeschlossen"
+    },
+    "payroll_export": {
+      "created": "Lohnexport erstellt",
+      "downloaded": "Lohnexport heruntergeladen"
     }
   },
   "loadMore": "Mehr laden"

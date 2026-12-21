@@ -1,5 +1,16 @@
 # @kvnann/gastroflow-contracts
 
+## 0.11.0
+
+### Minor Changes
+
+- Payroll: versioned payroll rule set, surcharge minutes by clock time, `calculatePayroll` for gross pay per worker and store, payroll contracts (surcharge rules, runs, lines, exports, summary, settings, personnel numbers) and texts.
+
+### Patch Changes
+
+- Updated dependencies
+  - @kvnann/gastroflow-domain@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes

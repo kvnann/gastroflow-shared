@@ -9,3 +9,6 @@ export * from './vacation-rule-sets.js';
 export * from './vacation.js';
 export * from './time-recording-rule-sets.js';
 export * from './time-tracking.js';
+export * from './payroll-rule-sets.js';
+export * from './payroll-surcharges.js';
+export * from './payroll.js';

@@ -52,5 +52,14 @@
   "KIOSK_NOT_STORE_MEMBER": "This person is not assigned to this store.",
   "MONTH_LOCKED": "This month is closed.",
   "TIME_ENTRY_OVERLAP": "The times overlap with another entry.",
-  "UNPLANNED_NOT_PENDING": "The unplanned time has already been decided."
+  "UNPLANNED_NOT_PENDING": "The unplanned time has already been decided.",
+  "PAYROLL_MONTH_NOT_LOCKED": "The month is not closed yet.",
+  "PAYROLL_RUN_NOT_DRAFT": "This payroll run is no longer a draft.",
+  "PAYROLL_RUN_NOT_FINAL": "This payroll run is not finalized yet.",
+  "PAYROLL_INPUTS_CHANGED": "The inputs have changed. Please recalculate the payroll run.",
+  "PAYROLL_RULES_MISSING": "No surcharges are set up for this store.",
+  "PAYROLL_DATEV_NOT_CONFIGURED": "The DATEV settings are incomplete.",
+  "PAYROLL_PERSONNEL_NUMBER_MISSING": "Some team members have no personnel number.",
+  "PAYROLL_WAGE_TYPE_MISSING": "Some pay components have no wage type.",
+  "PERSONNEL_NUMBER_TAKEN": "This personnel number is already in use."
 }

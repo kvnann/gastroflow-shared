@@ -64,6 +64,13 @@ export const auditActions = [
   'unplanned_time.approved',
   'unplanned_time.rejected',
   'time_tracking_settings.updated',
+  'surcharge_rules.replaced',
+  'payroll_settings.updated',
+  'payroll_personnel_numbers.updated',
+  'payroll_run.calculated',
+  'payroll_run.finalized',
+  'payroll_export.created',
+  'payroll_export.downloaded',
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 

@@ -1,0 +1,94 @@
+{
+  "title": "Lohnabrechnung",
+  "run": "Lohnlauf",
+  "status": {
+    "draft": "Entwurf",
+    "finalized": "abgeschlossen",
+    "exported": "exportiert",
+    "superseded": "ersetzt",
+    "discarded": "verworfen"
+  },
+  "components": {
+    "base": "Grundlohn",
+    "salary": "Gehalt",
+    "extra_hours": "Mehrstunden",
+    "vacation_credit": "Urlaub",
+    "sick_credit": "Krankheit",
+    "holiday_credit": "Feiertag",
+    "other_paid_credit": "Sonstige bezahlte Abwesenheit",
+    "surcharge": "Zuschlag"
+  },
+  "surchargeKinds": {
+    "night": "Nachtzuschlag",
+    "sunday": "Sonntagszuschlag",
+    "holiday": "Feiertagszuschlag",
+    "special_day": "Sondertag"
+  },
+  "credits": {
+    "vacation": "Urlaub",
+    "sick": "Krankheit",
+    "holiday": "Feiertag",
+    "other_paid": "Sonstige bezahlte Abwesenheit"
+  },
+  "creditSource": {
+    "shift": "nach Schicht",
+    "average": "nach Tagesdurchschnitt"
+  },
+  "warnings": {
+    "UNPLANNED_PENDING": "{{minutes}} ungeplante Minuten sind noch nicht entschieden und werden nicht bezahlt.",
+    "OPEN_ENTRY": "Ausstempeln fehlt an folgenden Tagen: {{dates}}. Die Zeit wird nicht bezahlt.",
+    "MISSING_BREAK": "Pause fehlt an folgenden Tagen: {{dates}}.",
+    "ENTRY_AFTER_LOCK": "Nach Monatsabschluss erfasst an folgenden Tagen: {{dates}}.",
+    "NO_CONTRACT": "Kein Vertrag an folgenden Tagen: {{dates}}. Die Zeit wird nicht bezahlt.",
+    "BELOW_MINIMUM_WAGE": "Der Stundenlohn von {{rate}} liegt unter dem Mindestlohn von {{minimum}}.",
+    "MINIJOB_CAP_EXCEEDED": "Die Minijob-Grenze wird überschritten.",
+    "CONTRACT_HOURS_NOT_MET": "Die Vertragsstunden werden um {{difference}} unterschritten.",
+    "SICK_PAY_LIMIT_REACHED": "Die Entgeltfortzahlung endet nach dem {{date}}.",
+    "SICK_IN_WAITING_PERIOD": "Krankheit in den ersten vier Wochen der Beschäftigung an folgenden Tagen: {{dates}}.",
+    "WORKED_DURING_ABSENCE": "Gearbeitet trotz Abwesenheit an folgenden Tagen: {{dates}}.",
+    "VACATION_DAYS_ADJUSTED": "Die Urlaubstage dieser Abwesenheit wurden neu gezählt.",
+    "NO_SURCHARGE_BASE": "Für Zuschläge fehlt der Stundenlohn; die Zuschläge werden mit 0 angesetzt.",
+    "OTHER_STORE_MONTH_OPEN": "Der Monat ist in einem anderen Standort noch nicht abgeschlossen."
+  },
+  "formats": {
+    "csv": "CSV",
+    "pdf": "PDF",
+    "datev": "DATEV"
+  },
+  "columns": {
+    "planned": "Geplant",
+    "worked": "Gearbeitet",
+    "paid": "Bezahlt",
+    "unplannedApproved": "Ungeplant genehmigt",
+    "unplannedPending": "Ungeplant offen",
+    "surcharges": "Zuschläge",
+    "credits": "Gutschriften",
+    "target": "Soll",
+    "difference": "Differenz",
+    "gross": "Brutto",
+    "taxFree": "steuerfrei (Info)"
+  },
+  "actions": {
+    "calculate": "Berechnen",
+    "recalculate": "Neu berechnen",
+    "finalize": "Abschließen",
+    "correction": "Korrekturlauf erstellen"
+  },
+  "finalizeConfirm": "Nach dem Abschluss ändern sich die Zahlen dieses Laufs nicht mehr. Spätere Korrekturen erfordern einen Korrekturlauf.",
+  "stale": "Die Eingaben haben sich nach der Berechnung geändert.",
+  "monthNotLocked": "Der Monat ist noch nicht abgeschlossen. Ein Lohnlauf ist ab {{date}} möglich.",
+  "noRules": "Für diesen Standort sind keine Zuschläge eingerichtet.",
+  "surcharges": {
+    "title": "Zuschläge",
+    "applyPreset": "Deutsche Vorlage (§ 3b EStG) übernehmen",
+    "presetNote": "Prozentsätze sind vertraglich; die Vorlage entspricht den steuerfreien Höchstsätzen."
+  },
+  "datev": {
+    "consultantNumber": "Beraternummer",
+    "clientNumber": "Mandantennummer",
+    "wageType": "Lohnart",
+    "transfer": "Übergabe als Stunden/Betrag",
+    "personnelNumber": "Personalnummer",
+    "notice": "Die DATEV-Datei wird nach der öffentlich beschriebenen LODAS-ASCII-Importschnittstelle erzeugt. Sie ist noch nicht durch einen Testimport Ihres Steuerberaters bestätigt und nicht von DATEV zertifiziert."
+  }
+}

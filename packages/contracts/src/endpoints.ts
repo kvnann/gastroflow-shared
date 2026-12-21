@@ -51,6 +51,23 @@ import {
 } from './employment.js';
 import { auditEntrySchema, auditQuerySchema } from './audit.js';
 import {
+  calculatePayrollRequestSchema,
+  createPayrollExportRequestSchema,
+  finalizePayrollRunRequestSchema,
+  payrollDownloadSchema,
+  payrollExportSchema,
+  payrollMonthQuerySchema,
+  payrollRunDetailSchema,
+  payrollRunListSchema,
+  payrollSettingsSchema,
+  payrollSummarySchema,
+  personnelNumberListSchema,
+  putPayrollSettingsRequestSchema,
+  putPersonnelNumbersRequestSchema,
+  putSurchargeRulesRequestSchema,
+  surchargeRuleSetSchema,
+} from './payroll.js';
+import {
   platformBusinessListQuerySchema,
   platformBusinessSchema,
   suspendBusinessRequestSchema,
@@ -199,6 +216,16 @@ const timeEntryParams = z.object({
   businessId: uuidSchema,
   storeId: uuidSchema,
   entryKey: uuidSchema,
+});
+const payrollRunParams = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema,
+  runId: uuidSchema,
+});
+const payrollExportParams = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema,
+  exportId: uuidSchema,
 });
 const claimParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, claimId: uuidSchema });
 const staffingExceptionParams = z.object({
@@ -1171,6 +1198,124 @@ export const endpoints = {
       auth: 'user',
       params: platformBusinessParams,
       response: platformBusinessSchema,
+    }),
+  },
+  surchargeRules: {
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/surcharge-rules',
+      auth: 'user',
+      params: storeParams,
+      response: surchargeRuleSetSchema,
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/stores/:storeId/surcharge-rules',
+      auth: 'user',
+      params: storeParams,
+      body: putSurchargeRulesRequestSchema,
+      response: surchargeRuleSetSchema,
+    }),
+  },
+  payrollRuns: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/payroll-runs',
+      auth: 'user',
+      params: storeParams,
+      query: payrollMonthQuerySchema,
+      response: payrollRunListSchema,
+    }),
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/payroll-runs/:runId',
+      auth: 'user',
+      params: payrollRunParams,
+      response: payrollRunDetailSchema,
+    }),
+    calculate: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/payroll-runs',
+      auth: 'user',
+      params: storeParams,
+      body: calculatePayrollRequestSchema,
+      response: payrollRunDetailSchema,
+    }),
+    finalize: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/payroll-runs/:runId/finalize',
+      auth: 'user',
+      params: payrollRunParams,
+      body: finalizePayrollRunRequestSchema,
+      response: payrollRunDetailSchema,
+    }),
+  },
+  payrollExports: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/payroll-runs/:runId/exports',
+      auth: 'user',
+      params: payrollRunParams,
+      response: z.array(payrollExportSchema),
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/payroll-runs/:runId/exports',
+      auth: 'user',
+      params: payrollRunParams,
+      body: createPayrollExportRequestSchema,
+      response: payrollExportSchema,
+    }),
+    download: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/payroll-exports/:exportId/download',
+      auth: 'user',
+      params: payrollExportParams,
+      response: payrollDownloadSchema,
+    }),
+  },
+  payrollSummary: {
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/payroll/summary',
+      auth: 'user',
+      params: businessParams,
+      query: payrollMonthQuerySchema,
+      response: payrollSummarySchema,
+    }),
+  },
+  payrollSettings: {
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/payroll/settings',
+      auth: 'user',
+      params: businessParams,
+      response: payrollSettingsSchema,
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/payroll/settings',
+      auth: 'user',
+      params: businessParams,
+      body: putPayrollSettingsRequestSchema,
+      response: payrollSettingsSchema,
+    }),
+  },
+  payrollPersonnelNumbers: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/payroll/personnel-numbers',
+      auth: 'user',
+      params: businessParams,
+      response: personnelNumberListSchema,
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/payroll/personnel-numbers',
+      auth: 'user',
+      params: businessParams,
+      body: putPersonnelNumbersRequestSchema,
+      response: personnelNumberListSchema,
     }),
   },
 };

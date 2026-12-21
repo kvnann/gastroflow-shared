@@ -81,3 +81,20 @@ Every event batch carries the tablet's `sentAt`. The server computes
 `skew = received_at - sentAt` and, when `|skew|` exceeds the drift tolerance (2 minutes), derives
 with `effectiveAt = occurredAt + skew`; `occurredAt` and the skew stay stored and the entry is
 flagged `clock_drift`. `effectiveEventTime` in `@kvnann/gastroflow-domain` implements the rule.
+
+## Payroll
+
+- **Rounding:** every amount is integer cents, rounded half up once per item (one pay component at
+  one rate). A line's gross is the sum of its items, member and business totals are sums of lines
+  and are never re-rounded; `payrollLineSchema` rejects a line whose gross differs from its items.
+  Percentages are basis points (`2500` = 25 %), rates are cents per hour (at most 1 000 000).
+- **Run lifecycle:** `draft` → `finalized` → `exported`; a finalized run is replaced by a correction
+  run and becomes `superseded`; a draft that is recalculated is `discarded` and not listed. A run
+  can only be calculated for a locked month (`PAYROLL_MONTH_NOT_LOCKED` carries `lockDueAt`).
+  `stale` tells that the inputs changed after the calculation; a finalized run never changes.
+- **Download flow:** `payrollExports.create` stores the file, `payrollExports.download` returns a
+  URL that is valid for 60 seconds. Open it once and never store it. No amount appears in a path,
+  a query, an error detail, an audit payload type or a notification.
+- Warning codes unknown to a client are dropped from line and summary lists; an unknown run status
+  fails parsing on purpose.
+- The payroll contracts are not part of the solver job schema.
