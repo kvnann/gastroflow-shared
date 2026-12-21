@@ -1,6 +1,6 @@
 {
   "name": "@kvnann/gastroflow-contracts",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Shared Zod contracts for the Gastroflow backend, web dashboard and mobile app",
   "type": "module",
   "license": "UNLICENSED",
