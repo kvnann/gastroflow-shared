@@ -136,3 +136,107 @@ describe('determinism', () => {
     expect(both.lines.map((l) => l.memberId)).toEqual(['m1', 'm2']);
   });
 });
+
+describe('review fixes', () => {
+  const withRegions = (spec: Spec, regions: Record<string, string>, locked = true) => {
+    const input = inputOf(spec);
+    return {
+      ...input,
+      stores: input.stores.map((s) => ({
+        ...s,
+        region: regions[s.id] ?? s.region,
+        monthLocked: locked,
+      })),
+    };
+  };
+  const weekly = { weeklyMinutes: 2400 };
+
+  test.each(['vacation', 'sick'] as const)(
+    'a %s in a store of another region never credits a date twice',
+    (type) => {
+      const spec: Spec = {
+        month: '2026-11',
+        contracts: [weekly],
+        absences: [{ type, storeId: 's2', startDate: '2026-11-16', endDate: '2026-11-20' }],
+      };
+      const result = calculatePayroll(withRegions(spec, { s1: 'DE-SN', s2: 'DE-BE' }));
+      const credits = result.lines.flatMap((l) => l.credits);
+      const dates = credits.map((c) => c.date);
+      expect(new Set(dates).size).toBe(dates.length);
+      expect(dates).toHaveLength(5);
+      expect(credits.find((c) => c.date === '2026-11-18')?.kind).toBe('holiday');
+      expect(result.members[0]?.creditMinutes).toBe(5 * 480);
+    },
+  );
+
+  test('a half-day vacation warns that the days were adjusted', () => {
+    const spec: Spec = {
+      contracts: [weekly],
+      absences: [{ startDate: '2026-12-02', endDate: '2026-12-02', vacationHalfDays: 1 }],
+    };
+    const line = calculatePayroll(inputOf(spec)).lines[0];
+    expect(line?.warnings).toContainEqual({
+      code: 'VACATION_DAYS_ADJUSTED',
+      details: { absenceId: 'a1' },
+    });
+    expect(line?.creditMinutes.vacation).toBe(480);
+  });
+
+  test('a night shift into a holiday gets no holiday credit', () => {
+    const spec: Spec = {
+      contracts: [weekly],
+      days: [day('2026-12-24', '22:00', '06:00', { shift: ['22:00', '06:00', 0] })],
+    };
+    const line = calculatePayroll(inputOf(spec)).lines[0];
+    expect(line?.items.map((i) => i.component)).not.toContain('holiday_credit');
+  });
+
+  test.each([
+    ['negative minutes', { days: [day('2026-12-02', '10:00', '12:00', { overlap: -5 })] }],
+    [
+      'fractional minutes',
+      { days: [day('2026-12-02', '10:00', '12:00', { overlap: 1.5, approved: 0 })] },
+    ],
+    [
+      'a rate override above the limit',
+      { overrides: [{ storeId: 's1', validFrom: '2026-01-01', hourlyRateCents: 2_000_000 }] },
+    ],
+    [
+      'a derived surcharge base above the limit',
+      {
+        contracts: [
+          {
+            payType: 'fixed' as const,
+            hourlyRateCents: null,
+            monthlySalaryCents: 1_000_000_000,
+            weeklyMinutes: 1,
+          },
+        ],
+        days: [night],
+      },
+    ],
+  ] satisfies [string, Spec][])('rejects %s', (_name, spec) => {
+    expect(() => calculatePayroll(inputOf(spec))).toThrow(RangeError);
+  });
+
+  test('rejects an unknown surcharge rule kind', () => {
+    const input = inputOf({ days: [night] });
+    const rule = { ...(input.stores[0]?.surchargeRules[0] as object), kind: 'weekend' };
+    const bad = {
+      ...input,
+      stores: input.stores.map((s) => ({ ...s, surchargeRules: [rule as never] })),
+    };
+    expect(() => calculatePayroll(bad)).toThrow(RangeError);
+  });
+
+  test('summary store ids do not depend on input order', () => {
+    const run = (ids: string[]) => {
+      const input = withRegions({ member: { storeIds: ids } }, {}, false);
+      return calculatePayroll(input).members[0]?.warnings;
+    };
+    expect(run(['s2', 's1'])).toEqual(run(['s1', 's2']));
+    expect(run(['s2', 's1'])).toEqual([
+      { code: 'OTHER_STORE_MONTH_OPEN', details: { storeIds: ['s1', 's2'] } },
+    ]);
+  });
+});

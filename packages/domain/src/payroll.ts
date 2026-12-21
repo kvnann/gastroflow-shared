@@ -11,7 +11,7 @@ import {
   type SurchargeRuleInput,
 } from './payroll-surcharges.js';
 import { monthRange } from './time-tracking.js';
-import { addDays, canonicalTimeZone, daysBetween, isoWeekday } from './time.js';
+import { addDays, canonicalTimeZone, daysBetween, isoWeekday, localDateTime } from './time.js';
 import { defaultWorkingWeekdays, vacationDates, type Weekday } from './vacation.js';
 
 /** Pay components in export order. */
@@ -279,7 +279,14 @@ export function calculatePayroll(input: PayrollInput): PayrollResult {
       new Set(publicHolidaysBetween(store.region, from, to).map((h) => h.date)),
     );
     for (const rule of store.surchargeRules) {
-      if (rule.basisPoints < 1 || rule.basisPoints > 30_000) {
+      if (!(surchargeKinds as readonly string[]).includes(rule.kind)) {
+        throw new RangeError(`Surcharge rule ${rule.id}: unknown kind "${rule.kind}"`);
+      }
+      if (
+        !Number.isInteger(rule.basisPoints) ||
+        rule.basisPoints < 1 ||
+        rule.basisPoints > 30_000
+      ) {
         throw new RangeError(`Surcharge rule ${rule.id}: basis points out of range`);
       }
     }
@@ -306,6 +313,24 @@ export function calculatePayroll(input: PayrollInput): PayrollResult {
     member: PayrollMemberInput,
   ): { lines: PayrollLine[]; summary: PayrollMemberSummary } | null {
     for (const c of member.contracts) validateContract(c);
+    for (const o of member.rateOverrides) {
+      const rate = o.hourlyRateCents;
+      if (rate !== null && (!Number.isInteger(rate) || rate < 0 || rate > 1_000_000)) {
+        throw new RangeError(`Rate override of member ${member.memberId}: rate out of range`);
+      }
+    }
+    for (const e of member.entries) {
+      for (const [name, v] of [
+        ['workedMinutes', e.workedMinutes],
+        ['plannedOverlapMinutes', e.plannedOverlapMinutes],
+        ['approvedUnplannedMinutes', e.approvedUnplannedMinutes],
+        ['pendingUnplannedMinutes', e.pendingUnplannedMinutes],
+      ] as const) {
+        if (!Number.isSafeInteger(v) || v < 0) {
+          throw new RangeError(`Entry ${e.key}: ${name} must be a non-negative integer`);
+        }
+      }
+    }
     const contractOn = (date: string): PayrollContractInput | undefined =>
       [...member.contracts]
         .filter((c) => c.validFrom <= date && (c.validTo === null || c.validTo >= date))
@@ -393,7 +418,10 @@ export function calculatePayroll(input: PayrollInput): PayrollResult {
     ): number | null => {
       if (c.payType === 'hourly') return rateOf(storeId, c, date);
       if (c.weeklyMinutes === 0 || c.monthlySalaryCents === null) return null;
-      return roundHalfUp(c.monthlySalaryCents * 180, c.weeklyMinutes * 13);
+      const base = roundHalfUp(c.monthlySalaryCents * 180, c.weeklyMinutes * 13);
+      if (base > 1_000_000)
+        throw new RangeError(`Contract ${c.id}: derived hourly base out of range`);
+      return base;
     };
 
     // ---- paid work ----
@@ -469,6 +497,16 @@ export function calculatePayroll(input: PayrollInput): PayrollResult {
         surchargeGroups.set(key, group);
       }
     }
+    // local dates on which paid clock time lies (a night shift also covers the next day)
+    const clockDates = new Set<string>();
+    for (const e of entries) {
+      const zone = storeOf(e.storeId).timeZone;
+      for (const iv of paidIntervals(e)) {
+        const first = localDateTime(iv.start, zone).date;
+        const last = localDateTime(new Date(iv.end.getTime() - 1), zone).date;
+        for (let d = first; d <= last; d = addDays(d, 1)) clockDates.add(d);
+      }
+    }
     for (const g of baseGroups.values()) {
       acc(g.storeId).items.push({
         component: 'base',
@@ -528,6 +566,7 @@ export function calculatePayroll(input: PayrollInput): PayrollResult {
     if (homeId === undefined) return null;
     const home = acc(homeId);
     const homeHolidays = holidaySets.get(homeId) ?? new Set<string>();
+    const homeRegion = storeOf(homeId).region;
 
     // ---- credits ----
     const credited = new Map<string, CreditKind>();
@@ -588,9 +627,9 @@ export function calculatePayroll(input: PayrollInput): PayrollResult {
     );
     // sick first so that vacation and holidays see the sick state
     for (const a of absenceList.filter((x) => x.type === 'sick')) {
-      const region = storeOf(a.storeId).region;
+      // one region (the home store's) decides holidays, so no date is credited twice
       const holidays = new Set(
-        publicHolidaysBetween(region, a.startDate, a.endDate).map((h) => h.date),
+        publicHolidaysBetween(homeRegion, a.startDate, a.endDate).map((h) => h.date),
       );
       const lastPaid = addDays(a.startDate, rules.sickPayDays - 1);
       for (
@@ -623,9 +662,8 @@ export function calculatePayroll(input: PayrollInput): PayrollResult {
     for (const a of absenceList.filter((x) => x.type !== 'sick')) {
       if (a.type === 'other' && !a.paid) continue;
       const kind: CreditKind = a.type === 'vacation' ? 'vacation' : 'other_paid';
-      const region = storeOf(a.storeId).region;
       const wholeHolidays = new Set(
-        publicHolidaysBetween(region, a.startDate, a.endDate).map((h) => h.date),
+        publicHolidaysBetween(homeRegion, a.startDate, a.endDate).map((h) => h.date),
       );
       const clipFrom = a.startDate < from ? from : a.startDate;
       const clipTo = a.endDate > to ? to : a.endDate;
@@ -652,7 +690,7 @@ export function calculatePayroll(input: PayrollInput): PayrollResult {
         const first = contractOn(a.startDate) ?? contractById.get([...segmentDays.keys()][0] ?? '');
         if (first) {
           const counted = forContract(first, a.startDate, a.endDate).length;
-          if (a.vacationHalfDays > 2 * counted) acc(a.storeId).adjusted.add(a.id);
+          if (a.vacationHalfDays !== 2 * counted) acc(a.storeId).adjusted.add(a.id);
         }
       }
     }
@@ -661,7 +699,9 @@ export function calculatePayroll(input: PayrollInput): PayrollResult {
       if (!homeHolidays.has(date)) continue;
       const c = contractOn(date);
       if (!c || !weekdaysOf(c).includes(isoWeekday(date))) continue;
-      if ((paidByDate.get(date) ?? 0) > 0) continue;
+      // EFZG §2: a holiday is credited only when it cost the work: no paid minutes on that day
+      if ((paidByDate.get(date) ?? 0) > 0 || clockDates.has(date)) continue;
+      if ([...credited.keys()].some((k) => k.endsWith(`|${date}`))) continue;
       if (sickWithinLimit.get(date) === false) continue;
       credit('holiday', date, homeId, null, c);
     }
@@ -754,7 +794,7 @@ export function calculatePayroll(input: PayrollInput): PayrollResult {
       salaryRate = roundHalfUp(pay * 60, counted);
     }
     const difference = hasContract ? counted - target : null;
-    const unlockedStores = [...accs.keys()].filter((id) => !storeOf(id).monthLocked);
+    const unlockedStores = [...accs.keys()].filter((id) => !storeOf(id).monthLocked).sort(cmp);
 
     const warningsOf = (a: StoreAcc, isHome: boolean): PayrollWarning[] => {
       const out: PayrollWarning[] = [];

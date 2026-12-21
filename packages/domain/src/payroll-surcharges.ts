@@ -277,12 +277,9 @@ export function surchargeShares(
         found.push(rule);
       }
     }
-    // a Sunday that is also a holiday pays the holiday rate only
-    const pool = found.some((r) => r.kind === 'holiday')
-      ? found.filter((r) => r.kind !== 'sunday')
-      : found;
+    // the best day rule wins, so a Sunday that is also a holiday never pays less than either
     let top: SurchargeRuleInput | null = null;
-    for (const r of pool) if (top === null || r.basisPoints > top.basisPoints) top = r;
+    for (const r of found) if (top === null || r.basisPoints > top.basisPoints) top = r;
     return top;
   }
 

@@ -239,6 +239,23 @@ describe('surcharge minutes', () => {
     expect(minutes(e, [rule])).toEqual({});
   });
 
+  test('a Sunday that is a holiday pays the best rule', () => {
+    const rule = (kind: 'sunday' | 'holiday', basisPoints: number): SurchargeRuleInput => ({
+      id: kind,
+      kind,
+      basisPoints,
+      startTime: '00:00',
+      endTime: '00:00',
+      monthDay: null,
+      carryUntil: null,
+      onlyIfStartedBeforeMidnight: false,
+    });
+    const e = entry(['2026-04-05', '10:00'], ['2026-04-05', '14:00'], 240);
+    expect(minutes(e, [rule('sunday', 5000), rule('holiday', 2000)], 'DE-BB')).toEqual({
+      'sunday:5000': 240,
+    });
+  });
+
   test('a store without rules has no shares', () => {
     expect(minutes(entry(['2026-12-08', '20:00'], ['2026-12-09', '00:00'], 240), [])).toEqual({});
   });
