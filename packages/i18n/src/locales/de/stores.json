@@ -52,5 +52,9 @@
     "DE-ST": "Sachsen-Anhalt",
     "DE-SH": "Schleswig-Holstein",
     "DE-TH": "Thüringen"
+  },
+  "sections": {
+    "timeTracking": "Zeiterfassung",
+    "kiosk": "Tablets"
   }
 }

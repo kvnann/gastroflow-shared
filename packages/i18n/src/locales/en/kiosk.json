@@ -1,0 +1,43 @@
+{
+  "title": "Time tracking tablet",
+  "pairing": {
+    "title": "Pair tablet",
+    "hint": "Enter the six-digit pairing code your manager created on the web.",
+    "submit": "Pair",
+    "invalid": "The pairing code is invalid or expired."
+  },
+  "keypad": {
+    "clockCode": "Clock code",
+    "pin": "PIN",
+    "delete": "Delete",
+    "confirm": "Continue",
+    "back": "Back"
+  },
+  "greeting": "Hello, {{name}}",
+  "status": "Since {{time}}",
+  "actions": {
+    "start": "Start work",
+    "pause": "Break",
+    "resume": "Back to work",
+    "end": "Finish for the day"
+  },
+  "confirmation": {
+    "start": "{{name}}, you clocked in at {{time}}.",
+    "pause": "{{name}}, your break starts at {{time}}.",
+    "resume": "{{name}}, you are back to work since {{time}}.",
+    "end": "{{name}}, you clocked out at {{time}}. Thank you!"
+  },
+  "todayShifts": "Planned today: {{shifts}}",
+  "noShiftsToday": "No shift planned today.",
+  "offline": {
+    "banner_one": "Offline: {{count}} clock event is waiting to be sent.",
+    "banner_other": "Offline: {{count}} clock events are waiting to be sent."
+  },
+  "locked": "Too many failed attempts. Please try again in {{minutes}} minutes.",
+  "unknownCode": "Wrong clock code or PIN.",
+  "exit": {
+    "title": "Exit kiosk",
+    "prompt": "Enter the clock code and PIN of a manager to exit.",
+    "denied": "This account may not exit the kiosk."
+  }
+}

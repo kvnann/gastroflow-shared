@@ -1,0 +1,127 @@
+{
+  "title": "Time tracking",
+  "flags": {
+    "late_start": "Started late",
+    "early_leave": "Left early",
+    "missing_clock_out": "Clock-out missing",
+    "missing_break": "Break missing",
+    "worked_without_shift": "Worked without a shift",
+    "clock_drift": "Tablet clock was off",
+    "late_sync": "Synced late",
+    "after_lock": "Recorded after month close"
+  },
+  "noShow": "No-show",
+  "state": {
+    "out": "Clocked out",
+    "working": "Working",
+    "paused": "On break"
+  },
+  "liveStatus": {
+    "working": "Working",
+    "paused": "On break",
+    "out": "Clocked out",
+    "not_arrived": "Not clocked in yet",
+    "done": "Finished for the day",
+    "missing_clock_out": "Clock-out missing"
+  },
+  "unplanned": {
+    "title": "Unplanned time",
+    "none": "No unplanned time",
+    "pending": "To review",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "mixed": "Partly decided",
+    "minutes": "{{minutes}} min",
+    "approve": "Approve",
+    "reject": "Reject",
+    "reasonLabel": "Reason for rejection",
+    "approved_done": "The unplanned time was approved.",
+    "rejected_done": "The unplanned time was rejected."
+  },
+  "entry": {
+    "workDate": "Date",
+    "start": "Start",
+    "end": "End",
+    "open": "running",
+    "worked": "Worked",
+    "breaks": "Breaks",
+    "planned": "Planned",
+    "flags": "Flags",
+    "corrected": "Corrected",
+    "locked": "Closed",
+    "ignoredEvents_one": "{{count}} clock event was ignored.",
+    "ignoredEvents_other": "{{count}} clock events were ignored."
+  },
+  "correction": {
+    "title": "Correction",
+    "kind": {
+      "adjust": "Change times",
+      "add": "Add time",
+      "void": "Remove entry"
+    },
+    "reason": "Reason for the correction",
+    "start": "Start",
+    "end": "End",
+    "addBreak": "Add break",
+    "postLockWarning": "This month is closed. The correction is recorded as a late correction.",
+    "saved": "The correction was saved.",
+    "history": "Corrections",
+    "postLock": "Late"
+  },
+  "month": {
+    "title": "Month close",
+    "open": "Open",
+    "locked": "Closed",
+    "dueOn": "closes on {{date}}",
+    "lockedOn": "Closed on {{date}}",
+    "postLockCorrections_one": "{{count}} late correction",
+    "postLockCorrections_other": "{{count}} late corrections"
+  },
+  "settings": {
+    "title": "Time tracking settings",
+    "missingClockOutGrace": "Wait before a clock-out counts as missing (minutes)",
+    "missingClockOutGraceHint": "How long after the planned shift end the system waits before it reports a missing clock-out.",
+    "punctualityTolerance": "Tolerance for start and end (minutes)",
+    "punctualityToleranceHint": "Within this time a later start or an earlier end is not reported.",
+    "saved": "The settings were saved."
+  },
+  "rejected": {
+    "title": "Rejected clock events",
+    "empty": "No rejected clock events.",
+    "device": "Tablet",
+    "unknownMember": "Unknown person"
+  },
+  "reject": {
+    "CREDENTIALS_INVALID": "Wrong clock code or PIN",
+    "LOCKED": "Locked after too many failed attempts",
+    "NOT_STORE_MEMBER": "Not assigned to this store",
+    "TICKET_INVALID": "Approval expired or invalid",
+    "OUT_OF_RANGE": "Time not plausible"
+  },
+  "devices": {
+    "title": "Tablets",
+    "empty": "No tablet paired yet.",
+    "add": "Pair tablet",
+    "name": "Tablet name",
+    "pairingCode": "Pairing code",
+    "pairingCodeValid": "valid until {{time}}",
+    "status": {
+      "pending": "Waiting for pairing",
+      "active": "Active",
+      "revoked": "Revoked"
+    },
+    "pairedAt": "Paired on",
+    "lastSeen": "Last active",
+    "revoke": "Revoke tablet",
+    "revokeConfirm": "Do you really want to revoke the tablet {{name}}? It will no longer be able to sign in.",
+    "revoked": "The tablet was revoked."
+  },
+  "myHours": {
+    "title": "My hours",
+    "worked": "Worked",
+    "breaks": "Breaks",
+    "planned": "Planned",
+    "corrected": "Corrected",
+    "empty": "No times in the selected period."
+  }
+}

@@ -16,6 +16,8 @@
     "pendingAbsences": "Pending absence requests",
     "openAvailabilityRequest": "Open availability request",
     "noPendingAbsences": "There are no pending absence requests.",
-    "noOpenAvailabilityRequest": "No availability request is open."
+    "noOpenAvailabilityRequest": "No availability request is open.",
+    "clockedIn_one": "{{count}} person clocked in",
+    "clockedIn_other": "{{count}} people clocked in"
   }
 }

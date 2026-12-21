@@ -44,5 +44,13 @@
   "MEMBER_ABSENT": "This person is absent on this day.",
   "SCHEDULE_RUN_ACTIVE": "A shift plan is already being generated for this location.",
   "PLAN_ALREADY_PUBLISHED": "The shift plan for this period is already published.",
-  "SCHEDULER_UNAVAILABLE": "Shift plan generation is currently unavailable. Please try again later."
+  "SCHEDULER_UNAVAILABLE": "Shift plan generation is currently unavailable. Please try again later.",
+  "KIOSK_PAIRING_INVALID": "The pairing code is invalid or expired.",
+  "KIOSK_DEVICE_REVOKED": "This tablet was revoked. Please pair it again.",
+  "KIOSK_CREDENTIALS_INVALID": "The clock code or PIN is wrong.",
+  "KIOSK_LOCKED": "Too many failed attempts. Please try again later.",
+  "KIOSK_NOT_STORE_MEMBER": "This person is not assigned to this store.",
+  "MONTH_LOCKED": "This month is closed.",
+  "TIME_ENTRY_OVERLAP": "The times overlap with another entry.",
+  "UNPLANNED_NOT_PENDING": "The unplanned time has already been decided."
 }

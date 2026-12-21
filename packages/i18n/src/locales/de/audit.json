@@ -109,6 +109,21 @@
       "cancelled": "Dienstplanerstellung abgebrochen",
       "failed": "Dienstplanerstellung fehlgeschlagen",
       "expired": "Dienstplanerstellung abgebrochen (Zeitüberschreitung)"
+    },
+    "kiosk_device": {
+      "pairing_started": "Tablet-Kopplung gestartet",
+      "paired": "Tablet gekoppelt",
+      "revoked": "Tablet gesperrt"
+    },
+    "time_correction": {
+      "created": "Zeitkorrektur erfasst"
+    },
+    "unplanned_time": {
+      "approved": "Ungeplante Zeit genehmigt",
+      "rejected": "Ungeplante Zeit abgelehnt"
+    },
+    "time_tracking_settings": {
+      "updated": "Einstellungen der Zeiterfassung geändert"
     }
   },
   "loadMore": "Mehr laden"

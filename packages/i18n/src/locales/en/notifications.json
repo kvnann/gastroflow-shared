@@ -82,6 +82,13 @@
         "body": "Shift plan generation for {{from}} to {{to}} is finished. Coverage: {{percent}}%, open shifts: {{openShifts}}.",
         "body_failed": "Shift plan generation for {{from}} to {{to}} failed."
       }
+    },
+    "time_correction": {
+      "created": {
+        "title": "Time correction in {{storeName}}",
+        "body": "The time of {{memberName}} on {{date}} was corrected: {{reason}}",
+        "body_postLock": "After the month close, the time of {{memberName}} on {{date}} was corrected: {{reason}}"
+      }
     }
   },
   "inbox": {

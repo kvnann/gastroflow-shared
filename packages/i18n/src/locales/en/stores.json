@@ -52,5 +52,9 @@
     "DE-ST": "Saxony-Anhalt",
     "DE-SH": "Schleswig-Holstein",
     "DE-TH": "Thuringia"
+  },
+  "sections": {
+    "timeTracking": "Time tracking",
+    "kiosk": "Tablets"
   }
 }

@@ -1,0 +1,43 @@
+{
+  "title": "Zeiterfassung am Tablet",
+  "pairing": {
+    "title": "Tablet koppeln",
+    "hint": "Geben Sie den sechsstelligen Kopplungscode ein, den Ihre Führungskraft im Web angelegt hat.",
+    "submit": "Koppeln",
+    "invalid": "Der Kopplungscode ist ungültig oder abgelaufen."
+  },
+  "keypad": {
+    "clockCode": "Stempelcode",
+    "pin": "PIN",
+    "delete": "Löschen",
+    "confirm": "Weiter",
+    "back": "Zurück"
+  },
+  "greeting": "Hallo, {{name}}",
+  "status": "Seit {{time}}",
+  "actions": {
+    "start": "Arbeit beginnen",
+    "pause": "Pause",
+    "resume": "Weiter arbeiten",
+    "end": "Feierabend"
+  },
+  "confirmation": {
+    "start": "{{name}}, Sie sind seit {{time}} eingestempelt.",
+    "pause": "{{name}}, Ihre Pause beginnt um {{time}}.",
+    "resume": "{{name}}, Sie arbeiten seit {{time}} weiter.",
+    "end": "{{name}}, Sie sind um {{time}} ausgestempelt. Danke!"
+  },
+  "todayShifts": "Heute geplant: {{shifts}}",
+  "noShiftsToday": "Heute ist keine Schicht geplant.",
+  "offline": {
+    "banner_one": "Offline: {{count}} Stempelung wartet auf die Übertragung.",
+    "banner_other": "Offline: {{count}} Stempelungen warten auf die Übertragung."
+  },
+  "locked": "Zu viele Fehlversuche. Bitte versuchen Sie es in {{minutes}} Minuten erneut.",
+  "unknownCode": "Stempelcode oder PIN falsch.",
+  "exit": {
+    "title": "Kiosk beenden",
+    "prompt": "Zum Beenden geben Sie Stempelcode und PIN einer Führungskraft ein.",
+    "denied": "Dieser Zugang darf den Kiosk nicht beenden."
+  }
+}
