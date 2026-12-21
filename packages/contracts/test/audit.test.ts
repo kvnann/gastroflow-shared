@@ -80,6 +80,13 @@ describe('audit contracts', () => {
       'unplanned_time.approved',
       'unplanned_time.rejected',
       'time_tracking_settings.updated',
+      'surcharge_rules.replaced',
+      'payroll_settings.updated',
+      'payroll_personnel_numbers.updated',
+      'payroll_run.calculated',
+      'payroll_run.finalized',
+      'payroll_export.created',
+      'payroll_export.downloaded',
     ]);
     expectTypeOf<'pin.changed'>().toExtend<AuditAction>();
   });

@@ -16,6 +16,7 @@ export * from './memberships.js';
 export * from './notifications.js';
 export * from './pagination.js';
 export * from './permissions.js';
+export * from './payroll.js';
 export * from './platform.js';
 export * from './primitives.js';
 export * from './realtime.js';

@@ -2,7 +2,7 @@ import { grantRejections, sections } from '@kvnann/gastroflow-domain';
 import { z } from 'zod';
 import { droppingUnknown } from './forward-compatible.js';
 import { grantRejectionSchema, sectionSchema } from './permissions.js';
-import { uuidSchema } from './primitives.js';
+import { instantSchema, uuidSchema } from './primitives.js';
 import { laborViolationListSchema } from './shifts.js';
 
 /** Machine-readable error codes returned by the API and produced by clients. */
@@ -61,6 +61,15 @@ export const errorCodes = [
   'MONTH_LOCKED',
   'TIME_ENTRY_OVERLAP',
   'UNPLANNED_NOT_PENDING',
+  'PAYROLL_MONTH_NOT_LOCKED',
+  'PAYROLL_RUN_NOT_DRAFT',
+  'PAYROLL_RUN_NOT_FINAL',
+  'PAYROLL_INPUTS_CHANGED',
+  'PAYROLL_RULES_MISSING',
+  'PAYROLL_DATEV_NOT_CONFIGURED',
+  'PAYROLL_PERSONNEL_NUMBER_MISSING',
+  'PAYROLL_WAGE_TYPE_MISSING',
+  'PERSONNEL_NUMBER_TAKEN',
 ] as const;
 export type ErrorCode = (typeof errorCodes)[number];
 
@@ -113,3 +122,27 @@ export type VersionConflictDetails = z.output<typeof versionConflictDetailsSchem
 /** `details` of `PLAN_HAS_VIOLATIONS`: the shifts that still break a hard rule. */
 export const planHasViolationsDetailsSchema = z.object({ shiftIds: z.array(uuidSchema) });
 export type PlanHasViolationsDetails = z.output<typeof planHasViolationsDetailsSchema>;
+
+/** `details` of `PAYROLL_MONTH_NOT_LOCKED`: when the month can be locked and calculated. */
+export const payrollMonthNotLockedDetailsSchema = z.object({ lockDueAt: instantSchema });
+export type PayrollMonthNotLockedDetails = z.output<typeof payrollMonthNotLockedDetailsSchema>;
+
+/** `details` of `PAYROLL_DATEV_NOT_CONFIGURED`: what is still missing. */
+export const payrollDatevNotConfiguredDetailsSchema = z.object({
+  missing: z.array(z.enum(['consultantNumber', 'clientNumber', 'confirmation'])),
+});
+export type PayrollDatevNotConfiguredDetails = z.output<
+  typeof payrollDatevNotConfiguredDetailsSchema
+>;
+
+/** `details` of `PAYROLL_PERSONNEL_NUMBER_MISSING`: members without a personnel number. */
+export const payrollPersonnelNumberMissingDetailsSchema = z.object({
+  memberIds: z.array(uuidSchema),
+});
+export type PayrollPersonnelNumberMissingDetails = z.output<
+  typeof payrollPersonnelNumberMissingDetailsSchema
+>;
+
+/** `details` of `PAYROLL_WAGE_TYPE_MISSING`: component keys without a wage type. */
+export const payrollWageTypeMissingDetailsSchema = z.object({ componentKeys: z.array(z.string()) });
+export type PayrollWageTypeMissingDetails = z.output<typeof payrollWageTypeMissingDetailsSchema>;
