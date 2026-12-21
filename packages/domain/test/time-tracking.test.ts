@@ -748,6 +748,7 @@ describe('corrections', () => {
   test('a correction for an unknown entry is ignored', () => {
     const r = deriveTimeEntries([], [], rulesAt(), [adjust({ entryKey: 'nope' })]);
     expect(r.entries).toEqual([]);
+    expect(r.unmatchedCorrectionIds).toEqual(['c1']);
   });
 
   test('corrected entries are still checked for flags', () => {
@@ -820,7 +821,14 @@ describe('clock state helpers', () => {
   });
 
   test('no entries means out', () => {
-    expect(currentClockState({ entries: [], noShows: [], ignoredEventIds: [] })).toEqual({
+    expect(
+      currentClockState({
+        entries: [],
+        noShows: [],
+        ignoredEventIds: [],
+        unmatchedCorrectionIds: [],
+      }),
+    ).toEqual({
       state: 'out',
       since: null,
     });
@@ -848,5 +856,160 @@ describe('rule sets', () => {
       missingClockOutGraceMinutes: 120,
       punctualityToleranceMinutes: 5,
     });
+  });
+});
+
+describe('review fixes', () => {
+  const d13 = '2026-01-13';
+  const s12 = shift('09:00', '17:00');
+  const s13 = shift('09:00', '17:00', { date: d13 });
+
+  test.each(['2026-01-13T18:00', '2026-01-20T18:00'])(
+    'a forgotten session does not absorb the next day (now %s)',
+    (nowText) => {
+      const [nowDate = '', nowTime = ''] = nowText.split('T');
+      const events = [
+        ev('start', '09:00'),
+        ev('start', '08:55', { date: d13 }),
+        ev('end', '17:00', { date: d13 }),
+      ];
+      const r = deriveTimeEntries(events, [s12, s13], rulesAt({ now: at(nowDate, nowTime) }));
+      const [a, b] = r.entries;
+      expect(a?.shiftIds).toEqual([s12.id]);
+      expect(a?.endAt).toBeNull();
+      expect(a?.workedMinutes).toBe(600);
+      expect(a?.plannedOverlapMinutes).toBe(450);
+      expect(a?.flags).toContain('missing_clock_out');
+      expect(b?.shiftIds).toEqual([s13.id]);
+      expect(b?.plannedOverlapMinutes).toBe(450);
+      expect(b?.unplannedMinutes).toBe(35);
+      expect(b?.flags).not.toContain('late_start');
+      expect(r.noShows).toEqual([]);
+    },
+  );
+
+  test.each(['10:00', '14:00', '20:00'])('split shifts: same deadline at now %s', (time) => {
+    const shifts = [shift('09:00', '12:00'), shift('14:30', '22:00', { plannedBreakMinutes: 0 })];
+    const r = deriveTimeEntries([ev('start', '09:00')], shifts, rulesAt({ now: at(day, time) }));
+    expect(r.entries[0]?.flags).not.toContain('missing_clock_out');
+    expect(currentClockState(r).state).toBe('working');
+    const late = deriveTimeEntries(
+      [ev('start', '09:00')],
+      shifts,
+      rulesAt({ now: at('2026-01-13', '00:01') }),
+    );
+    expect(late.entries[0]?.flags).toContain('missing_clock_out');
+  });
+
+  test('a pause before a later split shift does not make the session forgotten', () => {
+    const shifts = [shift('09:00', '12:00'), shift('14:30', '22:00')];
+    const r = deriveTimeEntries(
+      [ev('start', '09:00'), ev('pause', '14:10'), ev('resume', '14:40')],
+      shifts,
+      rulesAt({ now: at(day, '15:00') }),
+    );
+    expect(r.entries).toHaveLength(1);
+    expect(r.entries[0]?.state).toBe('working');
+    expect(r.ignoredEventIds).toEqual([]);
+  });
+
+  describe('after_lock across the month end', () => {
+    const lock = new Map([['2026-01', toInstant('2026-02-01', '00:00', zone)]]);
+    const received = { receivedAt: at('2026-02-01', '02:05') };
+    test('a night session started before the lock is not flagged', () => {
+      const events = [
+        ev('start', '20:00', { date: '2026-01-31' }),
+        ev('end', '02:00', { date: '2026-02-01', ...received }),
+      ];
+      const r = deriveTimeEntries(
+        events,
+        [],
+        rulesAt({ lockedAt: lock, now: at('2026-02-03', '12:00') }),
+      );
+      expect(flagsOf(r)).not.toContain('after_lock');
+    });
+    test('a session that starts after the lock is flagged', () => {
+      const events = [
+        ev('start', '00:30', { date: '2026-02-01', receivedAt: at('2026-02-01', '00:31') }),
+        ev('end', '06:00', { date: '2026-02-01' }),
+      ];
+      const r = deriveTimeEntries(
+        events,
+        [],
+        rulesAt({ lockedAt: lock, now: at('2026-02-03', '12:00') }),
+      );
+      expect(r.entries[0]?.workDate).toBe('2026-02-01');
+      const jan = new Map([['2026-02', toInstant('2026-02-01', '00:00', zone)]]);
+      expect(
+        flagsOf(
+          deriveTimeEntries(events, [], rulesAt({ lockedAt: jan, now: at('2026-02-03', '12:00') })),
+        ),
+      ).toContain('after_lock');
+    });
+    test('a session that ends far beyond the bound is flagged', () => {
+      const start = {
+        ...ev('start', '20:00', { date: '2026-01-31' }),
+        id: 'k-start',
+        receivedAt: at('2026-02-01', '13:30'),
+      };
+      const stretch: TimeCorrectionInput = {
+        id: 'c-long',
+        createdAt: at('2026-02-01', '14:00'),
+        kind: 'adjust',
+        entryKey: 'k-start',
+        startAt: at('2026-01-31', '20:00'),
+        endAt: at('2026-02-01', '13:00'),
+        breaks: [],
+      };
+      const r = deriveTimeEntries(
+        [start],
+        [],
+        rulesAt({ lockedAt: lock, now: at('2026-02-03', '12:00') }),
+        [stretch],
+      );
+      expect(flagsOf(r)).toContain('after_lock');
+    });
+    test('a session that ended before the lock but arrived after it is flagged', () => {
+      const events = [
+        ev('start', '20:00', { date: '2026-01-30' }),
+        ev('end', '23:00', { date: '2026-01-30', receivedAt: at('2026-02-01', '08:00') }),
+      ];
+      const r = deriveTimeEntries(
+        events,
+        [],
+        rulesAt({ lockedAt: lock, now: at('2026-02-03', '12:00') }),
+      );
+      expect(flagsOf(r)).toContain('after_lock');
+    });
+  });
+
+  test('events with equal times are ordered start, pause, resume, end before ids', () => {
+    const start = { ...ev('start', '09:00'), id: 'z-start' };
+    const end = { ...ev('end', '09:00'), id: 'a-end' };
+    const r = deriveTimeEntries([end, start], [], rulesAt());
+    expect(r.entries).toHaveLength(1);
+    expect(r.entries[0]?.endAt).toEqual(at(day, '09:00'));
+    expect(r.ignoredEventIds).toEqual([]);
+  });
+
+  test('the same event passed twice is used once and not ignored', () => {
+    const start = ev('start', '09:00');
+    const end = ev('end', '17:00');
+    const r = deriveTimeEntries([start, end, start, end], [], rulesAt());
+    expect(r.entries).toHaveLength(1);
+    expect(r.entries[0]?.eventIds).toEqual([start.id, end.id]);
+    expect(r.ignoredEventIds).toEqual([]);
+  });
+
+  test('an unmatched adjust and void are reported, matched ones are not', () => {
+    const open = { ...ev('start', '09:00'), id: 'k1' };
+    const fix = (id: string, entryKey: string): TimeCorrectionInput => ({
+      id,
+      createdAt: at(d13, '08:00'),
+      kind: 'void',
+      entryKey,
+    });
+    const r = deriveTimeEntries([open], [], rulesAt(), [fix('c-ok', 'k1'), fix('c-bad', 'zzz')]);
+    expect(r.unmatchedCorrectionIds).toEqual(['c-bad']);
   });
 });

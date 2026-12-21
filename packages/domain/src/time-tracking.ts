@@ -113,6 +113,8 @@ export interface DerivedTimeEntries {
   entries: DerivedTimeEntry[];
   noShows: { shiftId: string; date: string }[];
   ignoredEventIds: string[];
+  /** Ids of `adjust` and `void` corrections whose entry key matches no entry. */
+  unmatchedCorrectionIds: string[];
 }
 
 interface Session {
@@ -251,27 +253,33 @@ export function deriveTimeEntries(
   const graceMs = rules.missingClockOutGraceMinutes * minuteMs;
   const maxDailyMs = rules.labor.adult.maxDailyMinutes * minuteMs;
 
-  const deadlineOf = (start: number, evalAt: number): number => {
+  // Every shift starting inside the daily cap counts, so split shifts give the same deadline
+  // whenever it is evaluated.
+  const deadlineOf = (start: number): number => {
     const cap = start + maxDailyMs;
     let latest: number | null = null;
     for (const s of shifts) {
       const sEnd = s.end.getTime();
-      if (sEnd > start && s.start.getTime() < Math.min(evalAt, cap)) {
+      if (sEnd > start && s.start.getTime() < cap) {
         latest = latest === null ? sEnd : Math.max(latest, sEnd);
       }
     }
     return latest ?? cap;
   };
 
-  const sorted = [...events].sort(
-    (a, b) => a.effectiveAt.getTime() - b.effectiveAt.getTime() || compareText(a.id, b.id),
+  const unique = [...new Map(events.map((e) => [e.id, e])).values()];
+  const sorted = unique.sort(
+    (a, b) =>
+      a.effectiveAt.getTime() - b.effectiveAt.getTime() ||
+      timeEventTypes.indexOf(a.type) - timeEventTypes.indexOf(b.type) ||
+      compareText(a.id, b.id),
   );
   const sessions: Session[] = [];
   const ignoredEventIds: string[] = [];
   let current: Session | null = null;
   for (const e of sorted) {
     const t = e.effectiveAt.getTime();
-    if (current && t >= deadlineOf(current.start, t) + graceMs) {
+    if (current && t >= deadlineOf(current.start) + graceMs) {
       current.forgotten = true;
       current = null;
     }
@@ -360,8 +368,15 @@ export function deriveTimeEntries(
   }
   const computed: Computed[] = [];
 
-  for (const s of applied) {
-    const effEnd = s.end ?? Math.max(s.start, now);
+  for (const [index, s] of applied.entries()) {
+    // A forgotten session must not reach into the next session's time or later shifts.
+    const open = Math.max(
+      s.start,
+      s.forgotten
+        ? Math.min(now, deadlineOf(s.start) + graceMs, applied[index + 1]?.start ?? Infinity)
+        : now,
+    );
+    const effEnd = s.end ?? open;
     const clamp = (v: number): number => Math.min(effEnd, Math.max(s.start, v));
     const worked: Interval[] = [];
     const rests: Interval[] = [];
@@ -414,7 +429,7 @@ export function deriveTimeEntries(
 
     const flags = new Set<TimeFlag>();
     if (linked.length === 0) flags.add('worked_without_shift');
-    const deadline = deadlineOf(s.start, Math.max(now, s.start));
+    const deadline = deadlineOf(s.start);
     if (s.end === null && (s.forgotten || now >= deadline + graceMs))
       flags.add('missing_clock_out');
     if (s.correctionId === null) {
@@ -427,9 +442,18 @@ export function deriveTimeEntries(
         flags.add('late_sync');
       }
     }
-    const lock = rules.lockedAt.get(monthOf(workDate));
-    if (lock && s.events.some((e) => e.receivedAt.getTime() > lock.getTime()))
+    const lock = rules.lockedAt.get(monthOf(workDate))?.getTime();
+    // A session running across the lock (month-end night shift) may be closed shortly after it;
+    // only later receipts count as recorded after the lock.
+    const acrossLock =
+      lock !== undefined &&
+      s.start < lock &&
+      s.end !== null &&
+      s.end > lock &&
+      s.end <= lock + maxDailyMs + graceMs;
+    if (lock !== undefined && !acrossLock && s.events.some((e) => e.receivedAt.getTime() > lock)) {
       flags.add('after_lock');
+    }
 
     computed.push({
       start: s.start,
@@ -544,5 +568,13 @@ export function deriveTimeEntries(
     .map((sh) => ({ shiftId: sh.id, date: sh.date }));
 
   for (const c of computed) c.entry.flags = timeFlags.filter((f) => c.flags.has(f));
-  return { entries: computed.map((c) => c.entry), noShows, ignoredEventIds };
+  const unmatchedCorrectionIds = corrections
+    .filter((c) => c.kind !== 'add' && !seen.has(c.entryKey) && !addIds.has(c.entryKey))
+    .map((c) => c.id);
+  return {
+    entries: computed.map((c) => c.entry),
+    noShows,
+    ignoredEventIds,
+    unmatchedCorrectionIds,
+  };
 }
