@@ -6,7 +6,8 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 export interface EndpointDef {
   method: HttpMethod;
   path: `/${string}`;
-  auth: 'public' | 'user';
+  /** `device` is the kiosk device token (`Authorization: Device <token>`), never a user token. */
+  auth: 'public' | 'user' | 'device';
   params?: z.ZodObject;
   query?: z.ZodObject;
   body?: z.ZodType;

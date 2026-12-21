@@ -45,7 +45,12 @@ function json(status: number, body: unknown): Response {
 
 function setup(
   handler: Handler,
-  options: { clientKind?: 'web' | 'mobile'; store?: TokenStore; locale?: () => 'de' | 'en' } = {},
+  options: {
+    clientKind?: 'web' | 'mobile';
+    store?: TokenStore;
+    locale?: () => 'de' | 'en';
+    deviceToken?: () => string | null;
+  } = {},
 ) {
   const calls: Call[] = [];
   const fetchFn = vi.fn((input: string | URL | Request, init?: RequestInit) => {
@@ -78,6 +83,7 @@ function setup(
     fetchFn: fetchFn,
     onSessionExpired,
     ...(options.locale ? { locale: options.locale } : {}),
+    ...(options.deviceToken ? { deviceToken: options.deviceToken } : {}),
   });
   return { client, calls, store, clear, setTokens, onSessionExpired, fetchFn };
 }
@@ -616,5 +622,87 @@ describe('memory token store', () => {
     await store.clear();
     expect(store.getAccessToken()).toBeNull();
     await expect(store.getRefreshToken()).resolves.toBeNull();
+  });
+});
+
+describe('device auth', () => {
+  const deviceToken = 'd'.repeat(48);
+
+  test('a kiosk endpoint sends the device token and never the user token', async () => {
+    const store = createMemoryTokenStore();
+    await store.setTokens({ accessToken: 'user-access' }, { userId: meBody.id });
+    const { client, calls } = setup(
+      () =>
+        json(200, {
+          deviceId: meBody.id,
+          deviceName: 'Tresen',
+          businessId: meBody.id,
+          businessName: 'Cafe Nord',
+          storeId: meBody.id,
+          storeName: 'Cafe Nord Mitte',
+          timezone: 'Europe/Berlin',
+          serverTime: '2026-12-14T08:00:00Z',
+        }),
+      { store, deviceToken: () => deviceToken },
+    );
+    await client.call(endpoints.kiosk.device);
+    expect(calls[0]?.headers.authorization).toBe(`Device ${deviceToken}`);
+  });
+
+  test('a user endpoint never sends the device token', async () => {
+    const { client, calls } = setup(() => json(200, meBody), { deviceToken: () => deviceToken });
+    await client.call(me, {});
+    expect(calls[0]?.headers.authorization).toBeUndefined();
+    const store = createMemoryTokenStore();
+    await store.setTokens({ accessToken: 'user-access' }, { userId: meBody.id });
+    const withUser = setup(() => json(200, meBody), { store, deviceToken: () => deviceToken });
+    await withUser.client.call(me, {});
+    expect(withUser.calls[0]?.headers.authorization).toBe('Bearer user-access');
+  });
+
+  test('a public endpoint sends no authorization', async () => {
+    const { client, calls } = setup(
+      () => json(401, { code: 'KIOSK_PAIRING_INVALID', message: 'x' }),
+      {
+        deviceToken: () => deviceToken,
+      },
+    );
+    await expect(
+      client.call(endpoints.kiosk.pair, { body: { code: '123456', platform: 'ios' } }),
+    ).rejects.toMatchObject({ code: 'KIOSK_PAIRING_INVALID' });
+    expect(calls[0]?.headers.authorization).toBeUndefined();
+  });
+
+  test('a 401 on a device endpoint neither refreshes nor ends the user session', async () => {
+    const store = createMemoryTokenStore();
+    await store.setTokens({ accessToken: 'user-access' }, { userId: meBody.id });
+    const { client, calls, onSessionExpired, clear } = setup(
+      () => json(401, { code: 'KIOSK_DEVICE_REVOKED', message: 'revoked' }),
+      { store, deviceToken: () => deviceToken },
+    );
+    await expect(client.call(endpoints.kiosk.roster)).rejects.toMatchObject({
+      status: 401,
+      code: 'KIOSK_DEVICE_REVOKED',
+    });
+    expect(calls).toHaveLength(1);
+    expect(onSessionExpired).not.toHaveBeenCalled();
+    expect(clear).not.toHaveBeenCalled();
+  });
+
+  test('a device 401 without a body does not refresh either', async () => {
+    const { client, calls, onSessionExpired } = setup(() => new Response('', { status: 401 }), {
+      deviceToken: () => deviceToken,
+    });
+    await expect(client.call(endpoints.kiosk.roster)).rejects.toMatchObject({ status: 401 });
+    expect(calls).toHaveLength(1);
+    expect(onSessionExpired).not.toHaveBeenCalled();
+  });
+
+  test('without a token no authorization header is sent', async () => {
+    const { client, calls } = setup(() => json(401, { code: 'UNAUTHENTICATED', message: 'x' }), {
+      deviceToken: () => null,
+    });
+    await expect(client.call(endpoints.kiosk.roster)).rejects.toThrow();
+    expect(calls[0]?.headers.authorization).toBeUndefined();
   });
 });

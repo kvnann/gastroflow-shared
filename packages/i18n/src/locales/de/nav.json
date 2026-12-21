@@ -20,5 +20,7 @@
   "main": "Hauptnavigation",
   "userMenu": "Benutzermenü",
   "closeMenu": "Menü schließen",
-  "claims": "Schichtanfragen"
+  "claims": "Schichtanfragen",
+  "myHours": "Meine Stunden",
+  "kioskDevices": "Tablets"
 }

@@ -82,6 +82,13 @@
         "body": "Die Dienstplanerstellung für {{from}} bis {{to}} ist abgeschlossen. Abdeckung: {{percent}} %, offene Schichten: {{openShifts}}.",
         "body_failed": "Die Dienstplanerstellung für {{from}} bis {{to}} ist fehlgeschlagen."
       }
+    },
+    "time_correction": {
+      "created": {
+        "title": "Zeitkorrektur in {{storeName}}",
+        "body": "Die Zeit von {{memberName}} am {{date}} wurde korrigiert: {{reason}}",
+        "body_postLock": "Nach dem Monatsabschluss wurde die Zeit von {{memberName}} am {{date}} korrigiert: {{reason}}"
+      }
     }
   },
   "inbox": {

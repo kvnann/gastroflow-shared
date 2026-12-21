@@ -22,6 +22,7 @@ export const notificationTypes = [
   'absence.recorded',
   'absence.cancelled',
   'schedule_run.finished',
+  'time_correction.created',
 ] as const;
 export type NotificationType = (typeof notificationTypes)[number];
 
@@ -86,6 +87,15 @@ const scheduleRunFinishedPayload = z.object({
   openShiftCount: z.number().int().min(0).nullable(),
 });
 
+const timeCorrectionCreatedPayload = z.object({
+  ...storeRef,
+  correctionId: uuidSchema,
+  memberName: z.string(),
+  workDate: isoDateSchema,
+  postLock: z.boolean(),
+  reason: z.string(),
+});
+
 function notificationOf<T extends NotificationType, P extends z.ZodType>(type: T, payload: P) {
   return z.object({
     id: uuidSchema,
@@ -114,6 +124,7 @@ export const notificationSchema = z.discriminatedUnion('type', [
   notificationOf('absence.recorded', absenceDecidedPayload),
   notificationOf('absence.cancelled', absenceDecidedPayload),
   notificationOf('schedule_run.finished', scheduleRunFinishedPayload),
+  notificationOf('time_correction.created', timeCorrectionCreatedPayload),
 ]);
 export type Notification = z.output<typeof notificationSchema>;
 

@@ -16,6 +16,8 @@
     "pendingAbsences": "Offene Abwesenheitsanträge",
     "openAvailabilityRequest": "Offene Verfügbarkeitsabfrage",
     "noPendingAbsences": "Es gibt keine offenen Abwesenheitsanträge.",
-    "noOpenAvailabilityRequest": "Es ist keine Verfügbarkeitsabfrage offen."
+    "noOpenAvailabilityRequest": "Es ist keine Verfügbarkeitsabfrage offen.",
+    "clockedIn_one": "{{count}} Person eingestempelt",
+    "clockedIn_other": "{{count}} Personen eingestempelt"
   }
 }

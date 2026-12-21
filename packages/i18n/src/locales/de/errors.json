@@ -44,5 +44,13 @@
   "MEMBER_ABSENT": "Diese Person ist an diesem Tag abwesend.",
   "SCHEDULE_RUN_ACTIVE": "Für diesen Standort läuft bereits eine Dienstplanerstellung.",
   "PLAN_ALREADY_PUBLISHED": "Der Dienstplan für diesen Zeitraum ist bereits veröffentlicht.",
-  "SCHEDULER_UNAVAILABLE": "Die Dienstplanerstellung ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut."
+  "SCHEDULER_UNAVAILABLE": "Die Dienstplanerstellung ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.",
+  "KIOSK_PAIRING_INVALID": "Der Kopplungscode ist ungültig oder abgelaufen.",
+  "KIOSK_DEVICE_REVOKED": "Dieses Tablet wurde gesperrt. Bitte koppeln Sie es neu.",
+  "KIOSK_CREDENTIALS_INVALID": "Stempelcode oder PIN sind falsch.",
+  "KIOSK_LOCKED": "Zu viele Fehlversuche. Bitte versuchen Sie es später erneut.",
+  "KIOSK_NOT_STORE_MEMBER": "Diese Person ist diesem Standort nicht zugeordnet.",
+  "MONTH_LOCKED": "Dieser Monat ist abgeschlossen.",
+  "TIME_ENTRY_OVERLAP": "Die Zeiten überschneiden sich mit einem anderen Eintrag.",
+  "UNPLANNED_NOT_PENDING": "Die ungeplante Zeit wurde bereits entschieden."
 }

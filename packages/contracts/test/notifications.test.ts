@@ -33,7 +33,7 @@ const assigned = {
 };
 
 describe('notifications', () => {
-  test('sixteen types', () => {
+  test('seventeen types', () => {
     expect(notificationTypes).toEqual([
       'shift_plan.published',
       'shift.assigned',
@@ -51,6 +51,7 @@ describe('notifications', () => {
       'absence.recorded',
       'absence.cancelled',
       'schedule_run.finished',
+      'time_correction.created',
     ]);
   });
   test('unknown notification types are dropped from a page', () => {

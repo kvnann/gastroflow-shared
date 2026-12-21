@@ -109,6 +109,21 @@
       "cancelled": "Shift plan generation cancelled",
       "failed": "Shift plan generation failed",
       "expired": "Shift plan generation timed out"
+    },
+    "kiosk_device": {
+      "pairing_started": "Tablet pairing started",
+      "paired": "Tablet paired",
+      "revoked": "Tablet revoked"
+    },
+    "time_correction": {
+      "created": "Time correction recorded"
+    },
+    "unplanned_time": {
+      "approved": "Unplanned time approved",
+      "rejected": "Unplanned time rejected"
+    },
+    "time_tracking_settings": {
+      "updated": "Time tracking settings changed"
     }
   },
   "loadMore": "Load more"

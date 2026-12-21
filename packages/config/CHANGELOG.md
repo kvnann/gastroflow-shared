@@ -1,5 +1,15 @@
 # @kvnann/gastroflow-config
 
+## 0.10.0
+
+### Minor Changes
+
+- Time tracking and kiosk contracts for Phase 4.
+
+  - domain: `deriveTimeEntries` (sessions, breaks, plan overlap, unplanned time, flags, no-shows, corrections), `currentClockState`, `allowedTimeEvents`, `effectiveEventTime`, `unplannedSummary`, month helpers (`monthOf`, `monthRange`, `monthLockDue`), time recording rule set `DE-2026-01` (`timeRecordingRulesFor`) and `timeTrackingDefaults`.
+  - contracts: kiosk pairing and device-authenticated kiosk endpoints (`auth: 'device'`, `Authorization: Device <token>`), time entries, corrections, unplanned-time decisions, month status, time tracking settings, the `time.status` realtime event, the `time_correction.created` notification, new error codes and audit actions.
+  - i18n: German and English texts for time tracking and the kiosk.
+
 ## 0.9.1
 
 ### Patch Changes

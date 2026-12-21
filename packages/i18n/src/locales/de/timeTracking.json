@@ -1,0 +1,127 @@
+{
+  "title": "Zeiterfassung",
+  "flags": {
+    "late_start": "Verspätet gestartet",
+    "early_leave": "Früher gegangen",
+    "missing_clock_out": "Ausstempeln fehlt",
+    "missing_break": "Pause fehlt",
+    "worked_without_shift": "Ohne Schicht gearbeitet",
+    "clock_drift": "Uhrzeit des Tablets abweichend",
+    "late_sync": "Verspätet übertragen",
+    "after_lock": "Nach Monatsabschluss erfasst"
+  },
+  "noShow": "Nicht erschienen",
+  "state": {
+    "out": "Ausgestempelt",
+    "working": "Arbeitet",
+    "paused": "In Pause"
+  },
+  "liveStatus": {
+    "working": "Arbeitet",
+    "paused": "In Pause",
+    "out": "Ausgestempelt",
+    "not_arrived": "Noch nicht eingestempelt",
+    "done": "Feierabend",
+    "missing_clock_out": "Ausstempeln fehlt"
+  },
+  "unplanned": {
+    "title": "Ungeplante Zeit",
+    "none": "Keine ungeplante Zeit",
+    "pending": "Zu prüfen",
+    "approved": "Genehmigt",
+    "rejected": "Abgelehnt",
+    "mixed": "Teilweise entschieden",
+    "minutes": "{{minutes}} Min.",
+    "approve": "Genehmigen",
+    "reject": "Ablehnen",
+    "reasonLabel": "Grund der Ablehnung",
+    "approved_done": "Die ungeplante Zeit wurde genehmigt.",
+    "rejected_done": "Die ungeplante Zeit wurde abgelehnt."
+  },
+  "entry": {
+    "workDate": "Datum",
+    "start": "Beginn",
+    "end": "Ende",
+    "open": "läuft",
+    "worked": "Arbeitszeit",
+    "breaks": "Pausen",
+    "planned": "Geplant",
+    "flags": "Hinweise",
+    "corrected": "Korrigiert",
+    "locked": "Abgeschlossen",
+    "ignoredEvents_one": "{{count}} Stempelung wurde ignoriert.",
+    "ignoredEvents_other": "{{count}} Stempelungen wurden ignoriert."
+  },
+  "correction": {
+    "title": "Korrektur",
+    "kind": {
+      "adjust": "Zeiten ändern",
+      "add": "Zeit nachtragen",
+      "void": "Eintrag streichen"
+    },
+    "reason": "Grund der Korrektur",
+    "start": "Beginn",
+    "end": "Ende",
+    "addBreak": "Pause hinzufügen",
+    "postLockWarning": "Dieser Monat ist abgeschlossen. Die Korrektur wird als nachträgliche Korrektur protokolliert.",
+    "saved": "Die Korrektur wurde gespeichert.",
+    "history": "Korrekturen",
+    "postLock": "Nachträglich"
+  },
+  "month": {
+    "title": "Monatsabschluss",
+    "open": "Offen",
+    "locked": "Abgeschlossen",
+    "dueOn": "schließt am {{date}}",
+    "lockedOn": "Abgeschlossen am {{date}}",
+    "postLockCorrections_one": "{{count}} nachträgliche Korrektur",
+    "postLockCorrections_other": "{{count}} nachträgliche Korrekturen"
+  },
+  "settings": {
+    "title": "Einstellungen der Zeiterfassung",
+    "missingClockOutGrace": "Wartezeit bis zum fehlenden Ausstempeln (Minuten)",
+    "missingClockOutGraceHint": "So lange nach dem geplanten Schichtende wartet das System, bevor ein fehlendes Ausstempeln gemeldet wird.",
+    "punctualityTolerance": "Toleranz für Beginn und Ende (Minuten)",
+    "punctualityToleranceHint": "Innerhalb dieser Zeit gilt ein späterer Beginn oder ein früheres Ende nicht als Abweichung.",
+    "saved": "Die Einstellungen wurden gespeichert."
+  },
+  "rejected": {
+    "title": "Abgelehnte Stempelungen",
+    "empty": "Keine abgelehnten Stempelungen.",
+    "device": "Tablet",
+    "unknownMember": "Unbekannte Person"
+  },
+  "reject": {
+    "CREDENTIALS_INVALID": "Stempelcode oder PIN falsch",
+    "LOCKED": "Gesperrt nach zu vielen Fehlversuchen",
+    "NOT_STORE_MEMBER": "Nicht diesem Standort zugeordnet",
+    "TICKET_INVALID": "Freigabe abgelaufen oder ungültig",
+    "OUT_OF_RANGE": "Zeitpunkt nicht plausibel"
+  },
+  "devices": {
+    "title": "Tablets",
+    "empty": "Noch kein Tablet gekoppelt.",
+    "add": "Tablet koppeln",
+    "name": "Name des Tablets",
+    "pairingCode": "Kopplungscode",
+    "pairingCodeValid": "gültig bis {{time}}",
+    "status": {
+      "pending": "Wartet auf Kopplung",
+      "active": "Aktiv",
+      "revoked": "Gesperrt"
+    },
+    "pairedAt": "Gekoppelt am",
+    "lastSeen": "Zuletzt aktiv",
+    "revoke": "Tablet sperren",
+    "revokeConfirm": "Möchten Sie das Tablet {{name}} wirklich sperren? Es kann sich danach nicht mehr anmelden.",
+    "revoked": "Das Tablet wurde gesperrt."
+  },
+  "myHours": {
+    "title": "Meine Stunden",
+    "worked": "Gearbeitet",
+    "breaks": "Pausen",
+    "planned": "Geplant",
+    "corrected": "Korrigiert",
+    "empty": "Keine Zeiten im gewählten Zeitraum."
+  }
+}

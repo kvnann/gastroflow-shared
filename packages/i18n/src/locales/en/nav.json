@@ -20,5 +20,7 @@
   "main": "Main navigation",
   "userMenu": "User menu",
   "closeMenu": "Close menu",
-  "claims": "Shift requests"
+  "claims": "Shift requests",
+  "myHours": "My hours",
+  "kioskDevices": "Tablets"
 }

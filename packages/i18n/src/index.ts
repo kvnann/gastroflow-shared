@@ -20,6 +20,8 @@ import deAvailability from './locales/de/availability.json' with { type: 'json' 
 import deAbsences from './locales/de/absences.json' with { type: 'json' };
 import deScheduler from './locales/de/scheduler.json' with { type: 'json' };
 import deHolidays from './locales/de/holidays.json' with { type: 'json' };
+import deTimeTracking from './locales/de/timeTracking.json' with { type: 'json' };
+import deKiosk from './locales/de/kiosk.json' with { type: 'json' };
 import enAccount from './locales/en/account.json' with { type: 'json' };
 import enAuth from './locales/en/auth.json' with { type: 'json' };
 import enCommon from './locales/en/common.json' with { type: 'json' };
@@ -42,6 +44,8 @@ import enAvailability from './locales/en/availability.json' with { type: 'json' 
 import enAbsences from './locales/en/absences.json' with { type: 'json' };
 import enScheduler from './locales/en/scheduler.json' with { type: 'json' };
 import enHolidays from './locales/en/holidays.json' with { type: 'json' };
+import enTimeTracking from './locales/en/timeTracking.json' with { type: 'json' };
+import enKiosk from './locales/en/kiosk.json' with { type: 'json' };
 
 /** Languages the product is translated into. */
 export const supportedLocales = ['de', 'en'] as const;
@@ -73,6 +77,8 @@ export const namespaces = [
   'absences',
   'scheduler',
   'holidays',
+  'timeTracking',
+  'kiosk',
 ] as const;
 export type Namespace = (typeof namespaces)[number];
 
@@ -104,6 +110,8 @@ export const resources = {
     absences: deAbsences,
     scheduler: deScheduler,
     holidays: deHolidays,
+    timeTracking: deTimeTracking,
+    kiosk: deKiosk,
   },
   en: {
     common: enCommon,
@@ -128,6 +136,8 @@ export const resources = {
     absences: enAbsences,
     scheduler: enScheduler,
     holidays: enHolidays,
+    timeTracking: enTimeTracking,
+    kiosk: enKiosk,
   },
 } satisfies Record<Locale, Record<Namespace, object>>;
 
