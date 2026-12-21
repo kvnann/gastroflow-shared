@@ -57,6 +57,13 @@ export const auditActions = [
   'schedule_run.failed',
   'schedule_run.expired',
   'shift.unassigned_on_absence',
+  'kiosk_device.pairing_started',
+  'kiosk_device.paired',
+  'kiosk_device.revoked',
+  'time_correction.created',
+  'unplanned_time.approved',
+  'unplanned_time.rejected',
+  'time_tracking_settings.updated',
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 

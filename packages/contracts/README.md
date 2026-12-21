@@ -66,3 +66,18 @@ The solver must enforce these rules itself (the Zod contract does, in the backen
   midnight is not compared with the next day's windows.
 - `dateRangeQuerySchema(366)` allows at most 366 days, so a full year needs
   `to = addDays(from, 365)`.
+
+## Kiosk device auth
+
+Endpoints under `/v1/kiosk/` (except `pair`) use `auth: 'device'`. The client sends
+`Authorization: Device <token>` from the `deviceToken` option and never a user bearer token; a user
+endpoint never receives the device token. A 401 on a device endpoint is returned as an error and
+does not refresh or end the user session. A PIN is accepted only by `kiosk.verify`, `kiosk.unpair`
+and events with `pin` auth; responses never contain it.
+
+## Effective time of kiosk events
+
+Every event batch carries the tablet's `sentAt`. The server computes
+`skew = received_at - sentAt` and, when `|skew|` exceeds the drift tolerance (2 minutes), derives
+with `effectiveAt = occurredAt + skew`; `occurredAt` and the skew stay stored and the entry is
+flagged `clock_drift`. `effectiveEventTime` in `@kvnann/gastroflow-domain` implements the rule.

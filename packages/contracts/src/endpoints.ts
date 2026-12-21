@@ -133,6 +133,37 @@ import {
   submitAvailabilityRequestSchema,
   updateAvailabilityRequestSchema,
 } from './availability.js';
+import {
+  createPairingCodeRequestSchema,
+  kioskDeviceContextSchema,
+  kioskDeviceSchema,
+  kioskEventBatchResultSchema,
+  kioskEventBatchSchema,
+  kioskPairRequestSchema,
+  kioskPairResponseSchema,
+  kioskRosterSchema,
+  kioskUnpairRequestSchema,
+  kioskVerifyRequestSchema,
+  kioskWorkerSchema,
+  pairingCodeSchema,
+} from './kiosk.js';
+import {
+  createTimeCorrectionRequestSchema,
+  liveBoardSchema,
+  monthStatusQuerySchema,
+  monthStatusSchema,
+  myTimeEntriesQuerySchema,
+  myTimeEntrySchema,
+  putTimeTrackingSettingsRequestSchema,
+  timeCorrectionListQuerySchema,
+  timeCorrectionResultSchema,
+  timeCorrectionSchema,
+  timeEntryListQuerySchema,
+  timeEntryListSchema,
+  timeEntrySchema,
+  timeTrackingSettingsSchema,
+  unplannedDecisionRequestSchema,
+} from './time-tracking.js';
 
 const empty = z.object({});
 const businessParams = z.object({ businessId: uuidSchema });
@@ -159,6 +190,16 @@ const absenceParams = z.object({
 });
 const myAbsenceParams = z.object({ businessId: uuidSchema, absenceId: uuidSchema });
 const runParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, runId: uuidSchema });
+const kioskDeviceParams = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema,
+  deviceId: uuidSchema,
+});
+const timeEntryParams = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema,
+  entryKey: uuidSchema,
+});
 const claimParams = z.object({ businessId: uuidSchema, storeId: uuidSchema, claimId: uuidSchema });
 const staffingExceptionParams = z.object({
   businessId: uuidSchema,
@@ -290,6 +331,14 @@ export const endpoints = {
       params: availabilityRequestParams,
       body: submitAvailabilityRequestSchema,
       response: availabilityResponseSchema,
+    }),
+    timeEntries: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/me/time-entries',
+      auth: 'user',
+      params: businessParams,
+      query: myTimeEntriesQuerySchema,
+      response: z.array(myTimeEntrySchema),
     }),
     absences: defineEndpoint({
       method: 'GET',
@@ -949,6 +998,144 @@ export const endpoints = {
       auth: 'user',
       body: unregisterPushTokenRequestSchema,
       response: empty,
+    }),
+  },
+  kioskDevices: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/kiosk-devices',
+      auth: 'user',
+      params: storeParams,
+      response: z.array(kioskDeviceSchema),
+    }),
+    createPairingCode: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/kiosk-devices/pairing-codes',
+      auth: 'user',
+      params: storeParams,
+      body: createPairingCodeRequestSchema,
+      response: pairingCodeSchema,
+    }),
+    revoke: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/kiosk-devices/:deviceId/revoke',
+      auth: 'user',
+      params: kioskDeviceParams,
+      response: kioskDeviceSchema,
+    }),
+  },
+  kiosk: {
+    pair: defineEndpoint({
+      method: 'POST',
+      path: '/v1/kiosk/pair',
+      auth: 'public',
+      body: kioskPairRequestSchema,
+      response: kioskPairResponseSchema,
+    }),
+    device: defineEndpoint({
+      method: 'GET',
+      path: '/v1/kiosk/device',
+      auth: 'device',
+      response: kioskDeviceContextSchema,
+    }),
+    roster: defineEndpoint({
+      method: 'GET',
+      path: '/v1/kiosk/roster',
+      auth: 'device',
+      response: kioskRosterSchema,
+    }),
+    verify: defineEndpoint({
+      method: 'POST',
+      path: '/v1/kiosk/verify',
+      auth: 'device',
+      body: kioskVerifyRequestSchema,
+      response: kioskWorkerSchema,
+    }),
+    events: defineEndpoint({
+      method: 'POST',
+      path: '/v1/kiosk/events',
+      auth: 'device',
+      body: kioskEventBatchSchema,
+      response: kioskEventBatchResultSchema,
+    }),
+    unpair: defineEndpoint({
+      method: 'POST',
+      path: '/v1/kiosk/unpair',
+      auth: 'device',
+      body: kioskUnpairRequestSchema,
+      response: empty,
+    }),
+  },
+  timeTracking: {
+    live: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/time-tracking/live',
+      auth: 'user',
+      params: storeParams,
+      response: liveBoardSchema,
+    }),
+  },
+  timeEntries: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/time-entries',
+      auth: 'user',
+      params: storeParams,
+      query: timeEntryListQuerySchema,
+      response: timeEntryListSchema,
+    }),
+    decideUnplanned: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/time-entries/:entryKey/unplanned-decision',
+      auth: 'user',
+      params: timeEntryParams,
+      body: unplannedDecisionRequestSchema,
+      response: timeEntrySchema,
+    }),
+  },
+  timeCorrections: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/time-corrections',
+      auth: 'user',
+      params: storeParams,
+      query: timeCorrectionListQuerySchema,
+      response: z.array(timeCorrectionSchema),
+    }),
+    create: defineEndpoint({
+      method: 'POST',
+      path: '/v1/businesses/:businessId/stores/:storeId/time-corrections',
+      auth: 'user',
+      params: storeParams,
+      body: createTimeCorrectionRequestSchema,
+      response: timeCorrectionResultSchema,
+    }),
+  },
+  monthCloses: {
+    list: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/month-closes',
+      auth: 'user',
+      params: storeParams,
+      query: monthStatusQuerySchema,
+      response: z.array(monthStatusSchema).length(12),
+    }),
+  },
+  timeTrackingSettings: {
+    get: defineEndpoint({
+      method: 'GET',
+      path: '/v1/businesses/:businessId/stores/:storeId/time-tracking-settings',
+      auth: 'user',
+      params: storeParams,
+      response: timeTrackingSettingsSchema,
+    }),
+    put: defineEndpoint({
+      method: 'PUT',
+      path: '/v1/businesses/:businessId/stores/:storeId/time-tracking-settings',
+      auth: 'user',
+      params: storeParams,
+      body: putTimeTrackingSettingsRequestSchema,
+      response: timeTrackingSettingsSchema,
     }),
   },
   audit: {

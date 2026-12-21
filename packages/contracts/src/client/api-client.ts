@@ -7,6 +7,7 @@ import {
 } from '../endpoint.js';
 import { endpoints } from '../endpoints.js';
 import { apiErrorSchema } from '../errors.js';
+import { deviceAuthScheme } from '../kiosk.js';
 import type { Locale } from '../primitives.js';
 import { ApiError } from './api-error.js';
 import type { TokenStore } from './token-store.js';
@@ -16,6 +17,8 @@ export interface ApiClientOptions {
   clientKind: 'web' | 'mobile';
   tokenStore: TokenStore;
   fetchFn?: typeof fetch;
+  /** Kiosk device token for `auth: 'device'` endpoints. */
+  deviceToken?: () => string | null;
   onSessionExpired?: () => void;
   locale?: () => Locale;
 }
@@ -99,6 +102,10 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     const headers: Record<string, string> = { 'X-Client': clientKind };
     const language = locale?.();
     if (language) headers['Accept-Language'] = language;
+    if (endpoint.auth === 'device') {
+      const token = options.deviceToken?.();
+      if (token) headers.Authorization = `${deviceAuthScheme} ${token}`;
+    }
     if (endpoint.auth === 'user') {
       const token = tokenStore.getAccessToken();
       if (token) headers.Authorization = `Bearer ${token}`;

@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { notificationSchema } from './notifications.js';
 import { scheduleRunSchema } from './schedule-runs.js';
-import { isoDateSchema, uuidSchema } from './primitives.js';
+import { instantSchema, isoDateSchema, uuidSchema } from './primitives.js';
+import { clockStateSchema } from './time-tracking.js';
 
 /** Path of the WebSocket endpoint. */
 export const realtimePath = '/v1/socket';
@@ -10,6 +11,7 @@ export const realtimeEvents = {
   notificationCreated: 'notification.created',
   shiftsChanged: 'shifts.changed',
   scheduleRunUpdated: 'schedule.run',
+  timeStatus: 'time.status',
   subscribeStore: 'store.subscribe',
   unsubscribeStore: 'store.unsubscribe',
 } as const;
@@ -50,3 +52,17 @@ export const scheduleRunUpdatedEventSchema = z.object({
   }),
 });
 export type ScheduleRunUpdatedEvent = z.output<typeof scheduleRunUpdatedEventSchema>;
+
+/** Sent to subscribers of a store when members clock in, pause, resume or clock out. */
+export const timeStatusEventSchema = z.object({
+  businessId: uuidSchema,
+  storeId: uuidSchema,
+  date: isoDateSchema,
+  members: z
+    .array(
+      z.object({ memberId: uuidSchema, state: clockStateSchema, since: instantSchema.nullable() }),
+    )
+    .min(1)
+    .max(200),
+});
+export type TimeStatusEvent = z.output<typeof timeStatusEventSchema>;
