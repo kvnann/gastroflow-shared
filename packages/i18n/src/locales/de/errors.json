@@ -52,5 +52,14 @@
   "KIOSK_NOT_STORE_MEMBER": "Diese Person ist diesem Standort nicht zugeordnet.",
   "MONTH_LOCKED": "Dieser Monat ist abgeschlossen.",
   "TIME_ENTRY_OVERLAP": "Die Zeiten überschneiden sich mit einem anderen Eintrag.",
-  "UNPLANNED_NOT_PENDING": "Die ungeplante Zeit wurde bereits entschieden."
+  "UNPLANNED_NOT_PENDING": "Die ungeplante Zeit wurde bereits entschieden.",
+  "PAYROLL_MONTH_NOT_LOCKED": "Der Monat ist noch nicht abgeschlossen.",
+  "PAYROLL_RUN_NOT_DRAFT": "Dieser Lohnlauf ist kein Entwurf mehr.",
+  "PAYROLL_RUN_NOT_FINAL": "Dieser Lohnlauf ist noch nicht abgeschlossen.",
+  "PAYROLL_INPUTS_CHANGED": "Die Eingaben haben sich geändert. Bitte berechnen Sie den Lohnlauf neu.",
+  "PAYROLL_RULES_MISSING": "Für diesen Standort sind keine Zuschläge eingerichtet.",
+  "PAYROLL_DATEV_NOT_CONFIGURED": "Die DATEV-Einstellungen sind unvollständig.",
+  "PAYROLL_PERSONNEL_NUMBER_MISSING": "Für einige Mitarbeitende fehlt die Personalnummer.",
+  "PAYROLL_WAGE_TYPE_MISSING": "Für einige Lohnbestandteile fehlt die Lohnart.",
+  "PERSONNEL_NUMBER_TAKEN": "Diese Personalnummer ist bereits vergeben."
 }
