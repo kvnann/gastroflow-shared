@@ -16,6 +16,8 @@ import {
 } from './primitives.js';
 import { monthSchema } from './time-tracking.js';
 
+export const personnelNumberSchema = z.number().int().min(1).max(99_999);
+
 /** Percentages are basis points: `2500` is 25 %. */
 export const basisPointsSchema = z.number().int().min(1).max(30000);
 
@@ -155,7 +157,7 @@ export const payrollLineSchema = z
     member: z.object({
       firstName: z.string(),
       lastName: z.string(),
-      personnelNumber: z.number().int().nullable(),
+      personnelNumber: personnelNumberSchema.nullable(),
     }),
   })
   .superRefine((line, ctx) => {
@@ -264,7 +266,7 @@ export type PayrollDownload = z.output<typeof payrollDownloadSchema>;
 const memberNameSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
-  personnelNumber: z.number().int().nullable(),
+  personnelNumber: personnelNumberSchema.nullable(),
 });
 
 export const payrollSummarySchema = z.object({
@@ -375,8 +377,6 @@ export const putPayrollSettingsRequestSchema = z
         ctx.addIssue({ code: 'custom', path: issue.path, message: issue.message });
     }
   });
-
-export const personnelNumberSchema = z.number().int().min(1).max(99_999);
 
 export const personnelNumberListSchema = z.object({
   members: z.array(
