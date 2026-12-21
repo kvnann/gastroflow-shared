@@ -11,3 +11,4 @@ export * from './time-recording-rule-sets.js';
 export * from './time-tracking.js';
 export * from './payroll-rule-sets.js';
 export * from './payroll-surcharges.js';
+export * from './payroll.js';
